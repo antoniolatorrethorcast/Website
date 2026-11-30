@@ -59,7 +59,7 @@ for p in PAGES:
         for v, (ct, cs), name, desc in zip(p["videos"], L["cards"], L["vnames"], L["vdescs"]):
             mp4, cover = f"assets/use-cases/{v}.{lang}.mp4", f"assets/use-cases/{v}-cover.{lang}.webp"
             assert os.path.exists(mp4) and os.path.exists(cover), v
-            vids.append({"@type": "VideoObject", "name": name, "description": desc, "thumbnailUrl": BASE + cover, "uploadDate": "2026-11-20",
+            vids.append({"@type": "VideoObject", "name": name, "description": desc, "thumbnailUrl": BASE + cover, "uploadDate": "2026-11-20T09:00:00-03:00",
                          "duration": duration(mp4), "contentUrl": BASE + mp4, "inLanguage": LANG_ATTR[lang]})
             cards.append(f'<div class="uc-card"><video controls preload="none" playsinline poster="{cover}" src="{mp4}" aria-label="{e(ct)}"></video>'
                          f"<h3>{e(ct)}</h3><p>{e(cs)}</p></div>")
