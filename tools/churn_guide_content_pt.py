@@ -122,6 +122,7 @@ FAQ = [
 
 MORE_H = "Continue lendo"
 MORE = [
+    ("software-de-previsao-de-churn.html", "Software de previsão de churn: como escolher"),
     ("o-que-e-churn.html", "O que é churn: fórmula da taxa de churn e calculadora"),
     ("modelo-de-churn-clientes.html", "Modelo de churn com IA (com vídeos por setor)"),
     ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"),
