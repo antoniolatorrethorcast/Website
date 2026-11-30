@@ -131,6 +131,7 @@ CUTOFF = dict(
          "inference estimates how they would have performed, so the new cutoff is not set on a biased sample."),
     ],
     MORE=[
+        ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay and who to contact first"),
         ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"),
         ("blog-03.html", "Beyond the score: why the cutoff decision is where the money is"),
         ("blog-12.html", "Reject inference in credit scoring: methods and pitfalls"),
@@ -256,6 +257,117 @@ REJECT = dict(
         ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software"),
         ("ai-credit-scoring.html", "AI credit scoring with alternative data"),
         ("blog-07.html", "Explainable AI for credit scoring: what regulators ask"),
+        ("tutorials.html", "Video tutorials"),
+    ],
+)
+
+COLLECT = dict(
+    FILE="collections-model-propensity-to-pay.html",
+    TITLE="Collections Model: Propensity to Pay and Who to Contact First (Guide)",
+    DESC=("How to build a collections model: propensity to pay, contact success and payment arrangements, a worked example "
+          "with capacity and costs, roll rates by delinquency stage and how to measure the result."),
+    H1="Collections model: propensity to pay and who to contact first",
+    TAG="GUIDE",
+    META="Thorcast.AI · Updated November 30, 2026 · 9 min read",
+    MODIFIED="2026-11-30",
+    CRUMB="Collections model",
+    ABOUT="Collections and recovery models",
+    VIDEO=dict(src="assets/use-cases/banking/02-cobranza-recuperacion.en.mp4", poster="assets/use-cases/banking/02-cobranza-recuperacion-cover.en.jpg",
+               name="AI collections model: recover more with the same team",
+               cap="Use case video: who to contact with the same collections team. Illustrative example."),
+    DEF=("A <strong>collections model</strong> predicts which past-due accounts will pay, and whether a contact or an offer changes "
+         "the outcome, so the team spends its limited calls, messages and payment plans where they recover the most net value. "
+         "The core rule: treat an account when <strong>extra recovery × value &gt; cost of the action</strong>."),
+    SECTIONS=[
+        (None,
+         "<p>Every collections team works with a fixed capacity: a number of agents, calls per day and payment plans it can offer. "
+         "A collections model decides how to use that capacity. Done well, it recovers more with the same team; done badly, it "
+         "spends calls on customers who would have paid anyway and leaves the ones who needed a nudge untouched.</p>"
+         "<p>This guide is for collections, risk and operations teams in banks, lenders, fintechs, telcos and utilities. "
+         "The figures in the examples are <strong>illustrative</strong>: round numbers chosen to show the method.</p>"),
+        ("Three questions, three models",
+         "<ul><li><strong>Propensity to pay:</strong> will this account pay, or cure, within the outcome window?</li>"
+         "<li><strong>Contact success:</strong> will we reach the right person on this channel and at this time?</li>"
+         "<li><strong>Arrangement acceptance:</strong> if we offer a payment plan, will the customer accept and keep it?</li></ul>"
+         "<p>Each one answers a different operational decision: whom to prioritize, how to reach them and what to offer. "
+         "Most teams start with propensity to pay and add the other two as the strategy matures.</p>"),
+        ("Step 1: segment by delinquency stage",
+         "<div class=\"cmp-wrap\"><table class=\"cmp-table\"><thead><tr><th>Stage</th><th>Typical goal</th><th>Main lever</th></tr></thead><tbody>"
+         "<tr><td>Early (1–30 days past due)</td><td>Cure before the account rolls to the next bucket</td><td>Reminders, digital channels, a well-timed call</td></tr>"
+         "<tr><td>Mid (31–90 days)</td><td>Recover and keep the customer</td><td>Payment arrangements and agent calls</td></tr>"
+         "<tr><td>Late (90+ days, charge-off)</td><td>Maximize recovery net of cost</td><td>Settlements, external agencies, legal action</td></tr>"
+         "</tbody></table></div>"
+         "<p>The <strong>roll rate</strong> (the share of accounts that move to a worse bucket each month) is the basic health "
+         "measure of each stage. A model per stage usually beats one model for the whole portfolio, because the behavior and the "
+         "levers are different.</p>"),
+        ("Step 2: define the target and gather the data",
+         "<p>Fix one outcome per model and one window, for example “pays at least the minimum due within 30 days” or “returns to "
+         "current within 60 days”. Then build the data as of the moment the decision is made:</p><ul>"
+         "<li>Payment history, days past due, balance, roll history and previous promises to pay.</li>"
+         "<li>Contact history: attempts, channels, times of day and results.</li>"
+         "<li>Customer and product data: tenure, products held, income or usage indicators.</li>"
+         "<li>External data where allowed, such as bureau updates or the validity of contact details.</li></ul>"
+         "<p>Leave out anything recorded after the decision date; it inflates the model in testing and fails in production.</p>"),
+        ("Step 3: rank by extra value, not by who pays",
+         "<p>Ranking by plain propensity to pay sends agents to the customers most likely to pay, and many of them would have paid "
+         "without a call. What matters is the <strong>extra</strong> recovery the action causes. Illustrative example with 5,000 "
+         "contacts a month, a recovered value of 600 per successful case and a cost of 15 per contact (75,000 in total):</p>"
+         "<div class=\"cmp-wrap\"><table class=\"cmp-table\"><thead><tr><th>Who gets the 5,000 contacts</th><th>Extra accounts recovered</th>"
+         "<th>Extra value</th><th>Net of contact cost</th></tr></thead><tbody>"
+         "<tr><td>Random selection</td><td>125</td><td>75,000</td><td>0</td></tr>"
+         "<tr><td>Highest propensity to pay first</td><td>180</td><td>108,000</td><td>33,000</td></tr>"
+         "<tr><td>Highest expected extra value first</td><td>320</td><td><strong>192,000</strong></td><td><strong>117,000</strong></td></tr>"
+         "</tbody></table></div>"
+         "<p>Same team, same cost, more than three times the net result. The break-even rule is simple: an account is worth a "
+         "contact when the extra probability of payment times the value is larger than the cost; here, 15 ÷ 600 = 2.5 percentage "
+         "points of extra probability.</p>"),
+        ("Step 4: payment arrangements",
+         "<p>An arrangement trades part of the balance or more time for a higher chance of recovery and a customer you keep. "
+         "The model should predict both acceptance and compliance: an accepted plan that breaks in the second month is worth little. "
+         "Offer it where expected recovery plus the value of keeping the customer exceeds what you give up, and track kept "
+         "arrangements, not only accepted ones.</p>"),
+        ("Step 5: measure with a control group",
+         "<p>Keep a small, random control group under the current strategy, or run the new model as a challenger on part of the "
+         "portfolio. Compare recovery, cure rate, roll rates and cost per account recovered between the two groups. Without a "
+         "control, a good month looks like a good model.</p>"),
+        ("Common mistakes",
+         "<ul><li>Calling the customers most likely to pay, who would have paid anyway.</li>"
+         "<li>One model for every delinquency stage.</li>"
+         "<li>Ignoring capacity: a model that ranks well but recommends more contacts than the team can make.</li>"
+         "<li>Counting accepted arrangements instead of kept ones.</li>"
+         "<li>Using data recorded after the decision date.</li>"
+         "<li>No control group, so the impact cannot be shown to finance or the regulator.</li></ul>"),
+        ("How Thorcast handles it",
+         "<p>In Thorcast, collections models live in the <strong>Collection &amp; Recovery</strong> family. NORA prepares the data "
+         "from plain-language instructions and MJÖ trains and compares the models. Three decision layers turn the score into a "
+         "strategy: <strong>Propensity to pay</strong>, <strong>Contact success</strong> and <strong>Arrangement acceptance</strong>. "
+         "You enter the expected value of a success, the variable cost per treated account and the number of accounts per year, "
+         "and see the net result at every cutoff.</p>"
+         "<p>With Champion–Challenger, the new model is compared with the current one at the same cutoff, with the economics of "
+         "each, before it reaches production. Sensitive data can stay in your own infrastructure.</p>"),
+    ],
+    FAQ=[
+        ("What is a collections model?",
+         "A model that predicts which past-due accounts will pay, and whether contacting them or offering a plan changes the "
+         "outcome, so a collections team can decide whom to contact, how and with what offer within its capacity."),
+        ("What is propensity to pay?",
+         "The probability that a delinquent account pays, or returns to current, within a set window. It ranks accounts for "
+         "collections, but the best strategies also estimate how much a contact changes that probability."),
+        ("How do you prioritize collection calls?",
+         "Rank accounts by the expected extra value of contacting them, net of the cost of the call, and work down the list until "
+         "capacity runs out. An account is worth a call when extra probability of payment × value > cost."),
+        ("What is a roll rate in collections?",
+         "The share of accounts that move from one delinquency bucket to a worse one in a month, for example from 1–30 to 31–60 "
+         "days past due. It is the basic measure of how each stage of the collections process is working."),
+        ("How do you measure a collections model?",
+         "With a random control group or a champion–challenger test on part of the portfolio, comparing recovery, cure rate, roll "
+         "rates and cost per account recovered between the new strategy and the current one."),
+    ],
+    MORE=[
+        ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"),
+        ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"),
+        ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn"),
+        ("ai-credit-scoring.html", "AI credit scoring with alternative data"),
         ("tutorials.html", "Video tutorials"),
     ],
 )
