@@ -1513,4 +1513,382 @@ SHAP = {
         MORE=[("o-que-e-scorecard-de-credito.html", "Scorecard de crédito"), ("vazamento-de-dados-target-leakage.html", "Vazamento do alvo (target leakage)"), ("dados-alternativos-credit-scoring.html", "Dados alternativos para credit scoring"), ("plataforma-de-automl.html", "Plataforma de AutoML"), ("glossario.html", "Glossário completo")]),
 }
 
-TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD, SCORECARD, LGD, LEAKAGE, LIFT, CALIB, CONFUSION, DRIFT, SHAP]
+
+
+# ---------------------------------------------------------------- EAD
+EAD = {
+    "en": dict(
+        FILE="exposure-at-default.html", TERM="Exposure at default (EAD)",
+        TITLE="Exposure at default (EAD): formula, credit conversion factor and example",
+        DESC="What exposure at default (EAD) is, how to estimate it for loans and revolving credit with a credit conversion factor (CCF), a worked credit card example and how it combines with PD and LGD.",
+        SHORT="Exposure at default (EAD) is the amount a borrower is expected to owe at the moment of default. For an installment loan it is close to the outstanding balance; for credit cards and credit lines it also includes part of the unused limit, because borrowers tend to draw more before defaulting.",
+        SECTIONS=[
+            ("Formula", FORMULA.format("EAD = drawn balance + CCF × undrawn limit &nbsp;·&nbsp; Expected loss = PD × LGD × EAD")
+             + "<p>The credit conversion factor (CCF) is the share of the unused limit expected to be drawn by the time of default. It is estimated from the history of accounts that defaulted.</p>"),
+            ("Worked example (illustrative figures)", table(["Item", "Amount"], [["Credit card limit", "5,000"], ["Balance today", "2,000"], ["Unused limit", "3,000"], ["CCF", "60%"], ["<strong>EAD</strong>", "<strong>2,000 + 0.60 × 3,000 = 3,800</strong>"]])
+             + "<p>Using only today's balance would understate the exposure by almost half.</p>"),
+            ("What drives EAD", ul(["<strong>Product type:</strong> revolving credit has higher conversion than amortizing loans.", "<strong>Limit management:</strong> reducing unused limits for risky customers lowers EAD.", "<strong>Customer behavior:</strong> borrowers in difficulty tend to use their available credit."])),
+            ("How Thorcast.AI helps", ul(["AutoML trains regression models (linear, Huber, random forest, XGBoost, LightGBM and CatBoost) for continuous targets such as the balance at default or the share of the limit used.", "Behavioral and risk models help decide limit increases and decreases, the main lever on EAD.", "Decision layers for lump-sum, annuity and amortizing loans calculate the economic result with your product's figures."])),
+        ],
+        FAQ=[("What is a credit conversion factor (CCF)?", "The share of the unused limit that is expected to be drawn by the time of default. A CCF of 60% means 60% of the available credit is used before default."),
+             ("Is EAD the same as the outstanding balance?", "For an amortizing loan it is close. For revolving credit it is usually higher, because part of the unused limit is drawn before default."),
+             ("How does EAD fit into expected loss?", "Expected loss = PD × LGD × EAD: the probability of default, the share lost and the amount exposed.")],
+        MORE=[("credit-risk-model.html", "Credit risk model (PD, LGD, EAD)"), ("loss-given-default.html", "Loss given default (LGD)"), ("probability-of-default.html", "Probability of default (PD)"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="exposicion-al-incumplimiento-ead.html", TERM="Exposición al incumplimiento (EAD)",
+        TITLE="Exposición al incumplimiento (EAD): fórmula, factor de conversión y ejemplo",
+        DESC="Qué es la exposición al incumplimiento (EAD), cómo estimarla en créditos y líneas rotativas con un factor de conversión de crédito (CCF), un ejemplo con tarjeta de crédito y cómo se combina con la PD y la LGD.",
+        SHORT="La exposición al incumplimiento (EAD, por exposure at default) es el monto que se espera que deba un deudor en el momento del incumplimiento. En un crédito en cuotas es cercano al saldo vigente; en tarjetas y líneas de crédito incluye además parte del cupo no usado, porque los deudores tienden a girar más antes de incumplir.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("EAD = saldo utilizado + CCF × cupo disponible &nbsp;·&nbsp; Pérdida esperada = PD × LGD × EAD")
+             + "<p>El factor de conversión de crédito (CCF) es la parte del cupo no usado que se espera girar antes del incumplimiento. Se estima con la historia de las cuentas que incumplieron.</p>"),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Concepto", "Monto"], [["Cupo de la tarjeta", "5.000"], ["Saldo hoy", "2.000"], ["Cupo disponible", "3.000"], ["CCF", "60 %"], ["<strong>EAD</strong>", "<strong>2.000 + 0,60 × 3.000 = 3.800</strong>"]])
+             + "<p>Usar solo el saldo de hoy subestimaría la exposición en casi la mitad.</p>"),
+            ("Qué determina la EAD", ul(["<strong>Tipo de producto:</strong> el crédito rotativo tiene más conversión que los créditos en cuotas.", "<strong>Gestión de cupos:</strong> bajar los cupos disponibles de clientes riesgosos reduce la EAD.", "<strong>Comportamiento del cliente:</strong> los deudores con dificultades tienden a usar el crédito disponible."])),
+            ("Cómo ayuda Thorcast.AI", ul(["AutoML entrena modelos de regresión (lineal, Huber, random forest, XGBoost, LightGBM y CatBoost) para objetivos continuos como el saldo al incumplir o la parte del cupo usada.", "Los modelos de comportamiento y de riesgo ayudan a decidir aumentos y rebajas de cupo, la principal palanca sobre la EAD.", "Las capas de decisión para créditos de pago único, anualidades y créditos amortizables calculan el resultado económico con las cifras de tu producto."])),
+        ],
+        FAQ=[("¿Qué es el factor de conversión de crédito (CCF)?", "La parte del cupo no usado que se espera girar antes del incumplimiento. Un CCF de 60 % significa que se usa el 60 % del crédito disponible antes de incumplir."),
+             ("¿La EAD es lo mismo que el saldo vigente?", "En un crédito amortizable se parece. En el crédito rotativo suele ser mayor, porque parte del cupo disponible se gira antes del incumplimiento."),
+             ("¿Cómo entra la EAD en la pérdida esperada?", "Pérdida esperada = PD × LGD × EAD: la probabilidad de incumplimiento, la parte que se pierde y el monto expuesto.")],
+        MORE=[("modelo-de-riesgo-de-credito.html", "Modelo de riesgo de crédito (PD, LGD, EAD)"), ("perdida-dado-el-incumplimiento-lgd.html", "Pérdida dado el incumplimiento (LGD)"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="exposicao-na-inadimplencia-ead.html", TERM="Exposição na inadimplência (EAD)",
+        TITLE="Exposição na inadimplência (EAD): fórmula, fator de conversão e exemplo",
+        DESC="O que é a exposição na inadimplência (EAD), como estimá-la em empréstimos e linhas rotativas com um fator de conversão de crédito (CCF), um exemplo com cartão de crédito e como se combina com a PD e a LGD.",
+        SHORT="A exposição na inadimplência (EAD, de exposure at default) é o valor que se espera que um tomador deva no momento da inadimplência. Em um empréstimo parcelado é próxima do saldo devedor; em cartões e linhas de crédito inclui também parte do limite não usado, porque os tomadores tendem a sacar mais antes de ficar inadimplentes.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("EAD = saldo utilizado + CCF × limite disponível &nbsp;·&nbsp; Perda esperada = PD × LGD × EAD")
+             + "<p>O fator de conversão de crédito (CCF) é a parte do limite não usado que se espera ser sacada até a inadimplência. É estimado com o histórico das contas que ficaram inadimplentes.</p>"),
+            ("Exemplo resolvido (números ilustrativos)", table(["Item", "Valor"], [["Limite do cartão", "5.000"], ["Saldo hoje", "2.000"], ["Limite disponível", "3.000"], ["CCF", "60%"], ["<strong>EAD</strong>", "<strong>2.000 + 0,60 × 3.000 = 3.800</strong>"]])
+             + "<p>Usar só o saldo de hoje subestimaria a exposição em quase metade.</p>"),
+            ("O que determina a EAD", ul(["<strong>Tipo de produto:</strong> o crédito rotativo tem mais conversão que os empréstimos parcelados.", "<strong>Gestão de limites:</strong> reduzir os limites disponíveis de clientes arriscados diminui a EAD.", "<strong>Comportamento do cliente:</strong> tomadores com dificuldades tendem a usar o crédito disponível."])),
+            ("Como a Thorcast.AI ajuda", ul(["O AutoML treina modelos de regressão (linear, Huber, random forest, XGBoost, LightGBM e CatBoost) para alvos contínuos como o saldo na inadimplência ou a parte do limite usada.", "Os modelos comportamentais e de risco ajudam a decidir aumentos e reduções de limite, a principal alavanca sobre a EAD.", "As camadas de decisão para empréstimos de pagamento único, anuidades e empréstimos amortizáveis calculam o resultado econômico com os números do seu produto."])),
+        ],
+        FAQ=[("O que é o fator de conversão de crédito (CCF)?", "A parte do limite não usado que se espera ser sacada até a inadimplência. Um CCF de 60% significa que 60% do crédito disponível é usado antes da inadimplência."),
+             ("A EAD é o mesmo que o saldo devedor?", "Em um empréstimo amortizável é parecida. No crédito rotativo costuma ser maior, porque parte do limite disponível é sacada antes da inadimplência."),
+             ("Como a EAD entra na perda esperada?", "Perda esperada = PD × LGD × EAD: a probabilidade de inadimplência, a parte perdida e o valor exposto.")],
+        MORE=[("modelo-de-risco-de-credito.html", "Modelo de risco de crédito (PD, LGD, EAD)"), ("perda-dada-a-inadimplencia-lgd.html", "Perda dada a inadimplência (LGD)"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Charge-off
+CHARGEOFF = {
+    "en": dict(
+        FILE="charge-off-rate.html", TERM="Charge-off (and charge-off rate)",
+        TITLE="Charge-off rate: definition, formula and net charge-offs",
+        DESC="What a charge-off is, how to calculate the gross and net charge-off rate, a worked example, how charge-offs relate to delinquency and provisions, and what happens to a debt after it is charged off.",
+        SHORT="A charge-off is the accounting write-off of a loan the lender no longer expects to collect, usually after a set number of days past due. The charge-off rate measures written-off balances as a share of the average portfolio, and the net rate subtracts later recoveries.",
+        SECTIONS=[
+            ("Formula", FORMULA.format("Gross charge-off rate = balances written off in the period ÷ average outstanding balance &nbsp;·&nbsp; Net = (write-offs − recoveries) ÷ average balance")),
+            ("Worked example (illustrative figures)", table(["Item", "Amount"], [["Balances written off in 12 months", "1,800,000"], ["Recoveries on charged-off accounts", "300,000"], ["Average outstanding balance", "60,000,000"], ["Gross charge-off rate", "3.0%"], ["<strong>Net charge-off rate</strong>", "<strong>2.5%</strong>"]])),
+            ("Charge-offs, delinquency and provisions", ul(["Delinquency is the early signal; charge-offs are the final loss that ends the delinquency path.", "Roll rates and vintage curves forecast how much of today's delinquency will become tomorrow's charge-offs.", "Provisions are booked earlier, as expected losses; the charge-off uses the provision already set aside.", "Charging off does not cancel the debt: collection can continue and recoveries reduce the net loss."])),
+            ("How Thorcast.AI helps", ul(["Credit risk models estimate the probability of default before the loan is granted, so fewer loans reach charge-off.", "Collections models rank overdue accounts by propensity to pay, contact success and acceptance of a payment arrangement, which lowers the flow to charge-off.", "Decision layers show approval, risk and economic impact at every cutoff, including expected losses."])),
+        ],
+        FAQ=[("When is a loan charged off?", "It depends on the product, the regulator and the lender's policy; for many consumer loans it happens after a fixed number of days past due, such as 120 or 180."),
+             ("Does a charge-off mean the borrower no longer owes the money?", "No. It is an accounting recognition of the loss. The debt still exists and collection can continue."),
+             ("What is the difference between gross and net charge-offs?", "Gross counts everything written off; net subtracts what is later recovered on those accounts.")],
+        MORE=[("what-is-loan-delinquency.html", "What is loan delinquency"), ("roll-rate-analysis.html", "Roll rate analysis"), ("vintage-analysis.html", "Vintage analysis"), ("loss-given-default.html", "Loss given default (LGD)"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="castigo-de-cartera-charge-off.html", TERM="Castigo de cartera (charge-off)",
+        TITLE="Castigo de cartera (charge-off): definición, fórmula y castigo neto",
+        DESC="Qué es el castigo de cartera (charge-off), cómo calcular la tasa de castigo bruta y neta, un ejemplo resuelto, su relación con la morosidad y las provisiones, y qué pasa con la deuda después del castigo.",
+        SHORT="El castigo (charge-off) es el registro contable de la pérdida de un crédito que el prestamista ya no espera cobrar, normalmente después de una cantidad definida de días de mora. La tasa de castigo mide los saldos castigados como proporción de la cartera promedio, y la tasa neta descuenta las recuperaciones posteriores.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("Tasa de castigo bruta = saldos castigados en el período ÷ saldo promedio de la cartera &nbsp;·&nbsp; Neta = (castigos − recuperaciones) ÷ saldo promedio")),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Concepto", "Monto"], [["Saldos castigados en 12 meses", "1.800.000"], ["Recuperaciones de cuentas castigadas", "300.000"], ["Saldo promedio de la cartera", "60.000.000"], ["Tasa de castigo bruta", "3,0 %"], ["<strong>Tasa de castigo neta</strong>", "<strong>2,5 %</strong>"]])),
+            ("Castigos, morosidad y provisiones", ul(["La morosidad es la señal temprana; el castigo es la pérdida final con la que termina el camino de la mora.", "Las tasas de rodamiento y las curvas de cosechas proyectan cuánto de la mora de hoy será castigo mañana.", "Las provisiones se registran antes, como pérdida esperada; el castigo usa la provisión ya constituida.", "Castigar no extingue la deuda: la cobranza puede seguir y las recuperaciones bajan la pérdida neta."])),
+            ("Cómo ayuda Thorcast.AI", ul(["Los modelos de riesgo de crédito estiman la probabilidad de incumplimiento antes de otorgar, así menos créditos llegan al castigo.", "Los modelos de cobranza ordenan las cuentas atrasadas por propensión a pagar, éxito de contacto y aceptación de un acuerdo de pago, lo que reduce el flujo hacia el castigo.", "Las capas de decisión muestran aprobación, riesgo e impacto económico en cada punto de corte, incluidas las pérdidas esperadas."])),
+        ],
+        FAQ=[("¿Cuándo se castiga un crédito?", "Depende del producto, del regulador y de la política del prestamista; en muchos créditos de consumo ocurre tras una cantidad fija de días de mora, como 120 o 180."),
+             ("¿El castigo significa que el deudor ya no debe?", "No. Es el reconocimiento contable de la pérdida. La deuda sigue existiendo y la cobranza puede continuar."),
+             ("¿Qué diferencia hay entre castigo bruto y neto?", "El bruto cuenta todo lo castigado; el neto descuenta lo que después se recupera de esas cuentas.")],
+        MORE=[("que-es-la-morosidad.html", "Qué es la morosidad"), ("tasas-de-rodamiento-roll-rate.html", "Tasas de rodamiento (roll rate)"), ("analisis-de-cosechas-vintage.html", "Análisis de cosechas (vintage)"), ("perdida-dado-el-incumplimiento-lgd.html", "Pérdida dado el incumplimiento (LGD)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="baixa-a-prejuizo-charge-off.html", TERM="Baixa a prejuízo (charge-off)",
+        TITLE="Baixa a prejuízo (charge-off): definição, fórmula e baixa líquida",
+        DESC="O que é a baixa a prejuízo (charge-off), como calcular a taxa de baixa bruta e líquida, um exemplo resolvido, a relação com a inadimplência e as provisões, e o que acontece com a dívida depois da baixa.",
+        SHORT="A baixa a prejuízo (charge-off) é o registro contábil da perda de um empréstimo que o credor não espera mais receber, normalmente depois de um número definido de dias de atraso. A taxa de baixa mede os saldos baixados como proporção da carteira média, e a taxa líquida desconta as recuperações posteriores.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("Taxa de baixa bruta = saldos baixados no período ÷ saldo médio da carteira &nbsp;·&nbsp; Líquida = (baixas − recuperações) ÷ saldo médio")),
+            ("Exemplo resolvido (números ilustrativos)", table(["Item", "Valor"], [["Saldos baixados em 12 meses", "1.800.000"], ["Recuperações de contas baixadas", "300.000"], ["Saldo médio da carteira", "60.000.000"], ["Taxa de baixa bruta", "3,0%"], ["<strong>Taxa de baixa líquida</strong>", "<strong>2,5%</strong>"]])),
+            ("Baixas, inadimplência e provisões", ul(["A inadimplência é o sinal precoce; a baixa é a perda final que encerra o caminho do atraso.", "As taxas de rolagem e as curvas de safras projetam quanto da inadimplência de hoje vira baixa amanhã.", "As provisões são registradas antes, como perda esperada; a baixa usa a provisão já constituída.", "Baixar não extingue a dívida: a cobrança pode continuar e as recuperações reduzem a perda líquida."])),
+            ("Como a Thorcast.AI ajuda", ul(["Os modelos de risco de crédito estimam a probabilidade de inadimplência antes da concessão, então menos empréstimos chegam à baixa.", "Os modelos de cobrança ordenam as contas em atraso por propensão a pagar, sucesso de contato e aceitação de um acordo de pagamento, o que reduz o fluxo para a baixa.", "As camadas de decisão mostram aprovação, risco e impacto econômico em cada ponto de corte, incluindo as perdas esperadas."])),
+        ],
+        FAQ=[("Quando um empréstimo é baixado a prejuízo?", "Depende do produto, do regulador e da política do credor; em muitos créditos ao consumidor acontece depois de um número fixo de dias de atraso, como 120 ou 180."),
+             ("A baixa significa que o tomador não deve mais?", "Não. É o reconhecimento contábil da perda. A dívida continua existindo e a cobrança pode continuar."),
+             ("Qual a diferença entre baixa bruta e líquida?", "A bruta conta tudo o que foi baixado; a líquida desconta o que depois é recuperado dessas contas.")],
+        MORE=[("o-que-e-inadimplencia.html", "O que é inadimplência"), ("taxa-de-rolagem-roll-rate.html", "Taxa de rolagem (roll rate)"), ("analise-de-safras-vintage.html", "Análise de safras (vintage)"), ("perda-dada-a-inadimplencia-lgd.html", "Perda dada a inadimplência (LGD)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Swap set
+SWAPSET = {
+    "en": dict(
+        FILE="swap-set-analysis.html", TERM="Swap set analysis",
+        TITLE="Swap set analysis: swap-ins, swap-outs and the real gain of a new model",
+        DESC="What a swap set is, how swap-ins and swap-outs explain the gain of a new credit model or policy, a worked example and how to read it at the same approval rate.",
+        SHORT="When a new model or policy replaces the current one, most applicants get the same decision. The swap set is the group whose decision changes: swap-ins (declined before, approved now) and swap-outs (approved before, declined now). Comparing their bad rates shows where the gain really comes from.",
+        SECTIONS=[
+            ("How to build it", ul(["Score the same applicants with the current and the new model.", "Apply each model's cutoff, ideally at the same approval rate.", "Split applicants into four groups: approved by both, declined by both, swap-ins and swap-outs.", "Compare the bad rate and the value of swap-ins and swap-outs."])),
+            ("Worked example (illustrative figures)", table(["Group", "Applicants", "Bad rate"], [["Approved by both", "6,100", "5.6%"], ["Swap-outs (approved only by the current model)", "900", "13.1%"], ["Swap-ins (approved only by the new model)", "900", "4.2%"], ["Declined by both", "2,100", "—"]])
+             + "<p>At the same approval rate, the new model drops 900 applicants with a 13.1% bad rate and takes 900 with 4.2%. The whole improvement comes from that exchange.</p>"),
+            ("Swap-ins need care", "<p>Swap-ins were declined in the past, so their outcome is often unknown. <a href=\"reject-inference-analysis.html\">Reject inference</a> estimates it, and a live test with a small share of traffic confirms it.</p>"),
+            ("How Thorcast.AI helps", ul(["Champion–Challenger compares both models at the same operating point (the top X% by risk), with both confusion matrices and the marginal matrix of differences.", "The differential scorecard shows, band by band, where the new model sends more or fewer events.", "The Decision Layer sheet computes the economic result of both models at the cutoff."])),
+        ],
+        FAQ=[("What is a swap-in?", "An applicant declined by the current model or policy and approved by the new one."),
+             ("Why compare at the same approval rate?", "So that the difference reflects better ranking, not simply approving more or fewer applicants."),
+             ("How do I know how swap-ins would have performed?", "With reject inference on historical data and, before full rollout, a live test on a small share of applicants.")],
+        MORE=[("how-to-run-a-champion-challenger-test.html", "How to run a champion–challenger test"), ("champion-challenger.html", "Champion–challenger"), ("reject-inference-analysis.html", "Reject inference analysis"), ("bad-rate.html", "Bad rate"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="analisis-swap-set.html", TERM="Análisis de swap set",
+        TITLE="Análisis de swap set: swap-in, swap-out y la ganancia real de un modelo nuevo",
+        DESC="Qué es el swap set, cómo los swap-in y swap-out explican la ganancia de un modelo o una política de crédito nueva, un ejemplo resuelto y cómo leerlo con la misma tasa de aprobación.",
+        SHORT="Cuando un modelo o una política nueva reemplaza a la actual, la mayoría de los solicitantes recibe la misma decisión. El swap set es el grupo cuya decisión cambia: los swap-in (rechazados antes, aprobados ahora) y los swap-out (aprobados antes, rechazados ahora). Comparar sus tasas de malos muestra de dónde viene de verdad la ganancia.",
+        SECTIONS=[
+            ("Cómo armarlo", ul(["Puntúa a los mismos solicitantes con el modelo actual y con el nuevo.", "Aplica el punto de corte de cada modelo, idealmente con la misma tasa de aprobación.", "Divide a los solicitantes en cuatro grupos: aprobados por ambos, rechazados por ambos, swap-in y swap-out.", "Compara la tasa de malos y el valor de los swap-in y los swap-out."])),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Grupo", "Solicitantes", "Tasa de malos"], [["Aprobados por ambos", "6.100", "5,6 %"], ["Swap-out (aprobados solo por el modelo actual)", "900", "13,1 %"], ["Swap-in (aprobados solo por el modelo nuevo)", "900", "4,2 %"], ["Rechazados por ambos", "2.100", "—"]])
+             + "<p>Con la misma tasa de aprobación, el modelo nuevo deja fuera a 900 solicitantes con 13,1 % de malos y toma a 900 con 4,2 %. Toda la mejora viene de ese intercambio.</p>"),
+            ("Los swap-in requieren cuidado", "<p>Los swap-in fueron rechazados en el pasado, así que muchas veces no se conoce su resultado. La <a href=\"analisis-inferencia-de-rechazados.html\">inferencia de rechazados</a> lo estima, y una prueba en vivo con una parte pequeña del flujo lo confirma.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["Champion–Challenger compara ambos modelos en el mismo punto de operación (el X % de mayor riesgo), con las dos matrices de confusión y la matriz marginal de diferencias.", "El scorecard diferencial muestra, tramo a tramo, dónde el modelo nuevo concentra más o menos eventos.", "La hoja de capas de decisión calcula el resultado económico de ambos modelos en el punto de corte."])),
+        ],
+        FAQ=[("¿Qué es un swap-in?", "Un solicitante rechazado por el modelo o la política actual y aprobado por el nuevo."),
+             ("¿Por qué comparar con la misma tasa de aprobación?", "Para que la diferencia refleje un mejor ordenamiento y no simplemente aprobar a más o a menos solicitantes."),
+             ("¿Cómo sé cómo se habrían comportado los swap-in?", "Con inferencia de rechazados sobre datos históricos y, antes de implementar del todo, una prueba en vivo con una parte pequeña de los solicitantes.")],
+        MORE=[("como-hacer-una-prueba-champion-challenger.html", "Cómo hacer una prueba champion–challenger"), ("modelo-campeon-retador.html", "Champion–challenger"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados"), ("tasa-de-malos-bad-rate.html", "Tasa de malos (bad rate)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="analise-swap-set.html", TERM="Análise de swap set",
+        TITLE="Análise de swap set: swap-in, swap-out e o ganho real de um modelo novo",
+        DESC="O que é o swap set, como os swap-in e swap-out explicam o ganho de um modelo ou de uma política de crédito nova, um exemplo resolvido e como lê-lo com a mesma taxa de aprovação.",
+        SHORT="Quando um modelo ou uma política nova substitui a atual, a maioria dos proponentes recebe a mesma decisão. O swap set é o grupo cuja decisão muda: os swap-in (recusados antes, aprovados agora) e os swap-out (aprovados antes, recusados agora). Comparar as taxas de maus deles mostra de onde vem de verdade o ganho.",
+        SECTIONS=[
+            ("Como montar", ul(["Pontue os mesmos proponentes com o modelo atual e com o novo.", "Aplique o ponto de corte de cada modelo, de preferência com a mesma taxa de aprovação.", "Divida os proponentes em quatro grupos: aprovados pelos dois, recusados pelos dois, swap-in e swap-out.", "Compare a taxa de maus e o valor dos swap-in e dos swap-out."])),
+            ("Exemplo resolvido (números ilustrativos)", table(["Grupo", "Proponentes", "Taxa de maus"], [["Aprovados pelos dois", "6.100", "5,6%"], ["Swap-out (aprovados só pelo modelo atual)", "900", "13,1%"], ["Swap-in (aprovados só pelo modelo novo)", "900", "4,2%"], ["Recusados pelos dois", "2.100", "—"]])
+             + "<p>Com a mesma taxa de aprovação, o modelo novo deixa de fora 900 proponentes com 13,1% de maus e aprova 900 com 4,2%. Toda a melhora vem dessa troca.</p>"),
+            ("Os swap-in exigem cuidado", "<p>Os swap-in foram recusados no passado, então muitas vezes o resultado deles não é conhecido. A <a href=\"analise-inferencia-de-rejeitados.html\">inferência de rejeitados</a> o estima, e um teste ao vivo com uma parte pequena do fluxo o confirma.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["O Champion–Challenger compara os dois modelos no mesmo ponto de operação (os X% de maior risco), com as duas matrizes de confusão e a matriz marginal de diferenças.", "O scorecard diferencial mostra, faixa a faixa, onde o modelo novo concentra mais ou menos eventos.", "A aba de camadas de decisão calcula o resultado econômico dos dois modelos no ponto de corte."])),
+        ],
+        FAQ=[("O que é um swap-in?", "Um proponente recusado pelo modelo ou pela política atual e aprovado pelo novo."),
+             ("Por que comparar com a mesma taxa de aprovação?", "Para que a diferença reflita uma ordenação melhor e não simplesmente aprovar mais ou menos proponentes."),
+             ("Como sei como os swap-in teriam se comportado?", "Com inferência de rejeitados sobre dados históricos e, antes da implantação completa, um teste ao vivo com uma parte pequena dos proponentes.")],
+        MORE=[("como-fazer-um-teste-champion-challenger.html", "Como fazer um teste champion–challenger"), ("modelo-campeao-desafiante.html", "Champion–challenger"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados"), ("taxa-de-maus-bad-rate.html", "Taxa de maus (bad rate)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Overfitting
+OVERFIT = {
+    "en": dict(
+        FILE="overfitting.html", TERM="Overfitting",
+        TITLE="Overfitting in machine learning: how to detect and prevent it",
+        DESC="What overfitting is, how to spot it by comparing train and test results and with learning curves, a worked credit example, and the main ways to prevent it: regularization, simpler models, cross-validation and out-of-time tests.",
+        SHORT="Overfitting happens when a model learns the noise and quirks of its training data instead of the general pattern. It shows excellent results on the data it was trained on and much weaker results on new data.",
+        SECTIONS=[
+            ("How to spot it", ul(["A large gap between train and test metrics, for example Gini 0.72 in training and 0.45 in testing.", "A learning curve where the training score stays far above the validation score.", "Results that change a lot between cross-validation folds.", "Many variables or very deep trees for a small amount of data."])),
+            ("Worked example (illustrative figures)", table(["Model", "Gini in training", "Gini in testing"], [["Deep trees, 300 variables", "0.72", "0.45"], ["Regularized, 40 variables", "0.52", "0.49"]])
+             + "<p>The second model looks worse in training but is better where it matters: on applicants it has never seen.</p>"),
+            ("How to prevent it", ul(["<strong>Regularization:</strong> ridge, lasso or elastic net in linear models; depth, leaf size and learning rate limits in tree models.", "<strong>Fewer, better variables.</strong>", "<strong>Cross-validation</strong> when data is limited, and an <strong>out-of-time test</strong> when the model will be used in the future.", "<strong>More data</strong>, for example by adding alternative data instead of adding more derived variables."])),
+            ("How Thorcast.AI helps", ul(["The evaluation tab shows metrics for train, test and train + test side by side, plus a learning curve.", "You can split by random percentage, by date vintages or with cross-validation (2 to 20 folds) when there are fewer rows.", "AutoML includes regularized logistic regressions and tuned tree models, and MJÖ flags metrics that look too good to be true."])),
+        ],
+        FAQ=[("What is the difference between overfitting and underfitting?", "Overfitting learns too much of the training data, including noise; underfitting learns too little and misses real patterns. Both perform poorly on new data."),
+             ("Is a small gap between train and test normal?", "Yes. Some gap is expected; what matters is that it is small and that test performance is stable over time."),
+             ("Does more data always fix overfitting?", "It helps a lot, but the variables and the model's complexity still need to match the size and quality of the data.")],
+        MORE=[("target-leakage.html", "Target leakage"), ("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("model-drift.html", "Model drift"), ("automl-platform.html", "AutoML platform"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="sobreajuste-overfitting.html", TERM="Sobreajuste (overfitting)",
+        TITLE="Sobreajuste (overfitting) en machine learning: cómo detectarlo y evitarlo",
+        DESC="Qué es el sobreajuste (overfitting), cómo detectarlo comparando resultados de entrenamiento y prueba y con curvas de aprendizaje, un ejemplo de crédito y las principales formas de evitarlo: regularización, modelos más simples, validación cruzada y pruebas fuera de tiempo.",
+        SHORT="El sobreajuste (overfitting) ocurre cuando un modelo aprende el ruido y las particularidades de sus datos de entrenamiento en lugar del patrón general. Muestra resultados excelentes en los datos con que se entrenó y mucho más débiles en datos nuevos.",
+        SECTIONS=[
+            ("Cómo detectarlo", ul(["Una gran diferencia entre las métricas de entrenamiento y de prueba, por ejemplo Gini 0,72 en entrenamiento y 0,45 en prueba.", "Una curva de aprendizaje en la que el resultado de entrenamiento queda muy por encima del de validación.", "Resultados que cambian mucho entre los pliegues de la validación cruzada.", "Muchas variables o árboles muy profundos para pocos datos."])),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Modelo", "Gini en entrenamiento", "Gini en prueba"], [["Árboles profundos, 300 variables", "0,72", "0,45"], ["Regularizado, 40 variables", "0,52", "0,49"]])
+             + "<p>El segundo modelo se ve peor en entrenamiento pero es mejor donde importa: con solicitantes que nunca ha visto.</p>"),
+            ("Cómo evitarlo", ul(["<strong>Regularización:</strong> ridge, lasso o elastic net en modelos lineales; límites de profundidad, tamaño de hoja y tasa de aprendizaje en modelos de árboles.", "<strong>Menos variables y mejores.</strong>", "<strong>Validación cruzada</strong> cuando hay pocos datos, y una <strong>prueba fuera de tiempo</strong> cuando el modelo se usará en el futuro.", "<strong>Más datos</strong>, por ejemplo sumando datos alternativos en lugar de más variables derivadas."])),
+            ("Cómo ayuda Thorcast.AI", ul(["La pestaña de evaluación muestra las métricas de entrenamiento, prueba y entrenamiento + prueba lado a lado, más una curva de aprendizaje.", "Puedes dividir por porcentaje aleatorio, por cosechas de fecha o con validación cruzada (de 2 a 20 pliegues) cuando hay menos filas.", "AutoML incluye regresiones logísticas regularizadas y modelos de árboles ajustados, y MJÖ avisa de métricas que parecen demasiado buenas para ser ciertas."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre sobreajuste y subajuste?", "El sobreajuste aprende demasiado de los datos de entrenamiento, incluido el ruido; el subajuste aprende muy poco y pierde patrones reales. Ambos rinden mal con datos nuevos."),
+             ("¿Es normal una pequeña diferencia entre entrenamiento y prueba?", "Sí. Algo de diferencia es esperable; lo importante es que sea pequeña y que el desempeño en prueba sea estable en el tiempo."),
+             ("¿Más datos siempre corrigen el sobreajuste?", "Ayudan mucho, pero las variables y la complejidad del modelo deben seguir acordes al tamaño y la calidad de los datos.")],
+        MORE=[("fuga-de-informacion-target-leakage.html", "Fuga de información (target leakage)"), ("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("deriva-del-modelo-drift.html", "Deriva del modelo (drift)"), ("plataforma-automl.html", "Plataforma de AutoML"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="overfitting-sobreajuste.html", TERM="Overfitting (sobreajuste)",
+        TITLE="Overfitting em machine learning: como detectar e evitar",
+        DESC="O que é overfitting (sobreajuste), como detectá-lo comparando resultados de treino e teste e com curvas de aprendizado, um exemplo de crédito e as principais formas de evitá-lo: regularização, modelos mais simples, validação cruzada e testes fora do tempo.",
+        SHORT="O overfitting (sobreajuste) acontece quando um modelo aprende o ruído e as particularidades dos dados de treino em vez do padrão geral. Mostra resultados excelentes nos dados em que foi treinado e bem mais fracos em dados novos.",
+        SECTIONS=[
+            ("Como detectar", ul(["Uma grande diferença entre as métricas de treino e de teste, por exemplo Gini 0,72 no treino e 0,45 no teste.", "Uma curva de aprendizado em que o resultado de treino fica bem acima do de validação.", "Resultados que mudam muito entre as dobras da validação cruzada.", "Muitas variáveis ou árvores muito profundas para poucos dados."])),
+            ("Exemplo resolvido (números ilustrativos)", table(["Modelo", "Gini no treino", "Gini no teste"], [["Árvores profundas, 300 variáveis", "0,72", "0,45"], ["Regularizado, 40 variáveis", "0,52", "0,49"]])
+             + "<p>O segundo modelo parece pior no treino, mas é melhor onde importa: em proponentes que nunca viu.</p>"),
+            ("Como evitar", ul(["<strong>Regularização:</strong> ridge, lasso ou elastic net em modelos lineares; limites de profundidade, tamanho de folha e taxa de aprendizado em modelos de árvores.", "<strong>Menos variáveis e melhores.</strong>", "<strong>Validação cruzada</strong> quando há poucos dados, e um <strong>teste fora do tempo</strong> quando o modelo será usado no futuro.", "<strong>Mais dados</strong>, por exemplo somando dados alternativos em vez de mais variáveis derivadas."])),
+            ("Como a Thorcast.AI ajuda", ul(["A aba de avaliação mostra as métricas de treino, teste e treino + teste lado a lado, além de uma curva de aprendizado.", "Você pode dividir por porcentagem aleatória, por safras de data ou com validação cruzada (de 2 a 20 dobras) quando há menos linhas.", "O AutoML inclui regressões logísticas regularizadas e modelos de árvores ajustados, e o MJÖ avisa sobre métricas que parecem boas demais para ser verdade."])),
+        ],
+        FAQ=[("Qual a diferença entre overfitting e underfitting?", "O overfitting aprende demais dos dados de treino, incluindo o ruído; o underfitting aprende de menos e perde padrões reais. Os dois vão mal em dados novos."),
+             ("É normal uma pequena diferença entre treino e teste?", "Sim. Alguma diferença é esperada; o importante é que seja pequena e que o desempenho no teste seja estável no tempo."),
+             ("Mais dados sempre corrigem o overfitting?", "Ajudam muito, mas as variáveis e a complexidade do modelo precisam continuar de acordo com o tamanho e a qualidade dos dados.")],
+        MORE=[("vazamento-de-dados-target-leakage.html", "Vazamento do alvo (target leakage)"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("deriva-do-modelo-drift.html", "Deriva do modelo (drift)"), ("plataforma-de-automl.html", "Plataforma de AutoML"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- CLTV
+CLTV = {
+    "en": dict(
+        FILE="customer-lifetime-value-cltv.html", TERM="Customer lifetime value (CLTV)",
+        TITLE="Customer lifetime value (CLTV): formula, example and use in retention",
+        DESC="What customer lifetime value (CLTV) is, a simple formula with retention and discount rate, a worked example, and how CLTV decides whether a retention offer, a credit approval or a cross-sell campaign pays off.",
+        SHORT="Customer lifetime value (CLTV) is the total margin a customer is expected to bring over the whole relationship, net of costs and usually discounted to today. It tells a business how much it is worth spending to win, keep or grow each customer.",
+        SECTIONS=[
+            ("A simple formula", FORMULA.format("CLTV ≈ annual margin × 1 ÷ (1 − retention rate) &nbsp;·&nbsp; discounted: margin × (1 + d) ÷ (1 + d − retention)")
+             + "<p><strong>Example (illustrative):</strong> a margin of 240 a year and 80% annual retention give an expected lifetime of 5 years and a CLTV of about 1,200; discounted at 10% a year, about 880.</p>"),
+            ("CLTV in a retention decision (illustrative figures)", FORMULA.format("Value of contacting = churn probability × CLTV × offer success rate − offer cost")
+             + table(["Customer", "Churn probability", "Value of contacting"], [["High risk", "30%", "0.30 × 1,200 × 25% − 40 = <strong>+50</strong>"], ["Low risk", "10%", "0.10 × 1,200 × 25% − 40 = <strong>−10</strong>"]])
+             + "<p>It pays to contact the first customer and not the second. The same logic sets how many customers a campaign should reach.</p>"),
+            ("Where CLTV is used", ul(["<strong>Retention:</strong> how much an offer to keep each customer is worth.", "<strong>Origination:</strong> the value of approving a customer goes beyond the first loan.", "<strong>Cross-sell and acquisition:</strong> how much to spend to win or grow each segment."])),
+            ("How Thorcast.AI helps", ul(["The Churn &amp; attrition decision layer calculates, band by band, the expected value recovered per contacted customer from the churn probability, an editable CLTV per score band, the offer cost and its success rate.", "Propensity-to-buy and cross-sell decision layers turn propensity into expected return at every cutoff.", "Champion–Challenger compares the economic result of two models with the same inputs."])),
+        ],
+        FAQ=[("What is the difference between CLTV and revenue per customer?", "CLTV uses margin, not revenue, and covers the whole expected relationship, not one period."),
+             ("Should CLTV be discounted?", "For long relationships, yes: a margin received in five years is worth less than one received today."),
+             ("Can CLTV differ by risk band?", "Yes. Riskier or less engaged customers often have shorter relationships and lower CLTV, which is why it is useful to set it per score band.")],
+        MORE=[("what-is-churn.html", "What is churn"), ("propensity-model.html", "Propensity model"), ("lift-chart.html", "Lift and cumulative gains"), ("churn-prediction-software.html", "Churn prediction software"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="valor-de-vida-del-cliente-cltv.html", TERM="Valor de vida del cliente (CLTV)",
+        TITLE="Valor de vida del cliente (CLTV): fórmula, ejemplo y uso en retención",
+        DESC="Qué es el valor de vida del cliente (CLTV), una fórmula simple con retención y tasa de descuento, un ejemplo resuelto, y cómo el CLTV decide si conviene una oferta de retención, una aprobación de crédito o una campaña de venta cruzada.",
+        SHORT="El valor de vida del cliente (CLTV, por customer lifetime value) es el margen total que se espera que un cliente aporte durante toda la relación, neto de costos y normalmente descontado a hoy. Indica cuánto vale la pena gastar para ganar, retener o hacer crecer a cada cliente.",
+        SECTIONS=[
+            ("Una fórmula simple", FORMULA.format("CLTV ≈ margen anual × 1 ÷ (1 − tasa de retención) &nbsp;·&nbsp; descontado: margen × (1 + d) ÷ (1 + d − retención)")
+             + "<p><strong>Ejemplo (ilustrativo):</strong> un margen de 240 al año y una retención anual de 80 % dan una vida esperada de 5 años y un CLTV de unos 1.200; descontado al 10 % anual, unos 880.</p>"),
+            ("El CLTV en una decisión de retención (cifras ilustrativas)", FORMULA.format("Valor de contactar = probabilidad de fuga × CLTV × tasa de éxito de la oferta − costo de la oferta")
+             + table(["Cliente", "Probabilidad de fuga", "Valor de contactar"], [["Riesgo alto", "30 %", "0,30 × 1.200 × 25 % − 40 = <strong>+50</strong>"], ["Riesgo bajo", "10 %", "0,10 × 1.200 × 25 % − 40 = <strong>−10</strong>"]])
+             + "<p>Conviene contactar al primer cliente y no al segundo. La misma lógica fija a cuántos clientes debe llegar una campaña.</p>"),
+            ("Dónde se usa el CLTV", ul(["<strong>Retención:</strong> cuánto vale una oferta para retener a cada cliente.", "<strong>Originación:</strong> el valor de aprobar a un cliente va más allá del primer crédito.", "<strong>Venta cruzada y adquisición:</strong> cuánto gastar para ganar o hacer crecer cada segmento."])),
+            ("Cómo ayuda Thorcast.AI", ul(["La capa de decisión de fuga de clientes (Churn &amp; attrition) calcula, tramo a tramo, el valor esperado recuperado por cliente contactado a partir de la probabilidad de fuga, un CLTV editable por tramo de score, el costo de la oferta y su tasa de éxito.", "Las capas de decisión de propensión de compra y venta cruzada convierten la propensión en retorno esperado en cada punto de corte.", "Champion–Challenger compara el resultado económico de dos modelos con los mismos supuestos."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre el CLTV y el ingreso por cliente?", "El CLTV usa margen, no ingreso, y abarca toda la relación esperada, no un solo período."),
+             ("¿Conviene descontar el CLTV?", "En relaciones largas, sí: un margen que llega en cinco años vale menos que uno que llega hoy."),
+             ("¿El CLTV puede variar por tramo de riesgo?", "Sí. Los clientes más riesgosos o menos comprometidos suelen tener relaciones más cortas y un CLTV menor, por eso es útil fijarlo por tramo de score.")],
+        MORE=[("que-es-churn.html", "Qué es el churn"), ("modelo-de-propension.html", "Modelo de propensión"), ("curva-lift-modelo-predictivo.html", "Lift y ganancias acumuladas"), ("software-prediccion-churn.html", "Software de predicción de churn"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="valor-do-tempo-de-vida-do-cliente-cltv.html", TERM="Valor do tempo de vida do cliente (CLTV)",
+        TITLE="Valor do tempo de vida do cliente (CLTV): fórmula, exemplo e uso na retenção",
+        DESC="O que é o valor do tempo de vida do cliente (CLTV), uma fórmula simples com retenção e taxa de desconto, um exemplo resolvido, e como o CLTV decide se vale a pena uma oferta de retenção, uma aprovação de crédito ou uma campanha de venda cruzada.",
+        SHORT="O valor do tempo de vida do cliente (CLTV, de customer lifetime value) é a margem total que se espera que um cliente traga durante todo o relacionamento, líquida de custos e normalmente descontada para hoje. Indica quanto vale a pena gastar para ganhar, reter ou fazer crescer cada cliente.",
+        SECTIONS=[
+            ("Uma fórmula simples", FORMULA.format("CLTV ≈ margem anual × 1 ÷ (1 − taxa de retenção) &nbsp;·&nbsp; descontado: margem × (1 + d) ÷ (1 + d − retenção)")
+             + "<p><strong>Exemplo (ilustrativo):</strong> uma margem de 240 por ano e retenção anual de 80% dão uma vida esperada de 5 anos e um CLTV de cerca de 1.200; descontado a 10% ao ano, cerca de 880.</p>"),
+            ("O CLTV em uma decisão de retenção (números ilustrativos)", FORMULA.format("Valor de contatar = probabilidade de churn × CLTV × taxa de sucesso da oferta − custo da oferta")
+             + table(["Cliente", "Probabilidade de churn", "Valor de contatar"], [["Risco alto", "30%", "0,30 × 1.200 × 25% − 40 = <strong>+50</strong>"], ["Risco baixo", "10%", "0,10 × 1.200 × 25% − 40 = <strong>−10</strong>"]])
+             + "<p>Vale a pena contatar o primeiro cliente e não o segundo. A mesma lógica define quantos clientes uma campanha deve alcançar.</p>"),
+            ("Onde o CLTV é usado", ul(["<strong>Retenção:</strong> quanto vale uma oferta para reter cada cliente.", "<strong>Concessão:</strong> o valor de aprovar um cliente vai além do primeiro empréstimo.", "<strong>Venda cruzada e aquisição:</strong> quanto gastar para ganhar ou fazer crescer cada segmento."])),
+            ("Como a Thorcast.AI ajuda", ul(["A camada de decisão de churn (Churn &amp; attrition) calcula, faixa a faixa, o valor esperado recuperado por cliente contatado a partir da probabilidade de churn, um CLTV editável por faixa de score, o custo da oferta e a taxa de sucesso.", "As camadas de decisão de propensão de compra e venda cruzada transformam a propensão em retorno esperado em cada ponto de corte.", "O Champion–Challenger compara o resultado econômico de dois modelos com as mesmas premissas."])),
+        ],
+        FAQ=[("Qual a diferença entre CLTV e receita por cliente?", "O CLTV usa margem, não receita, e cobre todo o relacionamento esperado, não um único período."),
+             ("Deve-se descontar o CLTV?", "Em relacionamentos longos, sim: uma margem recebida daqui a cinco anos vale menos que uma recebida hoje."),
+             ("O CLTV pode variar por faixa de risco?", "Sim. Clientes mais arriscados ou menos engajados costumam ter relacionamentos mais curtos e CLTV menor, por isso é útil defini-lo por faixa de score.")],
+        MORE=[("o-que-e-churn.html", "O que é churn"), ("modelo-de-propensao.html", "Modelo de propensão"), ("curva-lift-modelo-preditivo.html", "Lift e ganhos acumulados"), ("software-de-previsao-de-churn.html", "Software de previsão de churn"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Propensity
+PROPENSITY = {
+    "en": dict(
+        FILE="propensity-model.html", TERM="Propensity model",
+        TITLE="Propensity model: predicting who will buy, respond or pay",
+        DESC="What a propensity model is, common types (propensity to buy, cross-sell, respond, pay), how to build one, a worked cross-sell example with contact cost and margin, and how to choose how many customers to contact.",
+        SHORT="A propensity model estimates how likely each customer is to take a specific action, such as buying a product, responding to an offer, accepting a payment arrangement or paying a debt. It ranks customers so that limited contacts and budget go where the action is most likely.",
+        SECTIONS=[
+            ("Common propensity models", table(["Model", "Action predicted", "Typical use"], [["Propensity to buy", "Buys a given product", "Acquisition and upsell"], ["Cross-sell", "Adds a second product", "Campaigns to the current base"], ["Propensity to pay", "Pays an overdue debt", "Collections prioritization"], ["Lead qualification", "A lead becomes a customer", "Sales team focus"]])),
+            ("Worked example (illustrative figures)", "<p>A bank offers a second product to 50,000 customers. The average take-up rate is 3%; contacting costs 2 and each sale brings a margin of 150.</p>"
+             + table(["Group", "Take-up rate", "Value per contact"], [["Top 10% by propensity", "12%", "0.12 × 150 − 2 = <strong>+16.0</strong>"], ["Average customer", "3%", "0.03 × 150 − 2 = <strong>+2.5</strong>"], ["Bottom 50%", "1%", "0.01 × 150 − 2 = <strong>−0.5</strong>"]])
+             + "<p>Contacting the bottom half loses money; focusing on the top groups multiplies the return of the campaign.</p>"),
+            ("How to build one", ul(["Define the action and the time window, for example a purchase within 60 days of the offer.", "Use the customer's history as it was before the offer, to avoid leakage.", "Validate ranking with lift and gains in the top deciles, not only AUC.", "Choose how many customers to contact from the economics: contact cost, margin and capacity."])),
+            ("How Thorcast.AI helps", ul(["MJÖ builds and compares propensity models and explains which signals drive each score.", "Decision layers for lead qualification, propensity to buy, cross-sell and propensity to pay turn the score into expected return at every cutoff.", "Alternative data from an email, phone or address adds signals for customers with little history."])),
+        ],
+        FAQ=[("What is the difference between a propensity model and a churn model?", "A churn model is a propensity model for one action: leaving. The same method applies to buying, responding or paying."),
+             ("How do I measure a propensity model?", "With lift and cumulative gains in the top deciles and, after the campaign, with a control group that was not contacted."),
+             ("How many customers should I contact?", "Until the expected value of one more contact, propensity × margin − cost, stops being positive or the team's capacity runs out.")],
+        MORE=[("lift-chart.html", "Lift and cumulative gains"), ("customer-lifetime-value-cltv.html", "Customer lifetime value (CLTV)"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay"), ("confusion-matrix.html", "Confusion matrix"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="modelo-de-propension.html", TERM="Modelo de propensión",
+        TITLE="Modelo de propensión: predecir quién comprará, responderá o pagará",
+        DESC="Qué es un modelo de propensión, sus tipos más comunes (propensión de compra, venta cruzada, respuesta, pago), cómo construirlo, un ejemplo de venta cruzada con costo de contacto y margen, y cómo decidir a cuántos clientes contactar.",
+        SHORT="Un modelo de propensión estima qué tan probable es que cada cliente realice una acción específica, como comprar un producto, responder a una oferta, aceptar un acuerdo de pago o pagar una deuda. Ordena a los clientes para que los contactos y el presupuesto limitados vayan donde la acción es más probable.",
+        SECTIONS=[
+            ("Modelos de propensión comunes", table(["Modelo", "Acción que predice", "Uso típico"], [["Propensión de compra", "Compra un producto dado", "Adquisición y upsell"], ["Venta cruzada", "Suma un segundo producto", "Campañas a la base actual"], ["Propensión a pagar", "Paga una deuda atrasada", "Priorización de cobranza"], ["Calificación de leads", "Un lead se convierte en cliente", "Foco del equipo comercial"]])),
+            ("Ejemplo resuelto (cifras ilustrativas)", "<p>Un banco ofrece un segundo producto a 50.000 clientes. La tasa promedio de contratación es 3 %; contactar cuesta 2 y cada venta deja un margen de 150.</p>"
+             + table(["Grupo", "Tasa de contratación", "Valor por contacto"], [["10 % de mayor propensión", "12 %", "0,12 × 150 − 2 = <strong>+16,0</strong>"], ["Cliente promedio", "3 %", "0,03 × 150 − 2 = <strong>+2,5</strong>"], ["50 % de menor propensión", "1 %", "0,01 × 150 − 2 = <strong>−0,5</strong>"]])
+             + "<p>Contactar a la mitad inferior pierde dinero; enfocarse en los primeros grupos multiplica el retorno de la campaña.</p>"),
+            ("Cómo construirlo", ul(["Define la acción y la ventana de tiempo, por ejemplo una compra dentro de los 60 días posteriores a la oferta.", "Usa la historia del cliente tal como estaba antes de la oferta, para evitar fuga de información.", "Valida el ordenamiento con lift y ganancias en los primeros deciles, no solo con el AUC.", "Decide a cuántos clientes contactar según la economía: costo de contacto, margen y capacidad."])),
+            ("Cómo ayuda Thorcast.AI", ul(["MJÖ construye y compara modelos de propensión y explica qué señales determinan cada score.", "Las capas de decisión de calificación de leads, propensión de compra, venta cruzada y propensión a pagar convierten el score en retorno esperado en cada punto de corte.", "Los datos alternativos a partir de un email, un teléfono o una dirección suman señales para clientes con poco historial."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre un modelo de propensión y uno de fuga?", "Un modelo de fuga es un modelo de propensión para una acción: irse. El mismo método sirve para comprar, responder o pagar."),
+             ("¿Cómo mido un modelo de propensión?", "Con lift y ganancias acumuladas en los primeros deciles y, después de la campaña, con un grupo de control que no fue contactado."),
+             ("¿A cuántos clientes debo contactar?", "Hasta que el valor esperado de un contacto más, propensión × margen − costo, deje de ser positivo o se acabe la capacidad del equipo.")],
+        MORE=[("curva-lift-modelo-predictivo.html", "Lift y ganancias acumuladas"), ("valor-de-vida-del-cliente-cltv.html", "Valor de vida del cliente (CLTV)"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar"), ("matriz-de-confusion.html", "Matriz de confusión"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="modelo-de-propensao.html", TERM="Modelo de propensão",
+        TITLE="Modelo de propensão: prever quem vai comprar, responder ou pagar",
+        DESC="O que é um modelo de propensão, os tipos mais comuns (propensão de compra, venda cruzada, resposta, pagamento), como construí-lo, um exemplo de venda cruzada com custo de contato e margem, e como decidir quantos clientes contatar.",
+        SHORT="Um modelo de propensão estima a probabilidade de cada cliente realizar uma ação específica, como comprar um produto, responder a uma oferta, aceitar um acordo de pagamento ou pagar uma dívida. Ordena os clientes para que os contatos e o orçamento limitados vão para onde a ação é mais provável.",
+        SECTIONS=[
+            ("Modelos de propensão comuns", table(["Modelo", "Ação que prevê", "Uso típico"], [["Propensão de compra", "Compra um produto dado", "Aquisição e upsell"], ["Venda cruzada", "Soma um segundo produto", "Campanhas para a base atual"], ["Propensão a pagar", "Paga uma dívida em atraso", "Priorização da cobrança"], ["Qualificação de leads", "Um lead vira cliente", "Foco da equipe comercial"]])),
+            ("Exemplo resolvido (números ilustrativos)", "<p>Um banco oferece um segundo produto a 50.000 clientes. A taxa média de contratação é 3%; contatar custa 2 e cada venda deixa uma margem de 150.</p>"
+             + table(["Grupo", "Taxa de contratação", "Valor por contato"], [["10% de maior propensão", "12%", "0,12 × 150 − 2 = <strong>+16,0</strong>"], ["Cliente médio", "3%", "0,03 × 150 − 2 = <strong>+2,5</strong>"], ["50% de menor propensão", "1%", "0,01 × 150 − 2 = <strong>−0,5</strong>"]])
+             + "<p>Contatar a metade inferior perde dinheiro; focar nos primeiros grupos multiplica o retorno da campanha.</p>"),
+            ("Como construir", ul(["Defina a ação e a janela de tempo, por exemplo uma compra em até 60 dias depois da oferta.", "Use o histórico do cliente como estava antes da oferta, para evitar vazamento.", "Valide a ordenação com lift e ganhos nos primeiros decis, não só com o AUC.", "Decida quantos clientes contatar pela economia: custo de contato, margem e capacidade."])),
+            ("Como a Thorcast.AI ajuda", ul(["O MJÖ constrói e compara modelos de propensão e explica quais sinais determinam cada score.", "As camadas de decisão de qualificação de leads, propensão de compra, venda cruzada e propensão a pagar transformam o score em retorno esperado em cada ponto de corte.", "Os dados alternativos a partir de um e-mail, telefone ou endereço somam sinais para clientes com pouco histórico."])),
+        ],
+        FAQ=[("Qual a diferença entre um modelo de propensão e um de churn?", "Um modelo de churn é um modelo de propensão para uma ação: sair. O mesmo método serve para comprar, responder ou pagar."),
+             ("Como meço um modelo de propensão?", "Com lift e ganhos acumulados nos primeiros decis e, depois da campanha, com um grupo de controle que não foi contatado."),
+             ("Quantos clientes devo contatar?", "Até que o valor esperado de mais um contato, propensão × margem − custo, deixe de ser positivo ou acabe a capacidade da equipe.")],
+        MORE=[("curva-lift-modelo-preditivo.html", "Lift e ganhos acumulados"), ("valor-do-tempo-de-vida-do-cliente-cltv.html", "Valor do tempo de vida do cliente (CLTV)"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar"), ("matriz-de-confusao.html", "Matriz de confusão"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Bad rate
+BADRATE = {
+    "en": dict(
+        FILE="bad-rate.html", TERM="Bad rate",
+        TITLE="Bad rate in credit: definition, marginal vs cumulative and example",
+        DESC="What the bad rate is, how to define a bad account and the observation window, the difference between cumulative and marginal bad rate at a cutoff, and a worked example by score band.",
+        SHORT="The bad rate is the share of accounts that turned out bad, according to a fixed definition (for example 90+ days past due) within a fixed window (for example 12 months). It is the basic measure of risk for a segment, a score band or the population approved at a cutoff.",
+        SECTIONS=[
+            ("Defining bad", ul(["<strong>Event:</strong> for example 60+ or 90+ days past due, a charge-off or a restructuring.", "<strong>Window:</strong> how long each account is observed, for example 12 months from origination.", "<strong>Indeterminates:</strong> accounts that are neither clearly good nor bad are often left out of model development.", "Keep the same definition when comparing models, periods or vendors."])),
+            ("Cumulative and marginal bad rate (illustrative figures)", "<p>Score bands from safest to riskiest:</p>"
+             + table(["Approved bands", "Applicants approved", "Bads", "Cumulative bad rate", "Marginal bad rate of the last band"], [["Bands 5 and 4", "4,870", "170", "3.5%", "4.8%"], ["Bands 5, 4 and 3", "6,950", "350", "5.0%", "8.7%"]])
+             + "<p>Adding band 3 lifts the cumulative bad rate only from 3.5% to 5.0%, but the applicants added have a bad rate of 8.7%. Cutoff decisions should look at the marginal bad rate: it is the risk of the customers you are actually adding.</p>"),
+            ("Bad rate and economics", "<p>Whether an 8.7% marginal bad rate is acceptable depends on the margin of a good loan and the loss on a bad one. With a margin of 300 and a loss of 2,000, a band breaks even at about a 13% bad rate (300 ÷ 2,300), so band 3 still adds value.</p>"),
+            ("How Thorcast.AI helps", ul(["Every model shows the event rate by score band (5, 10 or 20 bands) on test data.", "Decision layers show approval, bad rate and economic impact at every cutoff, so the marginal decision is visible.", "Model Monitoring compares modeling and observed bad rates by score decile."])),
+        ],
+        FAQ=[("What is the difference between bad rate and default rate?", "They are often used interchangeably. Bad rate depends on the lender's own definition of bad; default rate usually follows a formal definition such as 90+ days past due."),
+             ("Why does the bad rate depend on the window?", "Because loans keep going bad as they age. A 6-month bad rate is lower than a 12-month one for the same loans; vintage analysis shows how it grows."),
+             ("What is a marginal bad rate?", "The bad rate of the last group of applicants added by moving the cutoff. It is the right measure for deciding whether to approve that group.")],
+        MORE=[("credit-cutoff-optimization.html", "Credit cutoff optimization"), ("probability-of-default.html", "Probability of default (PD)"), ("vintage-analysis.html", "Vintage analysis"), ("swap-set-analysis.html", "Swap set analysis"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="tasa-de-malos-bad-rate.html", TERM="Tasa de malos (bad rate)",
+        TITLE="Tasa de malos (bad rate) en crédito: definición, marginal frente a acumulada y ejemplo",
+        DESC="Qué es la tasa de malos (bad rate), cómo definir una cuenta mala y la ventana de observación, la diferencia entre tasa de malos acumulada y marginal en un punto de corte, y un ejemplo por tramo de score.",
+        SHORT="La tasa de malos (bad rate) es la proporción de cuentas que resultaron malas según una definición fija (por ejemplo 90 o más días de mora) dentro de una ventana fija (por ejemplo 12 meses). Es la medida básica de riesgo de un segmento, de un tramo de score o de la población aprobada en un punto de corte.",
+        SECTIONS=[
+            ("Definir qué es malo", ul(["<strong>Evento:</strong> por ejemplo 60 o 90 días de mora o más, un castigo o una reestructuración.", "<strong>Ventana:</strong> cuánto tiempo se observa cada cuenta, por ejemplo 12 meses desde el otorgamiento.", "<strong>Indeterminados:</strong> las cuentas que no son claramente buenas ni malas suelen quedar fuera del desarrollo del modelo.", "Mantén la misma definición al comparar modelos, períodos o proveedores."])),
+            ("Tasa de malos acumulada y marginal (cifras ilustrativas)", "<p>Tramos de score del más seguro al más riesgoso:</p>"
+             + table(["Tramos aprobados", "Solicitantes aprobados", "Malos", "Tasa de malos acumulada", "Tasa de malos marginal del último tramo"], [["Tramos 5 y 4", "4.870", "170", "3,5 %", "4,8 %"], ["Tramos 5, 4 y 3", "6.950", "350", "5,0 %", "8,7 %"]])
+             + "<p>Sumar el tramo 3 sube la tasa acumulada solo de 3,5 % a 5,0 %, pero los solicitantes agregados tienen una tasa de malos de 8,7 %. Las decisiones de punto de corte deben mirar la tasa marginal: es el riesgo de los clientes que de verdad estás sumando.</p>"),
+            ("Tasa de malos y economía", "<p>Que una tasa marginal de 8,7 % sea aceptable depende del margen de un crédito bueno y de la pérdida de uno malo. Con un margen de 300 y una pérdida de 2.000, un tramo queda en equilibrio con una tasa de malos de cerca de 13 % (300 ÷ 2.300), así que el tramo 3 todavía suma valor.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["Cada modelo muestra la tasa de eventos por tramo de score (5, 10 o 20 tramos) en los datos de prueba.", "Las capas de decisión muestran aprobación, tasa de malos e impacto económico en cada punto de corte, así la decisión marginal queda a la vista.", "Model Monitoring compara la tasa de malos del modelamiento y la observada por decil de score."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre tasa de malos y tasa de incumplimiento?", "Se usan a menudo como sinónimos. La tasa de malos depende de la definición de malo de cada prestamista; la de incumplimiento suele seguir una definición formal, como 90 o más días de mora."),
+             ("¿Por qué la tasa de malos depende de la ventana?", "Porque los créditos siguen cayendo en mora a medida que envejecen. La tasa de malos a 6 meses es menor que a 12 para los mismos créditos; el análisis de cosechas muestra cómo crece."),
+             ("¿Qué es la tasa de malos marginal?", "La tasa de malos del último grupo de solicitantes que se suma al mover el punto de corte. Es la medida correcta para decidir si aprobar ese grupo.")],
+        MORE=[("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("analisis-de-cosechas-vintage.html", "Análisis de cosechas (vintage)"), ("analisis-swap-set.html", "Análisis de swap set"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="taxa-de-maus-bad-rate.html", TERM="Taxa de maus (bad rate)",
+        TITLE="Taxa de maus (bad rate) em crédito: definição, marginal versus acumulada e exemplo",
+        DESC="O que é a taxa de maus (bad rate), como definir uma conta má e a janela de observação, a diferença entre taxa de maus acumulada e marginal em um ponto de corte, e um exemplo por faixa de score.",
+        SHORT="A taxa de maus (bad rate) é a proporção de contas que se revelaram más segundo uma definição fixa (por exemplo 90 ou mais dias de atraso) dentro de uma janela fixa (por exemplo 12 meses). É a medida básica de risco de um segmento, de uma faixa de score ou da população aprovada em um ponto de corte.",
+        SECTIONS=[
+            ("Definir o que é mau", ul(["<strong>Evento:</strong> por exemplo 60 ou 90 dias de atraso ou mais, uma baixa a prejuízo ou uma reestruturação.", "<strong>Janela:</strong> por quanto tempo cada conta é observada, por exemplo 12 meses desde a concessão.", "<strong>Indeterminados:</strong> as contas que não são claramente boas nem más costumam ficar fora do desenvolvimento do modelo.", "Mantenha a mesma definição ao comparar modelos, períodos ou fornecedores."])),
+            ("Taxa de maus acumulada e marginal (números ilustrativos)", "<p>Faixas de score da mais segura à mais arriscada:</p>"
+             + table(["Faixas aprovadas", "Proponentes aprovados", "Maus", "Taxa de maus acumulada", "Taxa de maus marginal da última faixa"], [["Faixas 5 e 4", "4.870", "170", "3,5%", "4,8%"], ["Faixas 5, 4 e 3", "6.950", "350", "5,0%", "8,7%"]])
+             + "<p>Somar a faixa 3 sobe a taxa acumulada só de 3,5% para 5,0%, mas os proponentes adicionados têm taxa de maus de 8,7%. As decisões de ponto de corte devem olhar a taxa marginal: é o risco dos clientes que você realmente está somando.</p>"),
+            ("Taxa de maus e economia", "<p>Se uma taxa marginal de 8,7% é aceitável depende da margem de um empréstimo bom e da perda de um mau. Com margem de 300 e perda de 2.000, uma faixa fica em equilíbrio com taxa de maus de cerca de 13% (300 ÷ 2.300), então a faixa 3 ainda agrega valor.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["Cada modelo mostra a taxa de eventos por faixa de score (5, 10 ou 20 faixas) nos dados de teste.", "As camadas de decisão mostram aprovação, taxa de maus e impacto econômico em cada ponto de corte, então a decisão marginal fica visível.", "O Model Monitoring compara a taxa de maus da modelagem e a observada por decil de score."])),
+        ],
+        FAQ=[("Qual a diferença entre taxa de maus e taxa de inadimplência?", "Muitas vezes são usadas como sinônimos. A taxa de maus depende da definição de mau de cada credor; a de inadimplência costuma seguir uma definição formal, como 90 ou mais dias de atraso."),
+             ("Por que a taxa de maus depende da janela?", "Porque os empréstimos continuam entrando em atraso à medida que envelhecem. A taxa de maus em 6 meses é menor que em 12 para os mesmos empréstimos; a análise de safras mostra como ela cresce."),
+             ("O que é a taxa de maus marginal?", "A taxa de maus do último grupo de proponentes somado ao mover o ponto de corte. É a medida certa para decidir se aprovar esse grupo.")],
+        MORE=[("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("analise-de-safras-vintage.html", "Análise de safras (vintage)"), ("analise-swap-set.html", "Análise de swap set"), ("glossario.html", "Glossário completo")]),
+}
+
+TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD, SCORECARD, LGD, LEAKAGE, LIFT, CALIB, CONFUSION, DRIFT, SHAP, EAD, CHARGEOFF, SWAPSET, OVERFIT, CLTV, PROPENSITY, BADRATE]
