@@ -1288,4 +1288,229 @@ LIFT = {
         MORE=[("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("estatistica-ks-kolmogorov-smirnov.html", "Estatística KS"), ("o-que-e-churn.html", "O que é churn"), ("software-de-previsao-de-churn.html", "Software de previsão de churn"), ("glossario.html", "Glossário completo")]),
 }
 
-TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD, SCORECARD, LGD, LEAKAGE, LIFT]
+
+
+# ---------------------------------------------------------------- Calibration
+CALIB = {
+    "en": dict(
+        FILE="model-calibration.html", TERM="Model calibration",
+        TITLE="Model calibration: when predicted probabilities match reality",
+        DESC="What model calibration means, how to check it band by band and with a calibration curve, a worked example of a model that underestimates risk, and how Platt scaling and isotonic regression fix it.",
+        SHORT="A model is calibrated when its predicted probabilities match observed frequencies: among customers with a predicted 5% default probability, about 5 in 100 actually default. Ranking well and being calibrated are different properties, and pricing, provisions and cutoffs need both.",
+        SECTIONS=[
+            ("How to check calibration", ul(["Group customers into bands by predicted probability (for example deciles).", "Compare the average predicted probability with the observed event rate in each band.", "Plot both on a calibration curve: a calibrated model follows the diagonal.", "Repeat on recent data: calibration drifts when the population or the economy changes."])),
+            ("Worked example (illustrative figures)", table(["Band", "Predicted default rate", "Observed default rate"], [["Low risk", "2%", "4%"], ["Medium risk", "5%", "9%"], ["High risk", "10%", "17%"]])
+             + "<p>The model ranks correctly, since each band is riskier than the previous one, but it underestimates risk by almost half. Priced on these probabilities, the portfolio would be underpriced and under-provisioned. Recalibrating keeps the ranking and corrects the levels.</p>"),
+            ("How to recalibrate", ul(["<strong>Platt scaling:</strong> fits a logistic curve that maps the model's scores to corrected probabilities.", "<strong>Isotonic regression:</strong> a flexible, monotonic mapping, useful with enough data.", "<strong>Intercept adjustment:</strong> shifts all probabilities when only the average default rate changed."])
+             + "<p>Recalibration does not change the order of customers, so Gini and KS stay the same.</p>"),
+            ("How Thorcast.AI helps", ul(["The evaluation metrics of every classification model include a calibration chart, next to Gini, KS, ROC and scorebands.", "Reject inference offers Platt scaling or isotonic regression to calibrate probabilities.", "Model Monitoring compares modeling and observed bad rates by score decile and recommends recalibration when both the population and the model's performance have moved."])),
+        ],
+        FAQ=[("Does a high Gini mean the model is calibrated?", "No. Gini measures ranking; calibration measures whether the probability levels are right. A model can rank very well and still predict too few or too many defaults."),
+             ("When does calibration matter most?", "Whenever you act on the probability itself: pricing, provisions, expected-loss calculations and cutoffs based on economics."),
+             ("Why does a model lose calibration?", "Because the population, the product, the policy or the economic cycle changed after the model was trained.")],
+        MORE=[("probability-of-default.html", "Probability of default (PD)"), ("model-drift.html", "Model drift"), ("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("population-stability-index.html", "Population Stability Index (PSI)"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="calibracion-de-modelos.html", TERM="Calibración de modelos",
+        TITLE="Calibración de modelos: cuando las probabilidades coinciden con la realidad",
+        DESC="Qué significa calibrar un modelo, cómo revisarlo tramo a tramo y con una curva de calibración, un ejemplo de un modelo que subestima el riesgo y cómo lo corrigen Platt scaling y la regresión isotónica.",
+        SHORT="Un modelo está calibrado cuando sus probabilidades predichas coinciden con las frecuencias observadas: entre los clientes con 5 % de probabilidad de incumplimiento predicha, unos 5 de cada 100 incumplen de verdad. Ordenar bien y estar calibrado son propiedades distintas, y los precios, las provisiones y los puntos de corte necesitan ambas.",
+        SECTIONS=[
+            ("Cómo revisar la calibración", ul(["Agrupa a los clientes en tramos según la probabilidad predicha (por ejemplo deciles).", "Compara la probabilidad promedio predicha con la tasa de eventos observada en cada tramo.", "Grafica ambas en una curva de calibración: un modelo calibrado sigue la diagonal.", "Repite con datos recientes: la calibración se desvía cuando cambian la población o la economía."])),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Tramo", "Incumplimiento predicho", "Incumplimiento observado"], [["Riesgo bajo", "2 %", "4 %"], ["Riesgo medio", "5 %", "9 %"], ["Riesgo alto", "10 %", "17 %"]])
+             + "<p>El modelo ordena bien, porque cada tramo es más riesgoso que el anterior, pero subestima el riesgo en casi la mitad. Con estos precios la cartera quedaría subvalorada y con provisiones insuficientes. Recalibrar mantiene el orden y corrige los niveles.</p>"),
+            ("Cómo recalibrar", ul(["<strong>Platt scaling:</strong> ajusta una curva logística que transforma los scores del modelo en probabilidades corregidas.", "<strong>Regresión isotónica:</strong> una transformación flexible y monótona, útil cuando hay suficientes datos.", "<strong>Ajuste del intercepto:</strong> desplaza todas las probabilidades cuando solo cambió la tasa promedio de incumplimiento."])
+             + "<p>Recalibrar no cambia el orden de los clientes, así que el Gini y el KS se mantienen.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["Las métricas de evaluación de cada modelo de clasificación incluyen un gráfico de calibración, junto al Gini, el KS, la curva ROC y los tramos de score.", "La inferencia de rechazados ofrece Platt scaling o regresión isotónica para calibrar las probabilidades.", "Model Monitoring compara la tasa de malos del modelamiento y la observada por decil de score, y recomienda recalibrar cuando se movieron tanto la población como el desempeño del modelo."])),
+        ],
+        FAQ=[("¿Un Gini alto significa que el modelo está calibrado?", "No. El Gini mide el ordenamiento; la calibración mide si los niveles de probabilidad son correctos. Un modelo puede ordenar muy bien y aun así predecir muy pocos o demasiados incumplimientos."),
+             ("¿Cuándo importa más la calibración?", "Siempre que actúas sobre la probabilidad misma: precios, provisiones, cálculos de pérdida esperada y puntos de corte basados en la economía."),
+             ("¿Por qué un modelo pierde calibración?", "Porque cambiaron la población, el producto, la política o el ciclo económico después de entrenar el modelo.")],
+        MORE=[("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("deriva-del-modelo-drift.html", "Deriva del modelo (drift)"), ("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("indice-de-estabilidad-poblacional.html", "Índice de estabilidad poblacional (PSI)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="calibracao-de-modelos.html", TERM="Calibração de modelos",
+        TITLE="Calibração de modelos: quando as probabilidades batem com a realidade",
+        DESC="O que significa calibrar um modelo, como verificar faixa a faixa e com uma curva de calibração, um exemplo de modelo que subestima o risco e como o Platt scaling e a regressão isotônica o corrigem.",
+        SHORT="Um modelo está calibrado quando as probabilidades previstas batem com as frequências observadas: entre os clientes com 5% de probabilidade de inadimplência prevista, cerca de 5 em 100 ficam inadimplentes de fato. Ordenar bem e estar calibrado são propriedades diferentes, e preço, provisões e pontos de corte precisam das duas.",
+        SECTIONS=[
+            ("Como verificar a calibração", ul(["Agrupe os clientes em faixas pela probabilidade prevista (por exemplo decis).", "Compare a probabilidade média prevista com a taxa de eventos observada em cada faixa.", "Plote as duas em uma curva de calibração: um modelo calibrado segue a diagonal.", "Repita com dados recentes: a calibração se desvia quando a população ou a economia mudam."])),
+            ("Exemplo resolvido (números ilustrativos)", table(["Faixa", "Inadimplência prevista", "Inadimplência observada"], [["Risco baixo", "2%", "4%"], ["Risco médio", "5%", "9%"], ["Risco alto", "10%", "17%"]])
+             + "<p>O modelo ordena bem, porque cada faixa é mais arriscada que a anterior, mas subestima o risco em quase metade. Com esses preços a carteira ficaria subprecificada e com provisões insuficientes. Recalibrar mantém a ordem e corrige os níveis.</p>"),
+            ("Como recalibrar", ul(["<strong>Platt scaling:</strong> ajusta uma curva logística que transforma os scores do modelo em probabilidades corrigidas.", "<strong>Regressão isotônica:</strong> uma transformação flexível e monotônica, útil quando há dados suficientes.", "<strong>Ajuste do intercepto:</strong> desloca todas as probabilidades quando só mudou a taxa média de inadimplência."])
+             + "<p>Recalibrar não muda a ordem dos clientes, então o Gini e o KS se mantêm.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["As métricas de avaliação de cada modelo de classificação incluem um gráfico de calibração, ao lado do Gini, do KS, da curva ROC e das faixas de score.", "A inferência de rejeitados oferece Platt scaling ou regressão isotônica para calibrar as probabilidades.", "O Model Monitoring compara a taxa de maus da modelagem e a observada por decil de score, e recomenda recalibrar quando mudaram tanto a população quanto o desempenho do modelo."])),
+        ],
+        FAQ=[("Um Gini alto significa que o modelo está calibrado?", "Não. O Gini mede a ordenação; a calibração mede se os níveis de probabilidade estão certos. Um modelo pode ordenar muito bem e ainda prever inadimplência de menos ou demais."),
+             ("Quando a calibração importa mais?", "Sempre que você age sobre a própria probabilidade: preço, provisões, cálculos de perda esperada e pontos de corte baseados na economia."),
+             ("Por que um modelo perde calibração?", "Porque a população, o produto, a política ou o ciclo econômico mudaram depois do treino do modelo.")],
+        MORE=[("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("deriva-do-modelo-drift.html", "Deriva do modelo (drift)"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("indice-de-estabilidade-populacional.html", "Índice de estabilidade populacional (PSI)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Confusion matrix
+CONFUSION = {
+    "en": dict(
+        FILE="confusion-matrix.html", TERM="Confusion matrix",
+        TITLE="Confusion matrix: precision, recall and accuracy with a credit example",
+        DESC="What a confusion matrix is, how true and false positives and negatives give precision, recall, specificity and accuracy, a worked credit example at a cutoff, and why accuracy misleads with rare events.",
+        SHORT="A confusion matrix compares a model's yes/no decisions at a given threshold with what actually happened: true positives, false positives, false negatives and true negatives. Precision, recall, specificity and accuracy all come from these four counts.",
+        SECTIONS=[
+            ("The four cells", table(["", "Actually bad (event)", "Actually good"], [["Flagged as bad", "True positive (TP)", "False positive (FP)"], ["Flagged as good", "False negative (FN)", "True negative (TN)"]])
+             + FORMULA.format("Precision = TP ÷ (TP + FP) &nbsp;·&nbsp; Recall = TP ÷ (TP + FN) &nbsp;·&nbsp; Accuracy = (TP + TN) ÷ total")),
+            ("Worked example (illustrative figures)", "<p>10,000 applicants, 1,000 of them bad. The model flags the riskiest 20%, 2,000 applicants:</p>"
+             + table(["", "Actually bad", "Actually good"], [["Flagged as bad (declined)", "600", "1,400"], ["Flagged as good (approved)", "400", "7,600"]])
+             + "<p>Recall is 60%: the model catches 600 of the 1,000 bads. Precision is 30%: 3 in 10 declined applicants would have been bad. Accuracy is 82%. Note that declining nobody would give 90% accuracy and catch no bads, so accuracy alone is misleading when events are rare.</p>"),
+            ("The threshold is a business decision", "<p>Moving the threshold trades false positives for false negatives. In credit a false positive is a good customer declined (lost margin) and a false negative is a bad loan approved (a loss). The right threshold is where the cost of both errors, weighted by their frequency, is lowest.</p>"),
+            ("How Thorcast.AI helps", ul(["The evaluation metrics of every classification model include the confusion matrix with an editable decision threshold, plus accuracy, precision, recall and F1.", "Champion–Challenger shows both models' confusion matrices at the same operating point (the top X% by risk) and the marginal matrix of differences, with a verdict on which classifies better.", "Decision layers turn each threshold into approval, risk and economic impact."])),
+        ],
+        FAQ=[("What is the difference between precision and recall?", "Precision: of those flagged as events, how many really were. Recall: of all real events, how many the model flagged."),
+             ("Why is accuracy misleading for credit or fraud?", "Because events are rare. If 2% of transactions are fraud, a model that flags nothing is 98% accurate and useless."),
+             ("Which threshold should I use?", "The one that minimizes the combined cost of false positives and false negatives for your business, not the default 0.5.")],
+        MORE=[("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("lift-chart.html", "Lift and cumulative gains"), ("credit-cutoff-optimization.html", "Credit cutoff optimization"), ("how-to-run-a-champion-challenger-test.html", "How to run a champion–challenger test"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="matriz-de-confusion.html", TERM="Matriz de confusión",
+        TITLE="Matriz de confusión: precisión, sensibilidad y exactitud con un ejemplo de crédito",
+        DESC="Qué es una matriz de confusión, cómo los verdaderos y falsos positivos y negativos dan la precisión, la sensibilidad (recall), la especificidad y la exactitud, un ejemplo de crédito en un punto de corte y por qué la exactitud engaña con eventos poco frecuentes.",
+        SHORT="Una matriz de confusión compara las decisiones sí/no de un modelo en un umbral dado con lo que realmente pasó: verdaderos positivos, falsos positivos, falsos negativos y verdaderos negativos. La precisión, la sensibilidad, la especificidad y la exactitud salen de esos cuatro conteos.",
+        SECTIONS=[
+            ("Las cuatro celdas", table(["", "Realmente malo (evento)", "Realmente bueno"], [["Marcado como malo", "Verdadero positivo (VP)", "Falso positivo (FP)"], ["Marcado como bueno", "Falso negativo (FN)", "Verdadero negativo (VN)"]])
+             + FORMULA.format("Precisión = VP ÷ (VP + FP) &nbsp;·&nbsp; Sensibilidad = VP ÷ (VP + FN) &nbsp;·&nbsp; Exactitud = (VP + VN) ÷ total")),
+            ("Ejemplo resuelto (cifras ilustrativas)", "<p>10.000 solicitantes, 1.000 de ellos malos. El modelo marca al 20 % más riesgoso, 2.000 solicitantes:</p>"
+             + table(["", "Realmente malo", "Realmente bueno"], [["Marcado como malo (rechazado)", "600", "1.400"], ["Marcado como bueno (aprobado)", "400", "7.600"]])
+             + "<p>La sensibilidad es 60 %: el modelo detecta 600 de los 1.000 malos. La precisión es 30 %: 3 de cada 10 rechazados habrían sido malos. La exactitud es 82 %. Ojo: no rechazar a nadie daría 90 % de exactitud sin detectar ningún malo, por eso la exactitud sola engaña cuando los eventos son poco frecuentes.</p>"),
+            ("El umbral es una decisión de negocio", "<p>Mover el umbral cambia falsos positivos por falsos negativos. En crédito, un falso positivo es un buen cliente rechazado (margen perdido) y un falso negativo es un crédito malo aprobado (una pérdida). El umbral correcto es donde el costo de ambos errores, ponderado por su frecuencia, es menor.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["Las métricas de evaluación de cada modelo de clasificación incluyen la matriz de confusión con un umbral de decisión editable, más exactitud, precisión, sensibilidad y F1.", "Champion–Challenger muestra las matrices de confusión de ambos modelos en el mismo punto de operación (el X % de mayor riesgo) y la matriz marginal de diferencias, con un veredicto sobre cuál clasifica mejor.", "Las capas de decisión convierten cada umbral en aprobación, riesgo e impacto económico."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre precisión y sensibilidad?", "Precisión: de los marcados como evento, cuántos lo eran de verdad. Sensibilidad (recall): de todos los eventos reales, cuántos marcó el modelo."),
+             ("¿Por qué la exactitud engaña en crédito o fraude?", "Porque los eventos son poco frecuentes. Si el 2 % de las transacciones es fraude, un modelo que no marca nada tiene 98 % de exactitud y no sirve."),
+             ("¿Qué umbral debo usar?", "El que minimiza el costo combinado de falsos positivos y falsos negativos para tu negocio, no el 0,5 por defecto.")],
+        MORE=[("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("curva-lift-modelo-predictivo.html", "Lift y ganancias acumuladas"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"), ("como-hacer-una-prueba-champion-challenger.html", "Cómo hacer una prueba champion–challenger"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="matriz-de-confusao.html", TERM="Matriz de confusão",
+        TITLE="Matriz de confusão: precisão, sensibilidade e acurácia com um exemplo de crédito",
+        DESC="O que é uma matriz de confusão, como os verdadeiros e falsos positivos e negativos dão a precisão, a sensibilidade (recall), a especificidade e a acurácia, um exemplo de crédito em um ponto de corte e por que a acurácia engana com eventos raros.",
+        SHORT="Uma matriz de confusão compara as decisões sim/não de um modelo em um limiar dado com o que realmente aconteceu: verdadeiros positivos, falsos positivos, falsos negativos e verdadeiros negativos. A precisão, a sensibilidade, a especificidade e a acurácia saem dessas quatro contagens.",
+        SECTIONS=[
+            ("As quatro células", table(["", "Realmente mau (evento)", "Realmente bom"], [["Marcado como mau", "Verdadeiro positivo (VP)", "Falso positivo (FP)"], ["Marcado como bom", "Falso negativo (FN)", "Verdadeiro negativo (VN)"]])
+             + FORMULA.format("Precisão = VP ÷ (VP + FP) &nbsp;·&nbsp; Sensibilidade = VP ÷ (VP + FN) &nbsp;·&nbsp; Acurácia = (VP + VN) ÷ total")),
+            ("Exemplo resolvido (números ilustrativos)", "<p>10.000 proponentes, 1.000 deles maus. O modelo marca os 20% mais arriscados, 2.000 proponentes:</p>"
+             + table(["", "Realmente mau", "Realmente bom"], [["Marcado como mau (recusado)", "600", "1.400"], ["Marcado como bom (aprovado)", "400", "7.600"]])
+             + "<p>A sensibilidade é 60%: o modelo detecta 600 dos 1.000 maus. A precisão é 30%: 3 em cada 10 recusados teriam sido maus. A acurácia é 82%. Atenção: não recusar ninguém daria 90% de acurácia sem detectar nenhum mau, por isso a acurácia sozinha engana quando os eventos são raros.</p>"),
+            ("O limiar é uma decisão de negócio", "<p>Mover o limiar troca falsos positivos por falsos negativos. Em crédito, um falso positivo é um bom cliente recusado (margem perdida) e um falso negativo é um empréstimo ruim aprovado (uma perda). O limiar certo é onde o custo dos dois erros, ponderado pela frequência, é menor.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["As métricas de avaliação de cada modelo de classificação incluem a matriz de confusão com um limiar de decisão editável, além de acurácia, precisão, sensibilidade e F1.", "O Champion–Challenger mostra as matrizes de confusão dos dois modelos no mesmo ponto de operação (os X% de maior risco) e a matriz marginal de diferenças, com um veredito sobre qual classifica melhor.", "As camadas de decisão transformam cada limiar em aprovação, risco e impacto econômico."])),
+        ],
+        FAQ=[("Qual a diferença entre precisão e sensibilidade?", "Precisão: dos marcados como evento, quantos eram de verdade. Sensibilidade (recall): de todos os eventos reais, quantos o modelo marcou."),
+             ("Por que a acurácia engana em crédito ou fraude?", "Porque os eventos são raros. Se 2% das transações são fraude, um modelo que não marca nada tem 98% de acurácia e não serve."),
+             ("Que limiar devo usar?", "O que minimiza o custo combinado de falsos positivos e falsos negativos para o seu negócio, não o 0,5 padrão.")],
+        MORE=[("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("curva-lift-modelo-preditivo.html", "Lift e ganhos acumulados"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"), ("como-fazer-um-teste-champion-challenger.html", "Como fazer um teste champion–challenger"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Model drift
+DRIFT = {
+    "en": dict(
+        FILE="model-drift.html", TERM="Model drift",
+        TITLE="Model drift: data drift vs concept drift and how to detect them",
+        DESC="What model drift is, the difference between data drift and concept drift, how to detect them with PSI and observed Gini, a worked example and what to do: watch, recalibrate or retrain.",
+        SHORT="Model drift is the loss of a model's accuracy over time because the world it was trained on has changed. Data drift means the inputs changed, such as a new customer mix; concept drift means the relationship between inputs and outcome changed, such as the same profile defaulting more in a downturn.",
+        SECTIONS=[
+            ("Types of drift", table(["Type", "What changes", "How to detect it"], [["Data (population) drift", "The distribution of the inputs or the score", "PSI of the score and of each variable; changes in missing values"], ["Concept drift", "The relationship between inputs and outcome", "Observed Gini, KS and bad rate by band versus development"], ["Label drift", "The overall event rate", "Observed bad rate versus expected"]])),
+            ("Worked example (illustrative figures)", table(["Check", "At development", "Six months later"], [["Score PSI", "—", "0.08 (stable)"], ["Gini", "0.48", "0.36"], ["Bad rate", "6%", "8%"]])
+             + "<p>The customer mix barely moved, yet the model ranks worse and defaults rose: a sign of concept drift, often caused by an economic change or a new fraud pattern. Here the answer is to retrain with recent data, not just to recalibrate.</p>"),
+            ("What to do", ul(["<strong>Watch:</strong> small shifts with stable performance.", "<strong>Recalibrate:</strong> the ranking holds but the probability levels moved.", "<strong>Retrain or challenge:</strong> ranking power fell; train a new model on recent data and compare it with a champion–challenger test."])),
+            ("How Thorcast.AI helps", ul(["Model Monitoring compares the modeling population with an observed scored dataset: score PSI on frozen reference bins, PSI of every variable (stable, watch or drift) and observed Gini, AUC and KS.", "It judges population drift and model decay separately and returns Stable, Watch closely or Recalibration recommended; recalibration is recommended when both have moved.", "Batch Scoring flags missing-value changes of 5 points or more and the PSI of each variable before the scores are used."])),
+        ],
+        FAQ=[("What is the difference between data drift and concept drift?", "Data drift: the inputs changed. Concept drift: the same inputs now lead to different outcomes. Data drift shows in the PSI; concept drift shows in performance."),
+             ("How often should I monitor for drift?", "With every new scored batch for the population checks, and monthly or quarterly for performance, as soon as outcomes have matured."),
+             ("Can drift be detected before outcomes are known?", "Data drift, yes, through PSI and missing values. Concept drift needs observed outcomes, so early proxies such as first payment default help.")],
+        MORE=[("population-stability-index.html", "Population Stability Index (PSI)"), ("model-calibration.html", "Model calibration"), ("champion-challenger.html", "Champion–challenger"), ("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="deriva-del-modelo-drift.html", TERM="Deriva del modelo (drift)",
+        TITLE="Deriva del modelo (drift): deriva de datos frente a deriva de concepto y cómo detectarlas",
+        DESC="Qué es la deriva del modelo (drift), la diferencia entre deriva de datos y deriva de concepto, cómo detectarlas con el PSI y el Gini observado, un ejemplo resuelto y qué hacer: vigilar, recalibrar o reentrenar.",
+        SHORT="La deriva del modelo (drift) es la pérdida de precisión de un modelo con el tiempo porque cambió el mundo con el que fue entrenado. La deriva de datos significa que cambiaron las entradas, como una nueva mezcla de clientes; la deriva de concepto, que cambió la relación entre las entradas y el resultado, como el mismo perfil incumpliendo más en una crisis.",
+        SECTIONS=[
+            ("Tipos de deriva", table(["Tipo", "Qué cambia", "Cómo detectarla"], [["Deriva de datos (población)", "La distribución de las entradas o del score", "PSI del score y de cada variable; cambios en valores faltantes"], ["Deriva de concepto", "La relación entre las entradas y el resultado", "Gini, KS y tasa de malos por tramo observados frente al desarrollo"], ["Deriva de la etiqueta", "La tasa de eventos total", "Tasa de malos observada frente a la esperada"]])),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Revisión", "En el desarrollo", "Seis meses después"], [["PSI del score", "—", "0,08 (estable)"], ["Gini", "0,48", "0,36"], ["Tasa de malos", "6 %", "8 %"]])
+             + "<p>La mezcla de clientes casi no se movió, pero el modelo ordena peor y los incumplimientos subieron: señal de deriva de concepto, a menudo causada por un cambio económico o un nuevo patrón de fraude. Aquí la respuesta es reentrenar con datos recientes, no solo recalibrar.</p>"),
+            ("Qué hacer", ul(["<strong>Vigilar:</strong> cambios pequeños con desempeño estable.", "<strong>Recalibrar:</strong> el ordenamiento se mantiene, pero los niveles de probabilidad se movieron.", "<strong>Reentrenar o desafiar:</strong> cayó el poder de ordenamiento; entrena un modelo nuevo con datos recientes y compáralo con una prueba champion–challenger."])),
+            ("Cómo ayuda Thorcast.AI", ul(["Model Monitoring compara la población de modelamiento con un archivo observado ya puntuado: PSI del score sobre tramos de referencia congelados, PSI de cada variable (estable, vigilar o deriva) y Gini, AUC y KS observados.", "Evalúa por separado la deriva de la población y el deterioro del modelo, y entrega Estable, Vigilar de cerca o Se recomienda recalibrar; recomienda recalibrar cuando ambos se movieron.", "Batch Scoring avisa de cambios de 5 puntos o más en valores faltantes y muestra el PSI de cada variable antes de usar los puntajes."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre deriva de datos y deriva de concepto?", "Deriva de datos: cambiaron las entradas. Deriva de concepto: las mismas entradas ahora llevan a resultados distintos. La primera se ve en el PSI; la segunda, en el desempeño."),
+             ("¿Cada cuánto conviene monitorear la deriva?", "Con cada nuevo lote puntuado para las revisiones de población, y mensual o trimestralmente para el desempeño, apenas maduren los resultados."),
+             ("¿Se puede detectar la deriva antes de conocer los resultados?", "La deriva de datos sí, con el PSI y los valores faltantes. La de concepto necesita resultados observados, por eso ayudan señales tempranas como el incumplimiento de la primera cuota.")],
+        MORE=[("indice-de-estabilidad-poblacional.html", "Índice de estabilidad poblacional (PSI)"), ("calibracion-de-modelos.html", "Calibración de modelos"), ("modelo-campeon-retador.html", "Champion–challenger"), ("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="deriva-do-modelo-drift.html", TERM="Deriva do modelo (drift)",
+        TITLE="Deriva do modelo (drift): deriva de dados versus deriva de conceito e como detectá-las",
+        DESC="O que é a deriva do modelo (drift), a diferença entre deriva de dados e deriva de conceito, como detectá-las com o PSI e o Gini observado, um exemplo resolvido e o que fazer: acompanhar, recalibrar ou retreinar.",
+        SHORT="A deriva do modelo (drift) é a perda de precisão de um modelo ao longo do tempo porque o mundo em que ele foi treinado mudou. A deriva de dados significa que as entradas mudaram, como um novo mix de clientes; a deriva de conceito, que a relação entre as entradas e o resultado mudou, como o mesmo perfil ficando mais inadimplente em uma crise.",
+        SECTIONS=[
+            ("Tipos de deriva", table(["Tipo", "O que muda", "Como detectar"], [["Deriva de dados (população)", "A distribuição das entradas ou do score", "PSI do score e de cada variável; mudanças em valores ausentes"], ["Deriva de conceito", "A relação entre as entradas e o resultado", "Gini, KS e taxa de maus por faixa observados versus o desenvolvimento"], ["Deriva do rótulo", "A taxa de eventos total", "Taxa de maus observada versus a esperada"]])),
+            ("Exemplo resolvido (números ilustrativos)", table(["Verificação", "No desenvolvimento", "Seis meses depois"], [["PSI do score", "—", "0,08 (estável)"], ["Gini", "0,48", "0,36"], ["Taxa de maus", "6%", "8%"]])
+             + "<p>O mix de clientes quase não mudou, mas o modelo ordena pior e a inadimplência subiu: sinal de deriva de conceito, muitas vezes causada por uma mudança econômica ou um novo padrão de fraude. Aqui a resposta é retreinar com dados recentes, não só recalibrar.</p>"),
+            ("O que fazer", ul(["<strong>Acompanhar:</strong> mudanças pequenas com desempenho estável.", "<strong>Recalibrar:</strong> a ordenação se mantém, mas os níveis de probabilidade mudaram.", "<strong>Retreinar ou desafiar:</strong> o poder de ordenação caiu; treine um modelo novo com dados recentes e compare-o com um teste champion–challenger."])),
+            ("Como a Thorcast.AI ajuda", ul(["O Model Monitoring compara a população de modelagem com um arquivo observado já pontuado: PSI do score sobre faixas de referência congeladas, PSI de cada variável (estável, atenção ou deriva) e Gini, AUC e KS observados.", "Avalia separadamente a deriva da população e a degradação do modelo, e entrega Estável, Acompanhar de perto ou Recalibração recomendada; recomenda recalibrar quando os dois mudaram.", "O Batch Scoring avisa sobre mudanças de 5 pontos ou mais em valores ausentes e mostra o PSI de cada variável antes de usar as pontuações."])),
+        ],
+        FAQ=[("Qual a diferença entre deriva de dados e deriva de conceito?", "Deriva de dados: as entradas mudaram. Deriva de conceito: as mesmas entradas agora levam a resultados diferentes. A primeira aparece no PSI; a segunda, no desempenho."),
+             ("Com que frequência monitorar a deriva?", "A cada novo lote pontuado para as verificações de população, e mensal ou trimestralmente para o desempenho, assim que os resultados amadurecerem."),
+             ("Dá para detectar a deriva antes de conhecer os resultados?", "A deriva de dados sim, pelo PSI e pelos valores ausentes. A de conceito precisa de resultados observados, por isso ajudam sinais precoces como a inadimplência da primeira parcela.")],
+        MORE=[("indice-de-estabilidade-populacional.html", "Índice de estabilidade populacional (PSI)"), ("calibracao-de-modelos.html", "Calibração de modelos"), ("modelo-campeao-desafiante.html", "Champion–challenger"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- SHAP
+SHAP = {
+    "en": dict(
+        FILE="shap-values.html", TERM="SHAP values",
+        TITLE="SHAP values: how to explain each prediction of a model",
+        DESC="What SHAP values are, how they split a prediction into the contribution of each variable, a worked credit example with a waterfall, global versus local explanations and how they help with adverse action reasons.",
+        SHORT="SHAP (SHapley Additive exPlanations) values split a single prediction into the contribution of each variable, starting from the model's average prediction. They come from game theory and add up exactly to the prediction, which makes them a standard way to explain machine learning models.",
+        SECTIONS=[
+            ("How SHAP works", FORMULA.format("Prediction = base value + Σ SHAP value of each variable")
+             + "<p>The base value is the average prediction across the data. Each SHAP value is how much that variable moved this customer's prediction up or down, averaged fairly over all the ways the variables could be combined. For many classifiers SHAP is computed on the log-odds scale and then read as a push toward more or less risk.</p>"),
+            ("Worked example (illustrative figures)", "<p>An applicant's predicted default probability is 15%, against an average of 10%. In probability points:</p>"
+             + table(["Variable", "Value", "Contribution"], [["Base value (average)", "", "10.0"], ["Credit utilization", "85%", "+6.0"], ["Late payments in 12 months", "2", "+4.0"], ["Time with the bank", "8 years", "−3.0"], ["Verified income", "Above median", "−2.0"], ["<strong>Prediction</strong>", "", "<strong>15.0</strong>"]])
+             + "<p>The two main reasons for the higher risk are high utilization and recent late payments, which is exactly what a decline letter or a credit analyst needs.</p>"),
+            ("Global and local explanations", ul(["<strong>Local:</strong> the waterfall of one customer, as above; the basis for reason codes.", "<strong>Global:</strong> the summary plot of all customers, which shows which variables matter most and in which direction.", "Both help validators check that the model behaves as the business expects."])),
+            ("How Thorcast.AI helps", ul(["The interpretation tab of every model includes feature importance and SHAP (summary and waterfall), partial dependence and ICE curves, and coefficients for linear models.", "MJÖ explains the results in plain language and generates audit-ready reports.", "Models trained on alternative data are explained with the same tools, so each new signal can be justified."])),
+        ],
+        FAQ=[("Are SHAP values the same as feature importance?", "Global SHAP importance is one way to measure feature importance, but SHAP also explains each individual prediction, which classic importance does not."),
+             ("Can SHAP be used for adverse action reasons?", "Yes. The variables that pushed a declined applicant's risk up the most are natural candidates for the reasons given to the customer, reviewed by the credit team."),
+             ("Does SHAP work for any model?", "Yes. It has fast exact versions for tree models and approximations for other models.")],
+        MORE=[("credit-scorecard.html", "Credit scorecard"), ("target-leakage.html", "Target leakage"), ("alternative-data-credit-scoring.html", "Alternative data credit scoring"), ("automl-platform.html", "AutoML platform"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="valores-shap-explicabilidad.html", TERM="Valores SHAP",
+        TITLE="Valores SHAP: cómo explicar cada predicción de un modelo",
+        DESC="Qué son los valores SHAP, cómo dividen una predicción en el aporte de cada variable, un ejemplo de crédito con gráfico de cascada, explicaciones globales y locales, y cómo ayudan a justificar un rechazo.",
+        SHORT="Los valores SHAP (SHapley Additive exPlanations) dividen una predicción individual en el aporte de cada variable, partiendo de la predicción promedio del modelo. Vienen de la teoría de juegos y suman exactamente la predicción, por eso son una forma estándar de explicar modelos de machine learning.",
+        SECTIONS=[
+            ("Cómo funciona SHAP", FORMULA.format("Predicción = valor base + Σ valor SHAP de cada variable")
+             + "<p>El valor base es la predicción promedio sobre los datos. Cada valor SHAP es cuánto subió o bajó esa variable la predicción de este cliente, promediado de forma justa sobre todas las combinaciones posibles de variables. En muchos clasificadores SHAP se calcula en escala de log-odds y se lee como un empuje hacia más o menos riesgo.</p>"),
+            ("Ejemplo resuelto (cifras ilustrativas)", "<p>La probabilidad de incumplimiento predicha de un solicitante es 15 %, frente a un promedio de 10 %. En puntos porcentuales:</p>"
+             + table(["Variable", "Valor", "Aporte"], [["Valor base (promedio)", "", "10,0"], ["Uso del cupo", "85 %", "+6,0"], ["Atrasos en 12 meses", "2", "+4,0"], ["Antigüedad con el banco", "8 años", "−3,0"], ["Ingreso verificado", "Sobre la mediana", "−2,0"], ["<strong>Predicción</strong>", "", "<strong>15,0</strong>"]])
+             + "<p>Las dos razones principales del mayor riesgo son el alto uso del cupo y los atrasos recientes, justo lo que necesita una carta de rechazo o un analista de crédito.</p>"),
+            ("Explicaciones globales y locales", ul(["<strong>Locales:</strong> la cascada de un cliente, como la de arriba; la base de los códigos de razón.", "<strong>Globales:</strong> el gráfico resumen de todos los clientes, que muestra qué variables importan más y en qué dirección.", "Ambas ayudan a los validadores a comprobar que el modelo se comporta como espera el negocio."])),
+            ("Cómo ayuda Thorcast.AI", ul(["La pestaña de interpretación de cada modelo incluye importancia de variables y SHAP (resumen y cascada), dependencia parcial y curvas ICE, y coeficientes en los modelos lineales.", "MJÖ explica los resultados en lenguaje claro y genera reportes listos para auditoría.", "Los modelos entrenados con datos alternativos se explican con las mismas herramientas, así cada señal nueva se puede justificar."])),
+        ],
+        FAQ=[("¿Los valores SHAP son lo mismo que la importancia de variables?", "La importancia SHAP global es una forma de medir la importancia de variables, pero SHAP además explica cada predicción individual, algo que la importancia clásica no hace."),
+             ("¿Se puede usar SHAP para explicar un rechazo?", "Sí. Las variables que más subieron el riesgo de un solicitante rechazado son candidatas naturales para las razones que se le comunican, revisadas por el equipo de crédito."),
+             ("¿SHAP funciona con cualquier modelo?", "Sí. Tiene versiones exactas y rápidas para modelos de árboles y aproximaciones para otros modelos.")],
+        MORE=[("que-es-un-scorecard-de-credito.html", "Scorecard de crédito"), ("fuga-de-informacion-target-leakage.html", "Fuga de información (target leakage)"), ("datos-alternativos-scoring-crediticio.html", "Datos alternativos para scoring crediticio"), ("plataforma-automl.html", "Plataforma de AutoML"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="valores-shap-explicabilidade.html", TERM="Valores SHAP",
+        TITLE="Valores SHAP: como explicar cada previsão de um modelo",
+        DESC="O que são os valores SHAP, como dividem uma previsão na contribuição de cada variável, um exemplo de crédito com gráfico de cascata, explicações globais e locais, e como ajudam a justificar uma recusa.",
+        SHORT="Os valores SHAP (SHapley Additive exPlanations) dividem uma previsão individual na contribuição de cada variável, partindo da previsão média do modelo. Vêm da teoria dos jogos e somam exatamente a previsão, por isso são uma forma padrão de explicar modelos de machine learning.",
+        SECTIONS=[
+            ("Como o SHAP funciona", FORMULA.format("Previsão = valor base + Σ valor SHAP de cada variável")
+             + "<p>O valor base é a previsão média nos dados. Cada valor SHAP é o quanto aquela variável subiu ou baixou a previsão deste cliente, com uma média justa sobre todas as combinações possíveis de variáveis. Em muitos classificadores o SHAP é calculado na escala de log-odds e lido como um empurrão para mais ou menos risco.</p>"),
+            ("Exemplo resolvido (números ilustrativos)", "<p>A probabilidade de inadimplência prevista de um proponente é 15%, contra uma média de 10%. Em pontos percentuais:</p>"
+             + table(["Variável", "Valor", "Contribuição"], [["Valor base (média)", "", "10,0"], ["Uso do limite", "85%", "+6,0"], ["Atrasos em 12 meses", "2", "+4,0"], ["Tempo de relacionamento", "8 anos", "−3,0"], ["Renda comprovada", "Acima da mediana", "−2,0"], ["<strong>Previsão</strong>", "", "<strong>15,0</strong>"]])
+             + "<p>As duas principais razões do risco maior são o alto uso do limite e os atrasos recentes, exatamente o que uma carta de recusa ou um analista de crédito precisa.</p>"),
+            ("Explicações globais e locais", ul(["<strong>Locais:</strong> a cascata de um cliente, como a de cima; a base dos códigos de motivo.", "<strong>Globais:</strong> o gráfico resumo de todos os clientes, que mostra quais variáveis importam mais e em que direção.", "As duas ajudam os validadores a verificar que o modelo se comporta como o negócio espera."])),
+            ("Como a Thorcast.AI ajuda", ul(["A aba de interpretação de cada modelo inclui importância das variáveis e SHAP (resumo e cascata), dependência parcial e curvas ICE, e coeficientes nos modelos lineares.", "O MJÖ explica os resultados em linguagem clara e gera relatórios prontos para auditoria.", "Os modelos treinados com dados alternativos são explicados com as mesmas ferramentas, então cada sinal novo pode ser justificado."])),
+        ],
+        FAQ=[("Valores SHAP são o mesmo que importância das variáveis?", "A importância SHAP global é uma forma de medir a importância das variáveis, mas o SHAP também explica cada previsão individual, o que a importância clássica não faz."),
+             ("Dá para usar SHAP para explicar uma recusa?", "Sim. As variáveis que mais aumentaram o risco de um proponente recusado são candidatas naturais aos motivos comunicados a ele, revisados pela equipe de crédito."),
+             ("O SHAP funciona com qualquer modelo?", "Sim. Tem versões exatas e rápidas para modelos de árvores e aproximações para outros modelos.")],
+        MORE=[("o-que-e-scorecard-de-credito.html", "Scorecard de crédito"), ("vazamento-de-dados-target-leakage.html", "Vazamento do alvo (target leakage)"), ("dados-alternativos-credit-scoring.html", "Dados alternativos para credit scoring"), ("plataforma-de-automl.html", "Plataforma de AutoML"), ("glossario.html", "Glossário completo")]),
+}
+
+TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD, SCORECARD, LGD, LEAKAGE, LIFT, CALIB, CONFUSION, DRIFT, SHAP]
