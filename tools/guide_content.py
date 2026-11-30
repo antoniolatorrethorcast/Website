@@ -18,8 +18,7 @@ INTRO = (
     "lanzar un modelo nuevo, cuánto riesgo aceptas en cada aprobación y qué tan fácil es explicarle cada decisión a tu "
     "regulador. Esta guía es para equipos de riesgo, analítica y crédito de bancos, financieras, fintechs, retail "
     "financiero, aseguradoras y telcos que están comparando opciones.</p>"
-    "<p><strong>Transparencia:</strong> esta guía la escribe Thorcast.AI, que es uno de los proveedores. Por eso "
-    "decimos en qué casos encaja Thorcast y en cuáles conviene otra herramienta. Los datos de otros proveedores salen de "
+    "<p><strong>Transparencia:</strong> esta guía la escribe Thorcast.AI, que es uno de los proveedores. Los datos de otros proveedores salen de "
     "sus propios sitios y documentación, revisados en noviembre de 2026, y enlazamos las fuentes en nuestras comparativas.</p>"
 )
 
@@ -125,7 +124,7 @@ FLAGS = [
     "Rankings de “los 10 mejores” sin metodología: algunos sitios cobran por la posición y no marcan qué productos pagaron. Úsalos como lista inicial, nunca como evaluación.",
 ]
 
-FIT_H = "Dónde encaja Thorcast.AI, y dónde no"
+FIT_H = "Cómo ayuda Thorcast.AI"
 FIT_P = "<p>Thorcast.AI es una plataforma de analítica predictiva con agentes de IA. Para scoring crediticio, conviene cuando:</p>"
 NOT_FIT = [
     "Tu gobierno de modelos está construido sobre SAS y tus validadores esperan sus entregables: ahí SAS es lo más natural.",
