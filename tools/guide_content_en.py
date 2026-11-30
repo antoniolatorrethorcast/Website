@@ -20,8 +20,7 @@ INTRO = (
     "how much risk you accept with every approval and how easily you can explain each decision to your regulator. "
     "This guide is for risk, analytics and credit teams at banks, lenders, fintechs, retail finance companies, insurers "
     "and telcos who are comparing options.</p>"
-    "<p><strong>Transparency:</strong> this guide is written by Thorcast.AI, which is one of the vendors. That is why we "
-    "say where Thorcast fits and where another tool is a better choice. Facts about other vendors come from their own "
+    "<p><strong>Transparency:</strong> this guide is written by Thorcast.AI, which is one of the vendors. Facts about other vendors come from their own "
     "websites and documentation, reviewed in November 2026, and we link the sources in our comparison pages.</p>"
 )
 
@@ -127,7 +126,7 @@ FLAGS = [
     "“Top 10” rankings with no methodology: some sites charge for placement and don't mark which products paid. Use them as a starting list, never as an evaluation.",
 ]
 
-FIT_H = "Where Thorcast.AI fits, and where it doesn't"
+FIT_H = "How Thorcast.AI helps"
 FIT_P = "<p>Thorcast.AI is a predictive analytics platform with AI agents. For credit scoring, this is what it brings:</p>"
 NOT_FIT = [
     "Your model governance is built on SAS and your validators expect its deliverables: there, SAS is the most natural choice.",
