@@ -122,6 +122,7 @@ FAQ = [
 
 MORE_H = "Keep reading"
 MORE = [
+    ("what-is-churn.html", "What is churn? Churn rate formula and calculator"),
     ("customer-churn-prediction-model.html", "Customer churn model with AI (with videos by industry)"),
     ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"),
     ("faq.html#gini-uplift", "Alternative data results by country"),
