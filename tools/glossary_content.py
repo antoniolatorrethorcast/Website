@@ -398,7 +398,7 @@ CHAMP = {
         FAQ=[("What is a champion model?", "The model or strategy currently making decisions in production. A challenger replaces it only when it shows a better result that matters to the business."),
              ("How long should a live champion–challenger test run?", "Long enough for the outcome to mature: for an early signal such as 30+ days past due, usually several months of originations. An offline comparison on historical data gives an answer in hours."),
              ("Can I compare against a bureau score?", "Yes. Any score you already use can be the champion, as long as it is available for the same applicants and period as the challenger.")],
-        MORE=[("population-stability-index.html", "Population Stability Index (PSI)"), ("credit-cutoff-optimization.html", "Credit cutoff optimization"),
+        MORE=[("how-to-run-a-champion-challenger-test.html", "How to run a champion–challenger test (step-by-step guide)"), ("population-stability-index.html", "Population Stability Index (PSI)"), ("credit-cutoff-optimization.html", "Credit cutoff optimization"),
               ("reject-inference-analysis.html", "Reject inference analysis"), ("credit-decisioning-software.html", "Credit decisioning software"), ("glossary.html", "Full glossary")]),
     "es": dict(
         FILE="modelo-campeon-retador.html", TERM="Champion–challenger (modelo campeón y retador)",
@@ -433,7 +433,7 @@ CHAMP = {
         FAQ=[("¿Qué es un modelo campeón?", "El modelo o la estrategia que hoy toma las decisiones en producción. Un retador lo reemplaza solo cuando muestra un mejor resultado que importa al negocio."),
              ("¿Cuánto debe durar una prueba champion–challenger en vivo?", "Lo necesario para que madure el resultado: con una señal temprana como 30 o más días de mora, normalmente varios meses de colocaciones. Una comparación sobre datos históricos da una respuesta en horas."),
              ("¿Puedo comparar contra un score de buró?", "Sí. Cualquier score que ya uses puede ser el campeón, siempre que esté disponible para los mismos solicitantes y el mismo período que el retador.")],
-        MORE=[("indice-de-estabilidad-poblacional.html", "Índice de estabilidad poblacional (PSI)"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"),
+        MORE=[("como-hacer-una-prueba-champion-challenger.html", "Cómo hacer una prueba champion–challenger (guía paso a paso)"), ("indice-de-estabilidad-poblacional.html", "Índice de estabilidad poblacional (PSI)"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"),
               ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados"), ("software-decision-de-credito.html", "Software de decisión de crédito"), ("glosario.html", "Glosario completo")]),
     "pt": dict(
         FILE="modelo-campeao-desafiante.html", TERM="Champion–challenger (modelo campeão e desafiante)",
@@ -468,7 +468,7 @@ CHAMP = {
         FAQ=[("O que é um modelo campeão?", "O modelo ou a estratégia que hoje toma as decisões em produção. Um desafiante o substitui só quando mostra um resultado melhor que importa para o negócio."),
              ("Quanto tempo deve durar um teste champion–challenger ao vivo?", "O necessário para o resultado amadurecer: com um sinal precoce como 30 ou mais dias de atraso, normalmente vários meses de concessões. Uma comparação em dados históricos dá uma resposta em horas."),
              ("Posso comparar com um score de bureau?", "Sim. Qualquer score que você já usa pode ser o campeão, desde que esteja disponível para os mesmos proponentes e o mesmo período do desafiante.")],
-        MORE=[("indice-de-estabilidade-populacional.html", "Índice de estabilidade populacional (PSI)"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"),
+        MORE=[("como-fazer-um-teste-champion-challenger.html", "Como fazer um teste champion–challenger (guia passo a passo)"), ("indice-de-estabilidade-populacional.html", "Índice de estabilidade populacional (PSI)"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"),
               ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados"), ("software-de-decisao-de-credito.html", "Software de decisão de crédito"), ("glossario.html", "Glossário completo")]),
 }
 
