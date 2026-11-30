@@ -364,6 +364,7 @@ COLLECT = dict(
          "rates and cost per account recovered between the new strategy and the current one."),
     ],
     MORE=[
+        ("what-is-loan-delinquency.html", "What is loan delinquency? Delinquency rate and calculator"),
         ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"),
         ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"),
         ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn"),
@@ -451,5 +452,91 @@ CHURNWHAT = dict(
         ("customer-churn-prediction-model.html", "Customer churn prediction model"),
         ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay"),
         ("tutorials.html", "Video tutorials"),
+    ],
+)
+
+DELINQ = dict(
+    FILE="what-is-loan-delinquency.html",
+    TITLE="What Is Loan Delinquency? Delinquency Rate Formula, Calculator and How to Predict It",
+    DESC=("What loan delinquency means for a lender, how to calculate the delinquency rate and NPL ratio (with a free calculator), "
+          "days-past-due buckets, roll rates, and how to predict and reduce it with AI."),
+    H1="What is loan delinquency? Delinquency rate, formula and how to predict it",
+    TAG="GUIDE",
+    META="Thorcast.AI · Updated November 30, 2026 · 7 min read",
+    MODIFIED="2026-11-30",
+    CRUMB="What is loan delinquency",
+    ABOUT="Loan delinquency and delinquency rate",
+    CALC="delinq",
+    DEF=("<strong>Loan delinquency</strong> is when a borrower misses a payment by its due date. For a lender, the "
+         "<strong>delinquency rate</strong> is the share of the portfolio that is past due: <strong>delinquency rate = past-due "
+         "balance ÷ total portfolio balance</strong>, usually measured at 30 and 90 days past due. "
+         "<a href=\"#calculator\">Try the calculator</a>."),
+    SECTIONS=[
+        (None,
+         "<p>Every lender lives with some late payments. Delinquency measures how much of the portfolio is late and how late. "
+         "It is the earliest visible sign of credit losses: a loan that is 90 days late today is very likely to be tomorrow's "
+         "charge-off. This guide looks at delinquency from the lender's side: how to measure it, read it and predict it.</p>"),
+        ("How to calculate the delinquency rate",
+         "<p><strong>Delinquency rate = balance of loans past due ÷ total portfolio balance.</strong></p>"
+         "<p>Example: a portfolio of 10,000,000 has 600,000 in loans 30 or more days past due. The 30+ delinquency rate is "
+         "600,000 ÷ 10,000,000 = 6%. If 350,000 of that is 90 or more days past due, the 90+ rate is 3.5%.</p>"
+         "<ul><li><strong>By balance or by count:</strong> the balance view shows the money at risk; the count view shows how "
+         "many customers are in trouble. Report both.</li>"
+         "<li><strong>30+ days:</strong> an early signal. Many of these loans still cure.</li>"
+         "<li><strong>90+ days (non-performing loans, NPL):</strong> the most common market indicator. Few of these loans "
+         "return to normal, so they drive provisions and losses.</li>"
+         "<li><strong>Expected loss on the 90+ balance</strong> ≈ 90+ balance × (1 − expected recovery rate).</li></ul>"),
+        ("Days-past-due buckets and roll rates",
+         "<p>Lenders group late loans by <strong>days past due (DPD)</strong>: current, 1–29, 30–59, 60–89 and 90+. The "
+         "<strong>roll rate</strong> is the share of loans that move from one bucket to the next in a month, for example from "
+         "30–59 to 60–89. The <strong>cure rate</strong> is the share that pays and goes back to current.</p>"
+         "<p>Roll rates tell you where to act: if most loans that reach 60 days end up in 90+, collections must work earlier.</p>"),
+        ("Delinquency vs default",
+         "<ul><li><strong>Delinquency</strong> starts the day after a missed payment. It can be temporary.</li>"
+         "<li><strong>Default</strong> is the definition a lender uses to call a loan bad, very often 90 days past due. It is "
+         "what credit scoring models predict.</li>"
+         "<li><strong>Charge-off</strong> is the accounting step of writing the loan off as a loss.</li></ul>"),
+        ("Read delinquency by vintage, not only in total",
+         "<p>A total delinquency rate mixes old and new loans. When the portfolio grows fast, new loans that have not had time "
+         "to go late make the rate look better than it is. <strong>Vintage analysis</strong> groups loans by origination month "
+         "and compares their delinquency at the same age, so you can see whether recent approvals are better or worse.</p>"),
+        ("How to predict delinquency",
+         "<p>There are two moments to predict it:</p>"
+         "<ul><li><strong>At origination:</strong> a credit scoring model estimates each applicant's probability of default, and the "
+         "<a href=\"credit-cutoff-optimization.html\">cutoff</a> decides how much risk to accept. "
+         "<a href=\"reject-inference-analysis.html\">Reject inference</a> corrects the bias of training only on approved loans.</li>"
+         "<li><strong>During the life of the loan:</strong> a behavior model uses payment history, balance use and other signals "
+         "to flag customers likely to fall behind in the next months, before the first missed payment.</li></ul>"),
+        ("How to reduce delinquency",
+         "<p>Approve with a calibrated model and an explicit cutoff, contact early the customers most likely to roll, and order "
+         "collections by <a href=\"collections-model-propensity-to-pay.html\">propensity to pay</a> so each contact goes where it "
+         "changes the result. Always measure against a control group.</p>"),
+        ("How Thorcast handles it",
+         "<p>In Thorcast, NORA prepares the portfolio data from plain-language instructions and MJÖ trains and compares scoring, "
+         "behavior and collections models. Decision layers turn the scores into a cutoff or a contact plan, and alternative data "
+         "can improve the prediction for customers with little credit history. Sensitive data can stay in your own infrastructure.</p>"),
+    ],
+    FAQ=[
+        ("What does loan delinquency mean?",
+         "A loan is delinquent when the borrower misses a payment by its due date. It stays delinquent until the overdue amount "
+         "is paid. The delinquency rate is the share of the portfolio that is past due."),
+        ("What is the delinquency rate formula?",
+         "Delinquency rate = balance of loans past due ÷ total portfolio balance. With a portfolio of 10,000,000 and 600,000 "
+         "past due 30 days or more, the 30+ delinquency rate is 6%."),
+        ("What is the difference between 30+ and 90+ delinquency?",
+         "30+ counts loans at least 30 days late and is an early signal; many still cure. 90+ counts loans at least 90 days late, "
+         "usually treated as non-performing, and is closer to the final loss."),
+        ("What is the difference between delinquency and default?",
+         "Delinquency starts with any missed payment. Default is the point at which the lender considers the loan bad, very "
+         "often 90 days past due."),
+        ("How can delinquency be predicted?",
+         "With a credit scoring model at origination and a behavior model during the life of the loan. Both estimate each "
+         "customer's probability of falling behind, so the lender can adjust approvals and contact customers early."),
+    ],
+    MORE=[
+        ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay"),
+        ("credit-cutoff-optimization.html", "Credit cutoff optimization"),
+        ("reject-inference-analysis.html", "Reject inference analysis"),
+        ("ai-credit-scoring.html", "AI credit scoring"),
     ],
 )
