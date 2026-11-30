@@ -269,6 +269,29 @@ _CALC = {
                note="Faixas ilustrativas com PD fixas. Com os seus dados, use PD calibradas por faixa de score e confira as restrições do passo 3."),
 }
 _DEF_LABEL = {"en": "In short", "es": "En resumen", "pt": "Em resumo"}
+# Tutorial T9 (1 min) incrustado en las guías de reject inference. YouTube: canal Thorcast AI.
+_RI_VIDEO = {
+    "es": dict(yt="F0EpEuGditc", dur="PT1M7S", name="Inferencia de rechazados (reject inference) en scoring de crédito, en 1 minuto",
+               cap="Tutorial de 1 minuto: cómo se hace la inferencia de rechazados en Thorcast. Cifras de un dataset de demostración."),
+    "en": dict(yt="YgE1gA7uiIw", dur="PT1M10S", name="Reject inference in credit scoring, in 1 minute",
+               cap="1-minute tutorial: how reject inference works in Thorcast. Figures from a demo dataset."),
+    "pt": dict(yt="aG27TiD866o", dur="PT1M10S", name="Inferência de rejeitados (reject inference) no credit scoring, em 1 minuto",
+               cap="Tutorial de 1 minuto: como funciona a inferência de rejeitados na Thorcast. Números de um dataset de demonstração."),
+}
+
+
+def _ri_video_html(lang):
+    v = _RI_VIDEO[lang]
+    return (f'<figure style="margin:8px 0 36px"><video controls preload="none" playsinline poster="assets/videos/reject-inference.{lang}.jpg" '
+            f'src="assets/videos/reject-inference.{lang}.mp4" aria-label="{_e(v["name"])}" style="width:100%;border-radius:14px;border:1px solid var(--border-dark);background:#000"></video>'
+            f'<figcaption class="src" style="margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-gray)">{_e(v["cap"])} <a href="https://youtu.be/{v["yt"]}" style="color:var(--accent-blue)">YouTube ↗</a></figcaption></figure>')
+
+
+def _ri_video_ld(lang):
+    v = _RI_VIDEO[lang]
+    return {"@type": "VideoObject", "name": v["name"], "description": v["cap"], "thumbnailUrl": BASE + f"assets/videos/reject-inference.{lang}.jpg",
+            "uploadDate": "2026-11-30T12:00:00-03:00", "duration": v["dur"], "contentUrl": BASE + f"assets/videos/reject-inference.{lang}.mp4",
+            "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": _LANG_ATTR[lang]}
 
 for _key in ("CUTOFF", "REJECT"):
     _mods = {l: _NS(**getattr(m, _key), DATE=m.DATE) for l, m in _TOPICS.items()}
@@ -279,10 +302,12 @@ for _key in ("CUTOFF", "REJECT"):
         if _key == "CUTOFF":
             _i = next(i for i, x in enumerate(_b) if 'class="cmp-table"' in x)  # after the worked example
             _b.insert(_i + 1, _cutoff_calc(lang, _CALC[lang]))
+        if _key == "REJECT":
+            _b.insert(1, _ri_video_html(lang))
         _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
                   + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G.FAQ))
         _b.append(f"<h2>{ {'en': 'Keep reading', 'es': 'Sigue leyendo', 'pt': 'Continue lendo'}[lang] }</h2><ul>"
                   + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G.MORE) + "</ul>")
         _faq_ld = {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G.FAQ]}
-        page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_b), cta(lang), [_article_ld(G, lang), _faq_ld], G.CRUMB, alternates=_alts(_mods))
+        page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_b), cta(lang), [_article_ld(G, lang), _faq_ld] + ([_ri_video_ld(lang)] if _key == "REJECT" else []), G.CRUMB, alternates=_alts(_mods))

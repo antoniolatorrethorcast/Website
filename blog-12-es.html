@@ -1355,6 +1355,7 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 700px) { .paper-downloads { grid-template-columns: 1fr; } .nav { padding: 0 20px; } .nav-logo { width: 140px; } .nav-links { gap: 0; } .nav-links a { display: none; } .nav-cta { padding: 9px 12px; font-size: 10px; } }
 @media (max-width: 900px) { #article-hero { padding: 60px 32px 40px; } .article-title { font-size: 36px; } #article-body { padding: 60px 32px 80px; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Inferencia de rechazados (reject inference) en scoring de crédito, en 1 minuto", "description": "Tutorial de 1 minuto: cómo se hace la inferencia de rechazados en Thorcast. Cifras de un dataset de demostración.", "thumbnailUrl": "https://thorcast.ai/assets/videos/reject-inference.es.jpg", "uploadDate": "2026-11-30T12:00:00-03:00", "duration": "PT1M7S", "contentUrl": "https://thorcast.ai/assets/videos/reject-inference.es.mp4", "embedUrl": "https://www.youtube.com/embed/F0EpEuGditc", "inLanguage": "es"}</script>
 </head>
 <body>
 <nav class="nav">
@@ -1377,6 +1378,7 @@ a { text-decoration: none; color: inherit; }
 <section id="article-body">
 <div class="article-body">
 <p>Todo modelo de originación se entrena con una muestra sesgada. Para aprender quién paga, el modelo necesita resultados, y una institución solo observa resultados de los solicitantes que aprobó. A los que rechazó nunca se les dio el crédito, así que nunca tuvieron la oportunidad de pagar o de caer en mora. Los datos de entrenamiento son lo que dejó pasar la política de crédito anterior.</p>
+<figure style="margin:8px 0 36px"><video controls preload="none" playsinline poster="assets/videos/reject-inference.es.jpg" src="assets/videos/reject-inference.es.mp4" aria-label="Inferencia de rechazados (reject inference) en scoring de crédito, en 1 minuto" style="width:100%;border-radius:14px;border:1px solid var(--border-dark);background:#000"></video><figcaption class="src" style="margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-gray)">Tutorial de 1 minuto: cómo se hace la inferencia de rechazados en Thorcast. Cifras de un dataset de demostración. <a href="https://youtu.be/F0EpEuGditc" style="color:var(--accent-blue)">YouTube ↗</a></figcaption></figure>
 <p>Eso no importaría si el modelo nuevo solo se aplicara al mismo tipo de solicitante. Pero no es así. Un score evalúa a todos los que postulan, incluidos los perfiles que la política anterior filtró. Y las decisiones que mueven el negocio se toman justamente ahí: alrededor del punto de corte y en los segmentos que se evalúa aprobar por primera vez.</p>
 <p>La <strong>inferencia de rechazados</strong> (<em>reject inference</em>) es el conjunto de técnicas que intenta corregir este sesgo de selección estimando cómo se habrían comportado los solicitantes rechazados y sumándolos a los datos de entrenamiento.</p>
 
