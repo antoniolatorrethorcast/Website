@@ -394,7 +394,7 @@ def _ri_video_ld(lang):
             "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": _LANG_ATTR[lang]}
 
 import glossary_content as _GLC
-_GL_BACK = {"DELINQ": [_GLC.VINTAGE, _GLC.ROLL, _GLC.RISKMODEL], "CUTOFF": [_GLC.CHAMP, _GLC.KS], "REJECT": [_GLC.CHAMP, _GLC.ALTDATA], "CREDITDEC": [_GLC.CHAMP, _GLC.PSI, _GLC.RISKMODEL, _GLC.PD], "AUTOML": [_GLC.WOE, _GLC.PSI, _GLC.GINI], "COLLECT": [_GLC.CHAMP, _GLC.ROLL], "CHAMPGUIDE": [_GLC.GINI], "THINFILE": [_GLC.GINI]}
+_GL_BACK = {"DELINQ": [_GLC.VINTAGE, _GLC.ROLL, _GLC.RISKMODEL], "CUTOFF": [_GLC.CHAMP, _GLC.KS, _GLC.SCORECARD], "REJECT": [_GLC.CHAMP, _GLC.ALTDATA], "CREDITDEC": [_GLC.CHAMP, _GLC.PSI, _GLC.RISKMODEL, _GLC.PD], "AUTOML": [_GLC.WOE, _GLC.PSI, _GLC.GINI, _GLC.LEAKAGE], "COLLECT": [_GLC.CHAMP, _GLC.ROLL, _GLC.LGD], "CHAMPGUIDE": [_GLC.GINI], "THINFILE": [_GLC.GINI], "CHURNWHAT": [_GLC.LIFT], "CHURNSW": [_GLC.LIFT, _GLC.LEAKAGE]}
 
 
 def _gl_more(key, lang):  # glossary back-links from the credit guides
