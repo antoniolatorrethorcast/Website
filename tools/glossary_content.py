@@ -1033,4 +1033,259 @@ PD = {
         MORE=[("modelo-de-risco-de-credito.html", "Modelo de risco de crédito (PD, LGD, EAD)"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("taxa-de-rolagem-roll-rate.html", "Taxa de rolagem (roll rate)"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"), ("glossario.html", "Glossário completo")]),
 }
 
-TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD]
+
+
+# ---------------------------------------------------------------- Scorecard
+SCORECARD = {
+    "en": dict(
+        FILE="credit-scorecard.html", TERM="Credit scorecard",
+        TITLE="Credit scorecard: how points, odds and PD work",
+        DESC="What a credit scorecard is, how attributes become points, how points relate to odds and probability of default (points to double the odds), a worked example and how scorecards compare with machine learning models.",
+        SHORT="A credit scorecard turns the characteristics of an applicant into points and adds them up into a score. Each score corresponds to odds of being a good customer, so lenders can read, explain and apply it easily. Most scorecards are built with logistic regression on binned variables.",
+        SECTIONS=[
+            ("How a scorecard is built", ul(["Bin each variable into groups (for example age 18–24, 25–29, 30–39…), often using <a href=\"weight-of-evidence.html\">weight of evidence</a>.",
+                                             "Fit a logistic regression on the binned variables.",
+                                             "Scale the coefficients into points, so that a chosen score has chosen odds and a fixed number of points doubles the odds (PDO).",
+                                             "Validate ranking (Gini, KS), calibration and stability before use."])),
+            ("Points, odds and PD", FORMULA.format("Score = Offset + Factor × ln(odds) &nbsp;·&nbsp; Factor = PDO ÷ ln(2)")
+             + "<p><strong>Example (illustrative):</strong> a scorecard scaled so that 600 points means odds of 50 to 1, and every 20 points doubles the odds (Factor 28.85, Offset 487.1).</p>"
+             + table(["Score", "Odds good : bad", "Probability of default"], [["560", "12.5 : 1", "7.4%"], ["580", "25 : 1", "3.8%"], ["600", "50 : 1", "2.0%"], ["620", "100 : 1", "1.0%"], ["640", "200 : 1", "0.5%"]])
+             + "<p>An applicant with 300 base points, 70 for age 30–39, 80 for more than five years in the job, 90 for using less than 30% of their limits and 60 for no late payments in 12 months scores 600: odds of 50 to 1, about a 2% chance of default.</p>"),
+            ("Scorecards and machine learning", "<p>A scorecard is easy to read and explain, which is why regulators and credit committees know it well. Machine learning models such as gradient boosting often rank better because they capture non-linear relationships and interactions. Many lenders compare both on the same data and choose on ranking, stability, explainability and economic impact.</p>"),
+            ("How Thorcast.AI helps", ul(["AutoML trains regularized logistic regressions (ridge, lasso and elastic net) alongside random forests, XGBoost, LightGBM and CatBoost, and MJÖ presents the champion with Gini, KS and ROC.",
+                                          "When preparing data you can bin variables by equal width, equal frequency, optimal or manual cut points.",
+                                          "Champion–Challenger shows the scorecard of each model by quintiles, deciles or vigintiles, with the event rate per band, and compares your current scorecard with a new model."])),
+        ],
+        FAQ=[("What does PDO mean in a scorecard?", "Points to double the odds: how many points must be added for the odds of being good to double. With a PDO of 20, a customer with 620 points has twice the odds of one with 600."),
+             ("Is a scorecard the same as a credit score?", "The scorecard is the model, the table of points; the credit score is the total each applicant gets from it."),
+             ("Do scorecards still make sense with machine learning?", "Yes, as a transparent benchmark and where regulation favors them. Comparing a scorecard with a machine learning challenger on the same data shows what each one adds.")],
+        MORE=[("weight-of-evidence.html", "Weight of evidence (WoE)"), ("probability-of-default.html", "Probability of default (PD)"), ("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("credit-cutoff-optimization.html", "Credit cutoff optimization"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="que-es-un-scorecard-de-credito.html", TERM="Scorecard de crédito",
+        TITLE="Scorecard de crédito: cómo funcionan los puntos, las chances y la PD",
+        DESC="Qué es un scorecard de crédito, cómo los atributos se convierten en puntos, cómo se relacionan los puntos con las chances y la probabilidad de incumplimiento (puntos para duplicar las chances), un ejemplo resuelto y cómo se compara con machine learning.",
+        SHORT="Un scorecard de crédito convierte las características de un solicitante en puntos y los suma en un puntaje. Cada puntaje corresponde a unas chances de ser buen cliente, así el prestamista puede leerlo, explicarlo y aplicarlo con facilidad. La mayoría se construye con regresión logística sobre variables agrupadas en tramos.",
+        SECTIONS=[
+            ("Cómo se construye un scorecard", ul(["Agrupa cada variable en tramos (por ejemplo edad 18–24, 25–29, 30–39…), a menudo con el <a href=\"peso-de-la-evidencia-woe.html\">peso de la evidencia</a>.",
+                                                   "Ajusta una regresión logística sobre las variables agrupadas.",
+                                                   "Escala los coeficientes a puntos, de modo que un puntaje elegido tenga unas chances elegidas y una cantidad fija de puntos duplique las chances (PDO).",
+                                                   "Valida el ordenamiento (Gini, KS), la calibración y la estabilidad antes de usarlo."])),
+            ("Puntos, chances y PD", FORMULA.format("Puntaje = Offset + Factor × ln(chances) &nbsp;·&nbsp; Factor = PDO ÷ ln(2)")
+             + "<p><strong>Ejemplo (ilustrativo):</strong> un scorecard escalado para que 600 puntos signifiquen chances de 50 a 1, y cada 20 puntos dupliquen las chances (Factor 28,85, Offset 487,1).</p>"
+             + table(["Puntaje", "Chances bueno : malo", "Probabilidad de incumplimiento"], [["560", "12,5 : 1", "7,4 %"], ["580", "25 : 1", "3,8 %"], ["600", "50 : 1", "2,0 %"], ["620", "100 : 1", "1,0 %"], ["640", "200 : 1", "0,5 %"]])
+             + "<p>Un solicitante con 300 puntos base, 70 por tener entre 30 y 39 años, 80 por más de cinco años en su trabajo, 90 por usar menos del 30 % de sus cupos y 60 por no tener atrasos en 12 meses suma 600: chances de 50 a 1, cerca de 2 % de probabilidad de incumplimiento.</p>"),
+            ("Scorecards y machine learning", "<p>Un scorecard es fácil de leer y de explicar, por eso los reguladores y los comités de crédito lo conocen bien. Los modelos de machine learning como gradient boosting suelen ordenar mejor porque captan relaciones no lineales e interacciones. Muchos prestamistas comparan ambos sobre los mismos datos y eligen por ordenamiento, estabilidad, explicabilidad e impacto económico.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["AutoML entrena regresiones logísticas regularizadas (ridge, lasso y elastic net) junto con random forest, XGBoost, LightGBM y CatBoost, y MJÖ presenta al campeón con Gini, KS y curva ROC.",
+                                           "Al preparar los datos puedes agrupar variables por ancho igual, frecuencia igual, cortes óptimos o manuales.",
+                                           "Champion–Challenger muestra el scorecard de cada modelo por quintiles, deciles o veintiles, con la tasa de eventos por tramo, y compara tu scorecard actual con un modelo nuevo."])),
+        ],
+        FAQ=[("¿Qué significa PDO en un scorecard?", "Puntos para duplicar las chances: cuántos puntos hay que sumar para que las chances de ser bueno se dupliquen. Con un PDO de 20, un cliente con 620 puntos tiene el doble de chances que uno con 600."),
+             ("¿Un scorecard es lo mismo que un score de crédito?", "El scorecard es el modelo, la tabla de puntos; el score es el total que cada solicitante obtiene con él."),
+             ("¿Siguen teniendo sentido los scorecards con machine learning?", "Sí, como referencia transparente y donde la regulación los favorece. Comparar un scorecard con un retador de machine learning sobre los mismos datos muestra cuánto aporta cada uno.")],
+        MORE=[("peso-de-la-evidencia-woe.html", "Peso de la evidencia (WoE)"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="o-que-e-scorecard-de-credito.html", TERM="Scorecard de crédito",
+        TITLE="Scorecard de crédito: como funcionam os pontos, as chances e a PD",
+        DESC="O que é um scorecard de crédito, como os atributos viram pontos, como os pontos se relacionam com as chances e a probabilidade de inadimplência (pontos para dobrar as chances), um exemplo resolvido e como se compara ao machine learning.",
+        SHORT="Um scorecard de crédito transforma as características de um proponente em pontos e os soma em uma pontuação. Cada pontuação corresponde a chances de ser bom cliente, então o credor pode lê-la, explicá-la e aplicá-la com facilidade. A maioria é construída com regressão logística sobre variáveis agrupadas em faixas.",
+        SECTIONS=[
+            ("Como um scorecard é construído", ul(["Agrupe cada variável em faixas (por exemplo idade 18–24, 25–29, 30–39…), muitas vezes com o <a href=\"peso-da-evidencia-woe.html\">peso da evidência</a>.",
+                                                  "Ajuste uma regressão logística sobre as variáveis agrupadas.",
+                                                  "Escale os coeficientes em pontos, de modo que uma pontuação escolhida tenha chances escolhidas e um número fixo de pontos dobre as chances (PDO).",
+                                                  "Valide a ordenação (Gini, KS), a calibração e a estabilidade antes de usar."])),
+            ("Pontos, chances e PD", FORMULA.format("Pontuação = Offset + Fator × ln(chances) &nbsp;·&nbsp; Fator = PDO ÷ ln(2)")
+             + "<p><strong>Exemplo (ilustrativo):</strong> um scorecard escalado para que 600 pontos signifiquem chances de 50 para 1, e cada 20 pontos dobrem as chances (Fator 28,85, Offset 487,1).</p>"
+             + table(["Pontuação", "Chances bom : mau", "Probabilidade de inadimplência"], [["560", "12,5 : 1", "7,4%"], ["580", "25 : 1", "3,8%"], ["600", "50 : 1", "2,0%"], ["620", "100 : 1", "1,0%"], ["640", "200 : 1", "0,5%"]])
+             + "<p>Um proponente com 300 pontos base, 70 por ter entre 30 e 39 anos, 80 por mais de cinco anos no emprego, 90 por usar menos de 30% dos seus limites e 60 por não ter atrasos em 12 meses soma 600: chances de 50 para 1, cerca de 2% de probabilidade de inadimplência.</p>"),
+            ("Scorecards e machine learning", "<p>Um scorecard é fácil de ler e de explicar, por isso reguladores e comitês de crédito o conhecem bem. Modelos de machine learning como gradient boosting costumam ordenar melhor porque captam relações não lineares e interações. Muitos credores comparam os dois nos mesmos dados e escolhem por ordenação, estabilidade, explicabilidade e impacto econômico.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["O AutoML treina regressões logísticas regularizadas (ridge, lasso e elastic net) junto com random forest, XGBoost, LightGBM e CatBoost, e o MJÖ apresenta o campeão com Gini, KS e curva ROC.",
+                                             "Ao preparar os dados você pode agrupar variáveis por largura igual, frequência igual, cortes ótimos ou manuais.",
+                                             "O Champion–Challenger mostra o scorecard de cada modelo por quintis, decis ou vintis, com a taxa de eventos por faixa, e compara o seu scorecard atual com um modelo novo."])),
+        ],
+        FAQ=[("O que significa PDO em um scorecard?", "Pontos para dobrar as chances: quantos pontos é preciso somar para que as chances de ser bom dobrem. Com PDO de 20, um cliente com 620 pontos tem o dobro das chances de um com 600."),
+             ("Scorecard é o mesmo que score de crédito?", "O scorecard é o modelo, a tabela de pontos; o score é o total que cada proponente obtém com ele."),
+             ("Scorecards ainda fazem sentido com machine learning?", "Sim, como referência transparente e onde a regulação os favorece. Comparar um scorecard com um desafiante de machine learning nos mesmos dados mostra quanto cada um agrega.")],
+        MORE=[("peso-da-evidencia-woe.html", "Peso da evidência (WoE)"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- LGD
+LGD = {
+    "en": dict(
+        FILE="loss-given-default.html", TERM="Loss given default (LGD)",
+        TITLE="Loss given default (LGD): formula, example and how it is modeled",
+        DESC="What loss given default (LGD) is, how to calculate it from recoveries, costs and discounting, a worked example, what drives it and how it combines with PD and EAD into expected loss.",
+        SHORT="Loss given default (LGD) is the share of the exposure a lender loses when a borrower defaults, after recoveries and collection costs. It equals one minus the recovery rate and, with PD and EAD, determines expected loss.",
+        SECTIONS=[
+            ("Formula", FORMULA.format("LGD = 1 − (present value of recoveries − collection costs) ÷ EAD &nbsp;·&nbsp; Expected loss = PD × LGD × EAD")
+             + "<p>Recoveries are discounted to the date of default because money recovered two years later is worth less. Costs include collections staff, agencies and legal fees.</p>"),
+            ("Worked example (illustrative figures)", table(["Item", "Amount"], [["Exposure at default (EAD)", "10,000"], ["Recoveries over 18 months", "6,500"], ["Present value of recoveries", "6,000"], ["Collection costs", "−500"], ["Net recovery", "5,500 (55%)"], ["<strong>LGD</strong>", "<strong>45%</strong>"]])
+             + "<p>With a PD of 4%, the expected loss of this loan is 0.04 × 0.45 × 10,000 = 180.</p>"),
+            ("What drives LGD", ul(["<strong>Collateral:</strong> secured loans, such as mortgages or auto loans, usually have a much lower LGD than unsecured consumer credit.",
+                                    "<strong>Seniority and guarantees.</strong>",
+                                    "<strong>Collections strategy:</strong> who is contacted, when and with which offer changes how much is recovered.",
+                                    "<strong>Economic cycle:</strong> recoveries tend to fall in downturns, which is why regulators ask for downturn LGD."])),
+            ("How Thorcast.AI helps", ul(["AutoML trains regression models (linear, Huber, random forest, XGBoost, LightGBM and CatBoost), which suit continuous targets such as the recovery rate or the amount recovered.",
+                                          "Collections models rank overdue accounts by propensity to pay, contact success and acceptance of a payment arrangement, the levers that lower LGD.",
+                                          "Decision layers for collections show recovered value and cost for each strategy at every cutoff."])),
+        ],
+        FAQ=[("What is a typical LGD?", "It depends on the product and collateral. Secured loans often have LGDs well below 30%, while unsecured consumer credit can exceed 60%. Measure it on your own recoveries."),
+             ("What is the difference between LGD and recovery rate?", "They are complements: LGD = 1 − recovery rate, where the recovery rate is net of costs and discounted."),
+             ("What is downturn LGD?", "The LGD expected in an economic downturn, when recoveries are usually lower. Capital models under internal-ratings approaches require it.")],
+        MORE=[("credit-risk-model.html", "Credit risk model (PD, LGD, EAD)"), ("probability-of-default.html", "Probability of default (PD)"), ("roll-rate-analysis.html", "Roll rate analysis"), ("collections-model-propensity-to-pay.html", "Collections model"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="perdida-dado-el-incumplimiento-lgd.html", TERM="Pérdida dado el incumplimiento (LGD)",
+        TITLE="Pérdida dado el incumplimiento (LGD): fórmula, ejemplo y cómo se modela",
+        DESC="Qué es la pérdida dado el incumplimiento (LGD), cómo calcularla a partir de recuperaciones, costos y descuento, un ejemplo resuelto, qué la determina y cómo se combina con la PD y la EAD en la pérdida esperada.",
+        SHORT="La pérdida dado el incumplimiento (LGD, por loss given default) es la parte de la exposición que pierde el prestamista cuando un deudor incumple, después de las recuperaciones y los costos de cobranza. Es igual a uno menos la tasa de recuperación y, junto con la PD y la EAD, determina la pérdida esperada.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("LGD = 1 − (valor presente de las recuperaciones − costos de cobranza) ÷ EAD &nbsp;·&nbsp; Pérdida esperada = PD × LGD × EAD")
+             + "<p>Las recuperaciones se descuentan a la fecha del incumplimiento porque el dinero recuperado dos años después vale menos. Los costos incluyen el equipo de cobranza, las agencias y los gastos legales.</p>"),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Concepto", "Monto"], [["Exposición al incumplimiento (EAD)", "10.000"], ["Recuperaciones en 18 meses", "6.500"], ["Valor presente de las recuperaciones", "6.000"], ["Costos de cobranza", "−500"], ["Recuperación neta", "5.500 (55 %)"], ["<strong>LGD</strong>", "<strong>45 %</strong>"]])
+             + "<p>Con una PD de 4 %, la pérdida esperada de este crédito es 0,04 × 0,45 × 10.000 = 180.</p>"),
+            ("Qué determina la LGD", ul(["<strong>Garantías:</strong> los créditos con garantía, como hipotecarios o automotrices, suelen tener una LGD mucho menor que el crédito de consumo sin garantía.",
+                                        "<strong>Prelación y avales.</strong>",
+                                        "<strong>Estrategia de cobranza:</strong> a quién se contacta, cuándo y con qué oferta cambia cuánto se recupera.",
+                                        "<strong>Ciclo económico:</strong> las recuperaciones tienden a caer en las crisis, por eso los reguladores piden una LGD de recesión (downturn)."])),
+            ("Cómo ayuda Thorcast.AI", ul(["AutoML entrena modelos de regresión (lineal, Huber, random forest, XGBoost, LightGBM y CatBoost), adecuados para objetivos continuos como la tasa de recuperación o el monto recuperado.",
+                                           "Los modelos de cobranza ordenan las cuentas atrasadas por propensión a pagar, éxito de contacto y aceptación de un acuerdo de pago, las palancas que bajan la LGD.",
+                                           "Las capas de decisión de cobranza muestran el valor recuperado y el costo de cada estrategia en cada punto de corte."])),
+        ],
+        FAQ=[("¿Cuál es una LGD típica?", "Depende del producto y de la garantía. Los créditos con garantía suelen tener LGD muy por debajo del 30 %, mientras que el consumo sin garantía puede superar el 60 %. Mídela con tus propias recuperaciones."),
+             ("¿Qué diferencia hay entre LGD y tasa de recuperación?", "Son complementarias: LGD = 1 − tasa de recuperación, donde la tasa de recuperación es neta de costos y descontada."),
+             ("¿Qué es la LGD de recesión (downturn)?", "La LGD esperada en una crisis económica, cuando las recuperaciones suelen ser menores. La exigen los modelos de capital de los enfoques de calificaciones internas.")],
+        MORE=[("modelo-de-riesgo-de-credito.html", "Modelo de riesgo de crédito (PD, LGD, EAD)"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("tasas-de-rodamiento-roll-rate.html", "Tasas de rodamiento (roll rate)"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="perda-dada-a-inadimplencia-lgd.html", TERM="Perda dada a inadimplência (LGD)",
+        TITLE="Perda dada a inadimplência (LGD): fórmula, exemplo e como é modelada",
+        DESC="O que é a perda dada a inadimplência (LGD), como calculá-la a partir de recuperações, custos e desconto, um exemplo resolvido, o que a determina e como se combina com a PD e a EAD na perda esperada.",
+        SHORT="A perda dada a inadimplência (LGD, de loss given default) é a parte da exposição que o credor perde quando um tomador fica inadimplente, depois das recuperações e dos custos de cobrança. É igual a um menos a taxa de recuperação e, junto com a PD e a EAD, determina a perda esperada.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("LGD = 1 − (valor presente das recuperações − custos de cobrança) ÷ EAD &nbsp;·&nbsp; Perda esperada = PD × LGD × EAD")
+             + "<p>As recuperações são descontadas para a data da inadimplência porque o dinheiro recuperado dois anos depois vale menos. Os custos incluem a equipe de cobrança, as agências e as despesas jurídicas.</p>"),
+            ("Exemplo resolvido (números ilustrativos)", table(["Item", "Valor"], [["Exposição na inadimplência (EAD)", "10.000"], ["Recuperações em 18 meses", "6.500"], ["Valor presente das recuperações", "6.000"], ["Custos de cobrança", "−500"], ["Recuperação líquida", "5.500 (55%)"], ["<strong>LGD</strong>", "<strong>45%</strong>"]])
+             + "<p>Com PD de 4%, a perda esperada deste empréstimo é 0,04 × 0,45 × 10.000 = 180.</p>"),
+            ("O que determina a LGD", ul(["<strong>Garantias:</strong> empréstimos com garantia, como imobiliário ou de veículos, costumam ter LGD bem menor que o crédito pessoal sem garantia.",
+                                          "<strong>Senioridade e avais.</strong>",
+                                          "<strong>Estratégia de cobrança:</strong> quem é contatado, quando e com qual oferta muda quanto se recupera.",
+                                          "<strong>Ciclo econômico:</strong> as recuperações tendem a cair nas crises, por isso os reguladores pedem a LGD de recessão (downturn)."])),
+            ("Como a Thorcast.AI ajuda", ul(["O AutoML treina modelos de regressão (linear, Huber, random forest, XGBoost, LightGBM e CatBoost), adequados para alvos contínuos como a taxa de recuperação ou o valor recuperado.",
+                                             "Os modelos de cobrança ordenam as contas em atraso por propensão a pagar, sucesso de contato e aceitação de um acordo de pagamento, as alavancas que reduzem a LGD.",
+                                             "As camadas de decisão de cobrança mostram o valor recuperado e o custo de cada estratégia em cada ponto de corte."])),
+        ],
+        FAQ=[("Qual é uma LGD típica?", "Depende do produto e da garantia. Empréstimos com garantia costumam ter LGD bem abaixo de 30%, enquanto o crédito pessoal sem garantia pode passar de 60%. Meça com as suas próprias recuperações."),
+             ("Qual a diferença entre LGD e taxa de recuperação?", "São complementares: LGD = 1 − taxa de recuperação, sendo a taxa de recuperação líquida de custos e descontada."),
+             ("O que é a LGD de recessão (downturn)?", "A LGD esperada em uma crise econômica, quando as recuperações costumam ser menores. Os modelos de capital das abordagens de classificação interna a exigem.")],
+        MORE=[("modelo-de-risco-de-credito.html", "Modelo de risco de crédito (PD, LGD, EAD)"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("taxa-de-rolagem-roll-rate.html", "Taxa de rolagem (roll rate)"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Target leakage
+LEAKAGE = {
+    "en": dict(
+        FILE="target-leakage.html", TERM="Target leakage",
+        TITLE="Target leakage in machine learning: examples and how to prevent it",
+        DESC="What target leakage is, typical leaky variables in credit, churn and fraud models, warning signs such as an AUC above 0.95, a worked example and how to prevent it.",
+        SHORT="Target leakage happens when a model is trained with information that would not be available at the moment of the decision, usually because it is recorded after the outcome. The model looks excellent in testing and then fails in production.",
+        SECTIONS=[
+            ("Typical leaky variables", table(["Model", "Leaky variable", "Why it leaks"], [["Credit origination", "Days past due, collections flag", "They only exist after the loan is granted and goes bad"], ["Credit origination", "Charge-off amount, account closing date", "They describe the outcome itself"], ["Churn", "Cancellation request date, retention offer accepted", "They are recorded during the exit"], ["Fraud", "Chargeback flag", "It is the confirmation of the fraud"]])),
+            ("Warning signs", ul(["An AUC above 0.95, or a Gini above 0.90, on an application model.", "One variable explains almost all the predictive power.", "A large drop in performance between the test set and production.", "Variables whose names describe what happens after the decision: <em>days_past_due</em>, <em>closed_date</em>, <em>charge_off_amount</em>."])),
+            ("Worked example (illustrative figures)", table(["", "Gini in test", "Gini in production"], [["With a leaky variable (collections flag)", "0.92", "0.41"], ["Without it", "0.48", "0.46"]])
+             + "<p>The leaky model looked far better in testing and was worse in production. The clean model kept almost all its power once deployed.</p>"),
+            ("How to prevent it", ul(["Build every row as a snapshot at the decision date: only information known at that moment.", "Split out of time: train on older periods and test on the most recent.", "Review every variable whose importance is unusually high.", "Enrich with external data as it was at the decision date, not as it is today."])),
+            ("How Thorcast.AI helps", ul(["MJÖ scans for leakage candidates, such as columns whose names suggest information recorded after the decision, and asks you to review or disable them before training.", "It flags metrics that are too good to be true, such as an AUC above 0.95.", "The Date Vintages split trains on older periods and tests on the most recent ones, and Model Monitoring shows when production performance falls below the modeling values."])),
+        ],
+        FAQ=[("What is the difference between target leakage and overfitting?", "Overfitting means the model memorizes noise in the training data. Target leakage means it uses information it will not have at decision time. Both inflate test results, but leakage can survive a correct train–test split."),
+             ("Can target leakage happen with external data?", "Yes, if the external data is taken as it is today instead of as it was at the moment of each decision."),
+             ("How do I check a model for leakage?", "Look at the most important variables and ask, for each one, whether you would know its value at the moment of the decision. Then compare test and recent out-of-time results.")],
+        MORE=[("vintage-analysis.html", "Vintage analysis"), ("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("weight-of-evidence.html", "Weight of evidence (WoE)"), ("automl-platform.html", "AutoML platform"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="fuga-de-informacion-target-leakage.html", TERM="Fuga de información del objetivo (target leakage)",
+        TITLE="Fuga de información (target leakage) en machine learning: ejemplos y cómo evitarla",
+        DESC="Qué es la fuga de información del objetivo (target leakage), variables típicas que filtran el resultado en modelos de crédito, fuga y fraude, señales de alerta como un AUC sobre 0,95, un ejemplo resuelto y cómo evitarla.",
+        SHORT="La fuga de información del objetivo (target leakage) ocurre cuando un modelo se entrena con información que no estaría disponible en el momento de la decisión, normalmente porque se registra después del resultado. El modelo se ve excelente en la prueba y luego falla en producción.",
+        SECTIONS=[
+            ("Variables que suelen filtrar el resultado", table(["Modelo", "Variable con fuga", "Por qué filtra"], [["Originación de crédito", "Días de mora, marca de cobranza", "Solo existen después de otorgado el crédito y de que cae en mora"], ["Originación de crédito", "Monto castigado, fecha de cierre de la cuenta", "Describen el propio resultado"], ["Fuga de clientes", "Fecha de solicitud de baja, oferta de retención aceptada", "Se registran durante la salida"], ["Fraude", "Marca de contracargo", "Es la confirmación del fraude"]])),
+            ("Señales de alerta", ul(["Un AUC sobre 0,95, o un Gini sobre 0,90, en un modelo de originación.", "Una variable explica casi todo el poder predictivo.", "Una gran caída del desempeño entre la prueba y producción.", "Variables cuyo nombre describe lo que pasa después de la decisión: <em>dias_mora</em>, <em>fecha_cierre</em>, <em>monto_castigado</em>."])),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["", "Gini en prueba", "Gini en producción"], [["Con una variable con fuga (marca de cobranza)", "0,92", "0,41"], ["Sin ella", "0,48", "0,46"]])
+             + "<p>El modelo con fuga se veía mucho mejor en la prueba y fue peor en producción. El modelo limpio conservó casi todo su poder una vez desplegado.</p>"),
+            ("Cómo evitarla", ul(["Arma cada fila como una foto a la fecha de la decisión: solo la información conocida en ese momento.", "Divide en el tiempo: entrena con períodos antiguos y prueba con los más recientes.", "Revisa toda variable con una importancia inusualmente alta.", "Enriquece con datos externos tal como estaban a la fecha de la decisión, no como están hoy."])),
+            ("Cómo ayuda Thorcast.AI", ul(["MJÖ busca candidatas a fuga, como columnas cuyo nombre sugiere información registrada después de la decisión, y te pide revisarlas o desactivarlas antes de entrenar.", "Avisa cuando una métrica es demasiado buena para ser cierta, como un AUC sobre 0,95.", "La división Date Vintages entrena con períodos antiguos y prueba con los más recientes, y Model Monitoring muestra cuándo el desempeño en producción cae bajo el del modelamiento."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre fuga de información y sobreajuste?", "El sobreajuste es cuando el modelo memoriza ruido de los datos de entrenamiento. La fuga es cuando usa información que no tendrá al momento de decidir. Ambos inflan los resultados de prueba, pero la fuga puede sobrevivir a una división correcta entre entrenamiento y prueba."),
+             ("¿Puede haber fuga con datos externos?", "Sí, si los datos externos se toman como están hoy en lugar de como estaban en el momento de cada decisión."),
+             ("¿Cómo reviso si un modelo tiene fuga?", "Mira las variables más importantes y pregúntate, para cada una, si conocerías su valor en el momento de la decisión. Luego compara los resultados de prueba con los de un período reciente fuera de muestra.")],
+        MORE=[("analisis-de-cosechas-vintage.html", "Análisis de cosechas (vintage)"), ("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("peso-de-la-evidencia-woe.html", "Peso de la evidencia (WoE)"), ("plataforma-automl.html", "Plataforma de AutoML"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="vazamento-de-dados-target-leakage.html", TERM="Vazamento do alvo (target leakage)",
+        TITLE="Vazamento de dados (target leakage) em machine learning: exemplos e como evitar",
+        DESC="O que é o vazamento do alvo (target leakage), variáveis típicas que vazam o resultado em modelos de crédito, churn e fraude, sinais de alerta como um AUC acima de 0,95, um exemplo resolvido e como evitar.",
+        SHORT="O vazamento do alvo (target leakage) acontece quando um modelo é treinado com informação que não estaria disponível no momento da decisão, normalmente porque é registrada depois do resultado. O modelo parece excelente no teste e depois falha em produção.",
+        SECTIONS=[
+            ("Variáveis que costumam vazar o resultado", table(["Modelo", "Variável com vazamento", "Por que vaza"], [["Concessão de crédito", "Dias de atraso, marca de cobrança", "Só existem depois de o crédito ser concedido e entrar em atraso"], ["Concessão de crédito", "Valor baixado a prejuízo, data de encerramento da conta", "Descrevem o próprio resultado"], ["Churn", "Data do pedido de cancelamento, oferta de retenção aceita", "São registradas durante a saída"], ["Fraude", "Marca de chargeback", "É a confirmação da fraude"]])),
+            ("Sinais de alerta", ul(["Um AUC acima de 0,95, ou um Gini acima de 0,90, em um modelo de concessão.", "Uma variável explica quase todo o poder preditivo.", "Uma grande queda de desempenho entre o teste e a produção.", "Variáveis cujo nome descreve o que acontece depois da decisão: <em>dias_atraso</em>, <em>data_encerramento</em>, <em>valor_prejuizo</em>."])),
+            ("Exemplo resolvido (números ilustrativos)", table(["", "Gini no teste", "Gini em produção"], [["Com uma variável com vazamento (marca de cobrança)", "0,92", "0,41"], ["Sem ela", "0,48", "0,46"]])
+             + "<p>O modelo com vazamento parecia muito melhor no teste e foi pior em produção. O modelo limpo manteve quase todo o seu poder depois de implantado.</p>"),
+            ("Como evitar", ul(["Monte cada linha como uma foto na data da decisão: só a informação conhecida naquele momento.", "Divida no tempo: treine com períodos antigos e teste com os mais recentes.", "Revise toda variável com importância anormalmente alta.", "Enriqueça com dados externos como estavam na data da decisão, não como estão hoje."])),
+            ("Como a Thorcast.AI ajuda", ul(["O MJÖ procura candidatas a vazamento, como colunas cujo nome sugere informação registrada depois da decisão, e pede para você revisá-las ou desativá-las antes de treinar.", "Avisa quando uma métrica é boa demais para ser verdade, como um AUC acima de 0,95.", "A divisão Date Vintages treina com períodos antigos e testa com os mais recentes, e o Model Monitoring mostra quando o desempenho em produção cai abaixo do da modelagem."])),
+        ],
+        FAQ=[("Qual a diferença entre vazamento e overfitting?", "Overfitting é quando o modelo memoriza ruído dos dados de treino. Vazamento é quando usa informação que não terá no momento da decisão. Os dois inflam os resultados de teste, mas o vazamento pode sobreviver a uma divisão correta entre treino e teste."),
+             ("Pode haver vazamento com dados externos?", "Sim, se os dados externos forem usados como estão hoje em vez de como estavam no momento de cada decisão."),
+             ("Como verifico se um modelo tem vazamento?", "Olhe as variáveis mais importantes e pergunte, para cada uma, se você saberia o valor dela no momento da decisão. Depois compare os resultados de teste com os de um período recente fora da amostra.")],
+        MORE=[("analise-de-safras-vintage.html", "Análise de safras (vintage)"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("peso-da-evidencia-woe.html", "Peso da evidência (WoE)"), ("plataforma-de-automl.html", "Plataforma de AutoML"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Lift
+LIFT = {
+    "en": dict(
+        FILE="lift-chart.html", TERM="Lift (lift chart and gains)",
+        TITLE="Lift chart and cumulative gains: how to read model lift",
+        DESC="What lift means for a predictive model, how to calculate lift and cumulative gains by decile, a worked churn example (top 20% captures 50% of churners) and how to use lift to size campaigns.",
+        SHORT="Lift measures how many times more events a model finds in a group of customers than random selection would. A lift of 3 in the top 10% means that group has three times the average event rate, for example three times as many customers about to churn.",
+        SECTIONS=[
+            ("Formula", FORMULA.format("Lift (top x%) = event rate in the top x% ÷ overall event rate &nbsp;·&nbsp; Cumulative gain (top x%) = share of all events found in the top x%")),
+            ("Worked example (illustrative figures)", "<p>A churn model scores 100,000 customers, 5% of whom will leave.</p>"
+             + table(["Customers contacted (ranked by score)", "Share of churners found", "Lift"], [["Top 10%", "30%", "3.0"], ["Top 20%", "50%", "2.5"], ["Top 30%", "62%", "2.1"], ["Top 50%", "80%", "1.6"], ["All", "100%", "1.0"]])
+             + "<p>Contacting the top 20% reaches half of the customers who would leave, with a fifth of the effort. Whether to stop at 20% or go to 30% depends on the cost of the offer and the value of each customer kept.</p>"),
+            ("How lift is used", ul(["<strong>Campaign sizing:</strong> retention, cross-sell and collections teams decide how many customers to contact.", "<strong>Model comparison:</strong> two models with a similar AUC can differ in the top deciles, where the budget is spent.", "<strong>Business case:</strong> lift turns a model metric into extra customers retained, sold or recovered."])),
+            ("How Thorcast.AI helps", ul(["Champion–Challenger shows the event rate of each model by quintiles, deciles or vigintiles, and a differential scorecard band by band.", "Decision layers for churn, propensity to buy, cross-sell and collections turn the ranking into the expected return at every cutoff.", "MJÖ explains in plain language which customers the model ranks first and why."])),
+        ],
+        FAQ=[("What is a good lift?", "It depends on the use case. In churn and cross-sell, a lift of 2 to 4 in the top decile is common. Compare it with your current selection method, not only with random selection."),
+             ("What is the difference between lift and cumulative gains?", "Gains show the share of all events captured up to a point; lift divides that share by the share of customers contacted. Both come from the same ranking."),
+             ("Is lift better than AUC?", "They answer different questions. AUC summarizes the whole ranking; lift focuses on the top groups where campaigns act.")],
+        MORE=[("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("ks-statistic-credit-scoring.html", "KS statistic"), ("what-is-churn.html", "What is churn"), ("churn-prediction-software.html", "Churn prediction software"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="curva-lift-modelo-predictivo.html", TERM="Lift (curva lift y ganancias)",
+        TITLE="Curva lift y ganancias acumuladas: cómo leer el lift de un modelo",
+        DESC="Qué significa el lift en un modelo predictivo, cómo calcular el lift y las ganancias acumuladas por decil, un ejemplo de fuga de clientes (el 20 % superior concentra el 50 % de las bajas) y cómo usarlo para dimensionar campañas.",
+        SHORT="El lift mide cuántas veces más eventos encuentra un modelo en un grupo de clientes que una selección al azar. Un lift de 3 en el 10 % superior significa que ese grupo tiene el triple de la tasa promedio de eventos, por ejemplo el triple de clientes a punto de irse.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("Lift (x % superior) = tasa de eventos en el x % superior ÷ tasa de eventos total &nbsp;·&nbsp; Ganancia acumulada (x % superior) = parte de todos los eventos encontrada en el x % superior")),
+            ("Ejemplo resuelto (cifras ilustrativas)", "<p>Un modelo de fuga puntúa a 100.000 clientes, de los cuales el 5 % se irá.</p>"
+             + table(["Clientes contactados (ordenados por score)", "Parte de las bajas encontradas", "Lift"], [["10 % superior", "30 %", "3,0"], ["20 % superior", "50 %", "2,5"], ["30 % superior", "62 %", "2,1"], ["50 % superior", "80 %", "1,6"], ["Todos", "100 %", "1,0"]])
+             + "<p>Contactar al 20 % superior llega a la mitad de los clientes que se irían, con un quinto del esfuerzo. Parar en 20 % o llegar a 30 % depende del costo de la oferta y del valor de cada cliente retenido.</p>"),
+            ("Para qué se usa", ul(["<strong>Dimensionar campañas:</strong> los equipos de retención, venta cruzada y cobranza deciden a cuántos clientes contactar.", "<strong>Comparar modelos:</strong> dos modelos con un AUC parecido pueden diferir en los primeros deciles, donde se gasta el presupuesto.", "<strong>Caso de negocio:</strong> el lift convierte una métrica del modelo en clientes adicionales retenidos, vendidos o recuperados."])),
+            ("Cómo ayuda Thorcast.AI", ul(["Champion–Challenger muestra la tasa de eventos de cada modelo por quintiles, deciles o veintiles, y un scorecard diferencial tramo a tramo.", "Las capas de decisión de fuga, propensión de compra, venta cruzada y cobranza convierten el ordenamiento en el retorno esperado en cada punto de corte.", "MJÖ explica en lenguaje claro a qué clientes ordena primero el modelo y por qué."])),
+        ],
+        FAQ=[("¿Qué lift es bueno?", "Depende del caso de uso. En fuga y venta cruzada es común un lift de 2 a 4 en el primer decil. Compáralo con tu método de selección actual, no solo con el azar."),
+             ("¿Qué diferencia hay entre lift y ganancias acumuladas?", "Las ganancias muestran la parte de todos los eventos capturada hasta un punto; el lift divide esa parte por la proporción de clientes contactados. Ambos salen del mismo ordenamiento."),
+             ("¿El lift es mejor que el AUC?", "Responden preguntas distintas. El AUC resume todo el ordenamiento; el lift se enfoca en los primeros grupos, donde actúan las campañas.")],
+        MORE=[("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("estadistico-ks-kolmogorov-smirnov.html", "Estadístico KS"), ("que-es-churn.html", "Qué es el churn"), ("software-prediccion-churn.html", "Software de predicción de churn"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="curva-lift-modelo-preditivo.html", TERM="Lift (curva lift e ganhos)",
+        TITLE="Curva lift e ganhos acumulados: como ler o lift de um modelo",
+        DESC="O que significa o lift em um modelo preditivo, como calcular o lift e os ganhos acumulados por decil, um exemplo de churn (os 20% do topo concentram 50% dos cancelamentos) e como usá-lo para dimensionar campanhas.",
+        SHORT="O lift mede quantas vezes mais eventos um modelo encontra em um grupo de clientes do que uma seleção ao acaso. Um lift de 3 nos 10% do topo significa que esse grupo tem o triplo da taxa média de eventos, por exemplo o triplo de clientes prestes a sair.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("Lift (x% do topo) = taxa de eventos nos x% do topo ÷ taxa de eventos total &nbsp;·&nbsp; Ganho acumulado (x% do topo) = parte de todos os eventos encontrada nos x% do topo")),
+            ("Exemplo resolvido (números ilustrativos)", "<p>Um modelo de churn pontua 100.000 clientes, dos quais 5% vão sair.</p>"
+             + table(["Clientes contatados (ordenados pelo score)", "Parte dos cancelamentos encontrada", "Lift"], [["10% do topo", "30%", "3,0"], ["20% do topo", "50%", "2,5"], ["30% do topo", "62%", "2,1"], ["50% do topo", "80%", "1,6"], ["Todos", "100%", "1,0"]])
+             + "<p>Contatar os 20% do topo alcança metade dos clientes que sairiam, com um quinto do esforço. Parar em 20% ou ir até 30% depende do custo da oferta e do valor de cada cliente retido.</p>"),
+            ("Para que serve", ul(["<strong>Dimensionar campanhas:</strong> as equipes de retenção, venda cruzada e cobrança decidem quantos clientes contatar.", "<strong>Comparar modelos:</strong> dois modelos com AUC parecido podem diferir nos primeiros decis, onde o orçamento é gasto.", "<strong>Caso de negócio:</strong> o lift transforma uma métrica do modelo em clientes adicionais retidos, vendidos ou recuperados."])),
+            ("Como a Thorcast.AI ajuda", ul(["O Champion–Challenger mostra a taxa de eventos de cada modelo por quintis, decis ou vintis, e um scorecard diferencial faixa a faixa.", "As camadas de decisão de churn, propensão de compra, venda cruzada e cobrança transformam a ordenação no retorno esperado em cada ponto de corte.", "O MJÖ explica em linguagem clara quais clientes o modelo ordena primeiro e por quê."])),
+        ],
+        FAQ=[("Que lift é bom?", "Depende do caso de uso. Em churn e venda cruzada é comum um lift de 2 a 4 no primeiro decil. Compare com o seu método de seleção atual, não só com o acaso."),
+             ("Qual a diferença entre lift e ganhos acumulados?", "Os ganhos mostram a parte de todos os eventos capturada até um ponto; o lift divide essa parte pela proporção de clientes contatados. Os dois vêm da mesma ordenação."),
+             ("O lift é melhor que o AUC?", "Respondem perguntas diferentes. O AUC resume toda a ordenação; o lift foca nos primeiros grupos, onde as campanhas atuam.")],
+        MORE=[("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("estatistica-ks-kolmogorov-smirnov.html", "Estatística KS"), ("o-que-e-churn.html", "O que é churn"), ("software-de-previsao-de-churn.html", "Software de previsão de churn"), ("glossario.html", "Glossário completo")]),
+}
+
+TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD, SCORECARD, LGD, LEAKAGE, LIFT]
