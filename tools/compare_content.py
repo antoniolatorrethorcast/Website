@@ -27,22 +27,25 @@ UI = {
                meta="Thorcast.AI · Atualizado em novembro de 2026", locale="pt_BR"),
 }
 
-# The three reasons common to every comparison (user's points, 2026-11-23)
+# When to choose Thorcast.AI: the four reasons common to every comparison (user's wording, 2026-11-30)
 WHY = {
     "en": [
-        "<strong>Simple by design.</strong> Built for business analysts as much as for data scientists, Thorcast makes the hard parts of predictive modeling easy: you work in plain language, the agents handle the technical work, and you stay in control of every decision.",
-        "<strong>Statistics that turn into business decisions.</strong> Decision layers connect each model's statistics to the economics of your policy, showing approval, risk and profit at every cutoff. Start from layers preconfigured in the app, or have the agents tailor them to your business, so every model ships with the decision that gets the most out of it.",
-        "<strong>End to end, in hours.</strong> Cleaning and joining data, enrichment, preprocessing, feature engineering, modeling, decisioning, reporting and deployment happen in one place, in hours rather than months, with AI agents assisting every step: NORA for data, MJÖ for models and decisions, and soon TERRA for geographic intelligence.",
+        "<strong>When time matters.</strong> Data preparation, enrichment, modeling, decisioning and deployment happen in one place, with AI agents assisting every step, so a new model takes hours rather than months.",
+        "<strong>When a miscalibrated model can seriously hurt business results.</strong> If a model that drifts or loses calibration can cost you approvals, losses or revenue, Thorcast lets you spot it, rebuild it and compare a challenger quickly, seeing the economic impact at every cutoff before anything changes in production.",
+        "<strong>When analytics need fast answers.</strong> Business analysts and data scientists ask in plain language and the agents do the technical work, so new questions are answered in the same day instead of waiting in a queue.",
+        "<strong>When you want higher predictive power.</strong> AI in the development process, plus Thorcast's proprietary alternative data built in from an address, email or phone, lifts the predictive power of your models without buying and integrating a new provider.",
     ],
     "es": [
-        "<strong>Simple por diseño.</strong> Pensada tanto para analistas de negocio como para data scientists, Thorcast hace fácil lo difícil del modelamiento predictivo: trabajas en lenguaje natural, los agentes resuelven la parte técnica y tú mantienes el control de cada decisión.",
-        "<strong>Estadística que se convierte en decisiones de negocio.</strong> Las capas de decisión conectan la estadística de cada modelo con la economía de tu política: aprobación, riesgo y utilidad en cada punto de corte. Parte de capas preconfiguradas en la app o pide a los agentes que las adapten a tu negocio, para que cada modelo salga con la decisión que más valor le saca.",
-        "<strong>De punta a punta, en horas.</strong> Limpiar y unir datos, enriquecerlos, preprocesarlos, crear variables, modelar, decidir, reportar y desplegar, todo en un mismo lugar, en horas y no en meses, con agentes de IA que te asisten en cada paso: NORA para los datos, MJÖ para los modelos y las decisiones, y pronto TERRA para la inteligencia geográfica.",
+        "<strong>Cuando el tiempo importa.</strong> Preparar los datos, enriquecerlos, modelar, decidir y desplegar ocurre en un mismo lugar, con agentes de IA que te asisten en cada paso, así que un modelo nuevo toma horas y no meses.",
+        "<strong>Cuando un modelo descalibrado puede afectar considerablemente el resultado del negocio.</strong> Si un modelo que se desvía o pierde calibración puede costarte aprobación, pérdidas o ingresos, Thorcast te permite detectarlo, reconstruirlo y comparar un desafiante rápido, viendo el impacto económico en cada punto de corte antes de cambiar nada en producción.",
+        "<strong>Cuando la analítica necesita tiempos de respuesta rápidos.</strong> Analistas de negocio y data scientists preguntan en lenguaje natural y los agentes hacen el trabajo técnico, así que las preguntas nuevas se responden en el día en vez de esperar en una cola.",
+        "<strong>Cuando quieres un poder predictivo superior.</strong> La IA en el proceso de desarrollo, más los datos alternativos propios de Thorcast, incluidos a partir de una dirección, un email o un teléfono, suben el poder predictivo de tus modelos sin comprar ni integrar un proveedor nuevo.",
     ],
     "pt": [
-        "<strong>Simples por design.</strong> Pensada tanto para analistas de negócio quanto para cientistas de dados, a Thorcast torna fácil o que é difícil na modelagem preditiva: você trabalha em linguagem natural, os agentes cuidam da parte técnica e você mantém o controle de cada decisão.",
-        "<strong>Estatística que vira decisão de negócio.</strong> As camadas de decisão conectam a estatística de cada modelo à economia da sua política: aprovação, risco e lucro em cada ponto de corte. Comece com camadas pré-configuradas no app ou peça aos agentes que as adaptem ao seu negócio, para que cada modelo saia com a decisão que mais gera valor.",
-        "<strong>De ponta a ponta, em horas.</strong> Limpar e unir dados, enriquecê-los, pré-processá-los, criar variáveis, modelar, decidir, gerar relatórios e implantar, tudo em um só lugar, em horas e não em meses, com agentes de IA que apoiam cada etapa: NORA para os dados, MJÖ para os modelos e as decisões e, em breve, TERRA para a inteligência geográfica.",
+        "<strong>Quando o tempo importa.</strong> Preparar os dados, enriquecê-los, modelar, decidir e implantar acontece em um só lugar, com agentes de IA que apoiam cada etapa, então um modelo novo leva horas e não meses.",
+        "<strong>Quando um modelo descalibrado pode afetar consideravelmente o resultado do negócio.</strong> Se um modelo que se desvia ou perde calibração pode custar aprovação, perdas ou receita, a Thorcast permite detectá-lo, reconstruí-lo e comparar um desafiante rapidamente, vendo o impacto econômico em cada ponto de corte antes de mudar qualquer coisa em produção.",
+        "<strong>Quando a análise precisa de tempos de resposta rápidos.</strong> Analistas de negócio e cientistas de dados perguntam em linguagem natural e os agentes fazem o trabalho técnico, então as perguntas novas são respondidas no mesmo dia em vez de esperar em uma fila.",
+        "<strong>Quando você quer um poder preditivo superior.</strong> A IA no processo de desenvolvimento, mais os dados alternativos próprios da Thorcast, incluídos a partir de um endereço, e-mail ou telefone, aumentam o poder preditivo dos seus modelos sem comprar nem integrar um novo fornecedor.",
     ],
 }
 

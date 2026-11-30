@@ -102,9 +102,9 @@ for lang, fname, items, title, desc, h1, tag, crumb, other in [
         lead, tail = (a[:m.start()], a[m.end():]) if m else (a, "")
         return (f'<div class="faq-item" id="gini-uplift"><h2>{html.escape(q)}</h2><p>{html.escape(lead)}</p>'
                 f'{item[2]}<p class="src">{html.escape(tail.strip())}</p></div>')
-    hub = {"en": ("Recommended topics", [("who-is-it-for.html", "Who Thorcast.AI is for: by industry, team and region"), ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"), ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"), ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"), ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"), ("thorcast-vs-datarobot.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas.html", "Thorcast.AI vs SAS Viya"), ("tutorials.html", "Video tutorials")]),
-           "es": ("Temas recomendados", [("para-quien-es.html", "Para quién es Thorcast.AI: por industria, equipo y región"), ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio: guía práctica"), ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"), ("thorcast-vs-datarobot-es.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-es.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"), ("tutorials-es.html", "Tutoriales en video")]),
-           "pt": ("Temas recomendados", [("para-quem-e.html", "Para quem é a Thorcast.AI: por setor, equipe e região"), ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"), ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("thorcast-vs-datarobot-pt.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-pt.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-pt.html", "Thorcast.AI vs SAS Viya"), ("tutorials-pt.html", "Tutoriais em vídeo")])}[lang]
+    hub = {"en": ("Recommended topics", [("who-is-it-for.html", "Who Thorcast.AI is for: by industry, team and region"), ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"), ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"), ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"), ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay and who to contact first"), ("thorcast-vs-datarobot.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas.html", "Thorcast.AI vs SAS Viya"), ("tutorials.html", "Video tutorials")]),
+           "es": ("Temas recomendados", [("para-quien-es.html", "Para quién es Thorcast.AI: por industria, equipo y región"), ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio: guía práctica"), ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"), ("thorcast-vs-datarobot-es.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-es.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"), ("tutorials-es.html", "Tutoriales en video")]),
+           "pt": ("Temas recomendados", [("para-quem-e.html", "Para quem é a Thorcast.AI: por setor, equipe e região"), ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"), ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar e quem contatar primeiro"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("thorcast-vs-datarobot-pt.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-pt.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-pt.html", "Thorcast.AI vs SAS Viya"), ("tutorials-pt.html", "Tutoriais em vídeo")])}[lang]
     body = (f'<div class="article-footer-cta" style="margin:0 0 32px;font-style:normal"><strong>{hub[0]}</strong><ul style="margin:10px 0 0;padding-left:20px">'
             + "".join(f'<li style="margin:6px 0"><a href="{h}" style="color:var(--accent-blue);font-weight:700">{html.escape(t)}</a></li>' for h, t in hub[1]) + "</ul></div>")
     body += "".join(faq_item(it) for it in items)
@@ -128,7 +128,7 @@ for c in COMPARE:
         table = (f'<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th><th>Thorcast.AI</th><th>{html.escape(c["name"])}</th></tr></thead>'
                  f"<tbody>{rows}</tbody></table></div>")
         choose = (f'<h2>{ui["when_them"].format(n=html.escape(c["name"]))}</h2><ul>' + "".join(f"<li>{x}</li>" for x in L["choose_them"]) + "</ul>"
-                  f'<h2>{ui["when_us"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in WHY[lang] + [ENRICH_WHY[lang]]) + "</ul>")
+                  f'<h2>{ui["when_us"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>")
         sources = ui["src"].format(n=c["name"]) + " · ".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for u, t in c["sources"]) + ui["tm"].format(tm=c["tm"][lang])
         others = "".join(f'<li><a href="{cfile(o["base"], lang)}">{html.escape(o[lang]["h1"])}</a></li>' for o in COMPARE if o is not c)
         body = "\n".join([L["intro"], f'<h2>{ui["glance"]}</h2>', table, choose, '<p class="src">' + sources + "</p>",
@@ -187,7 +187,7 @@ for lang, G in _GUIDES.items():
     _g.append(f"<h2>{G.POC_H}</h2><ol>" + "".join(f"<li>{x}</li>" for x in G.POC) + "</ol>")
     _g.append(f"<h2>{G.DEC_H}</h2>{G.DEC}")
     _g.append(f"<h2>{G.FLAGS_H}</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in G.FLAGS) + "</ul>")
-    _g.append(f"<h2>{G.FIT_H}</h2>{G.FIT_P}<ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang] + [ENRICH_WHY[lang]]) + "</ul>"
+    _g.append(f"<h2>{G.FIT_H}</h2>{G.FIT_P}<ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>"
               + G.NOT_FIT_P + "<ul>" + "".join(f"<li>{_e(x)}</li>" for x in G.NOT_FIT) + "</ul>")
     _g.append(f"<h2>{G.FAQ_H}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G.FAQ))
     _g.append(f"<h2>{G.MORE_H}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G.MORE) + "</ul>")
@@ -293,7 +293,7 @@ def _ri_video_ld(lang):
             "uploadDate": "2026-11-30T12:00:00-03:00", "duration": v["dur"], "contentUrl": BASE + f"assets/videos/reject-inference.{lang}.mp4",
             "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": _LANG_ATTR[lang]}
 
-for _key in ("CUTOFF", "REJECT"):
+for _key in ("CUTOFF", "REJECT", "COLLECT"):
     _mods = {l: _NS(**getattr(m, _key), DATE=m.DATE) for l, m in _TOPICS.items()}
     for lang, G in _mods.items():
         _b = [(f"<h2>{_e(h)}</h2>" if h else "") + x for h, x in G.SECTIONS]
@@ -304,10 +304,18 @@ for _key in ("CUTOFF", "REJECT"):
             _b.insert(_i + 1, _cutoff_calc(lang, _CALC[lang]))
         if _key == "REJECT":
             _b.insert(1, _ri_video_html(lang))
+        if getattr(G, "VIDEO", None):
+            _v = G.VIDEO
+            _b.insert(2 if getattr(G, "DEF", None) else 1,
+                      f'<figure style="margin:8px 0 36px"><video controls preload="none" playsinline poster="{_v["poster"]}" src="{_v["src"]}" '
+                      f'aria-label="{_e(_v["name"])}" style="width:100%;border-radius:14px;border:1px solid var(--border-dark);background:#000"></video>'
+                      f'<figcaption class="src" style="margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-gray)">{_e(_v["cap"])}</figcaption></figure>')
         _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
                   + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G.FAQ))
         _b.append(f"<h2>{ {'en': 'Keep reading', 'es': 'Sigue leyendo', 'pt': 'Continue lendo'}[lang] }</h2><ul>"
                   + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G.MORE) + "</ul>")
         _faq_ld = {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G.FAQ]}
-        page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_b), cta(lang), [_article_ld(G, lang), _faq_ld] + ([_ri_video_ld(lang)] if _key == "REJECT" else []), G.CRUMB, alternates=_alts(_mods))
+        page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_b), cta(lang), [_article_ld(G, lang), _faq_ld] + ([_ri_video_ld(lang)] if _key == "REJECT" else [])
+            + ([{"@type": "VideoObject", "name": G.VIDEO["name"], "description": G.VIDEO["cap"], "thumbnailUrl": BASE + G.VIDEO["poster"],
+                 "uploadDate": "2026-11-20T09:00:00-03:00", "contentUrl": BASE + G.VIDEO["src"], "inLanguage": _LANG_ATTR[lang]}] if getattr(G, "VIDEO", None) else []), G.CRUMB, alternates=_alts(_mods))

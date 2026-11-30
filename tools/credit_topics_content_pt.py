@@ -129,6 +129,7 @@ CUTOFF = dict(
          "A inferência de rejeitados estima como eles teriam se comportado, para que o novo corte não seja definido sobre uma amostra enviesada."),
     ],
     MORE=[
+        ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar e quem contatar primeiro"),
         ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"),
         ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring"),
         ("credit-scoring-com-ia.html", "Credit scoring com IA e dados alternativos"),
@@ -250,6 +251,118 @@ REJECT = dict(
         ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring"),
         ("credit-scoring-com-ia.html", "Credit scoring com IA e dados alternativos"),
         ("blog-12.html", "Reject inference in credit scoring (em inglês)"),
+        ("tutorials-pt.html", "Tutoriais em vídeo"),
+    ],
+)
+
+COLLECT = dict(
+    FILE="modelo-de-cobranca-propensao-a-pagar.html",
+    TITLE="Modelo de cobrança: propensão a pagar e quem contatar primeiro",
+    DESC=("Como construir um modelo de cobrança: propensão a pagar, sucesso de contato e acordos de pagamento, um exemplo com "
+          "capacidade e custos, roll rates por faixa de atraso e como medir o resultado."),
+    H1="Modelo de cobrança: propensão a pagar e quem contatar primeiro",
+    TAG="GUIA",
+    META="Thorcast.AI · Atualizado em 30 de novembro de 2026 · 9 min de leitura",
+    MODIFIED="2026-11-30",
+    CRUMB="Modelo de cobrança",
+    ABOUT="Modelos de cobrança e recuperação",
+    VIDEO=dict(src="assets/use-cases/banking/02-cobranza-recuperacion.pt.mp4", poster="assets/use-cases/banking/02-cobranza-recuperacion-cover.pt.jpg",
+               name="Modelo de cobrança com IA: recuperar mais com a mesma equipe",
+               cap="Vídeo do caso de uso: quem contatar com a mesma equipe de cobrança. Exemplo ilustrativo."),
+    DEF=("Um <strong>modelo de cobrança</strong> prevê quais contas em atraso vão pagar, e se um contato ou uma oferta muda o "
+         "resultado, para que a equipe use suas ligações, mensagens e acordos de pagamento onde recuperam mais valor líquido. "
+         "A regra central: acionar uma conta quando <strong>recuperação adicional × valor &gt; custo da ação</strong>."),
+    SECTIONS=[
+        (None,
+         "<p>Toda equipe de cobrança trabalha com uma capacidade fixa: um número de operadores, de ligações por dia e de acordos "
+         "de pagamento que pode oferecer. Um modelo de cobrança decide como usar essa capacidade. Bem feito, recupera mais com a "
+         "mesma equipe; mal feito, gasta ligações com clientes que pagariam de qualquer forma e deixa sem contato os que precisavam "
+         "de um empurrão.</p>"
+         "<p>Este guia é para equipes de cobrança, risco e operações de bancos, financeiras, fintechs, telcos e empresas de "
+         "serviços. Os números dos exemplos são <strong>ilustrativos</strong>: valores redondos para mostrar o método.</p>"),
+        ("Três perguntas, três modelos",
+         "<ul><li><strong>Propensão a pagar:</strong> esta conta vai pagar, ou se regularizar, dentro da janela definida?</li>"
+         "<li><strong>Sucesso de contato:</strong> vamos falar com a pessoa certa por este canal e neste horário?</li>"
+         "<li><strong>Aceitação de acordos:</strong> se oferecermos um acordo de pagamento, o cliente aceita e cumpre?</li></ul>"
+         "<p>Cada um responde a uma decisão operacional diferente: quem priorizar, como chegar e o que oferecer. A maioria das "
+         "equipes começa com propensão a pagar e soma os outros dois à medida que a estratégia amadurece.</p>"),
+        ("Passo 1: segmente por faixa de atraso",
+         "<div class=\"cmp-wrap\"><table class=\"cmp-table\"><thead><tr><th>Faixa</th><th>Objetivo habitual</th><th>Alavanca principal</th></tr></thead><tbody>"
+         "<tr><td>Inicial (1 a 30 dias de atraso)</td><td>Regularizar antes de a conta passar para a faixa seguinte</td><td>Lembretes, canais digitais, uma ligação no momento certo</td></tr>"
+         "<tr><td>Intermediária (31 a 90 dias)</td><td>Recuperar e manter o cliente</td><td>Acordos de pagamento e ligações de operadores</td></tr>"
+         "<tr><td>Tardia (mais de 90 dias, baixa)</td><td>Maximizar a recuperação líquida de custos</td><td>Acordos, empresas externas, ação judicial</td></tr>"
+         "</tbody></table></div>"
+         "<p>O <strong>roll rate</strong> (a proporção de contas que passam para uma faixa pior a cada mês) é a medida básica de "
+         "saúde de cada faixa. Um modelo por faixa costuma funcionar melhor que um só para toda a carteira, porque o "
+         "comportamento e as alavancas são diferentes.</p>"),
+        ("Passo 2: defina o alvo e reúna os dados",
+         "<p>Fixe um resultado por modelo e uma janela, por exemplo «paga pelo menos o mínimo em 30 dias» ou «volta a estar em dia "
+         "em 60 dias». Depois monte os dados como estavam no momento da decisão:</p><ul>"
+         "<li>Histórico de pagamentos, dias de atraso, saldo, histórico de faixas e promessas de pagamento anteriores.</li>"
+         "<li>Histórico de contatos: tentativas, canais, horários e resultados.</li>"
+         "<li>Dados do cliente e do produto: tempo de relacionamento, produtos, indicadores de renda ou de uso.</li>"
+         "<li>Dados externos onde for permitido, como atualizações do bureau ou a validade dos dados de contato.</li></ul>"
+         "<p>Deixe de fora tudo o que foi registrado depois da data da decisão: infla o modelo no teste e falha em produção.</p>"),
+        ("Passo 3: ordene pelo valor adicional, não por quem paga",
+         "<p>Ordenar só pela propensão a pagar manda os operadores para os clientes com mais probabilidade de pagar, e muitos "
+         "pagariam sem ligação. O que importa é a recuperação <strong>adicional</strong> que a ação causa. Exemplo ilustrativo com "
+         "5.000 contatos por mês, um valor recuperado de 600 por caso de sucesso e um custo de 15 por contato (75.000 no total):</p>"
+         "<div class=\"cmp-wrap\"><table class=\"cmp-table\"><thead><tr><th>Para quem vão os 5.000 contatos</th><th>Contas adicionais recuperadas</th>"
+         "<th>Valor adicional</th><th>Líquido do custo de contato</th></tr></thead><tbody>"
+         "<tr><td>Seleção aleatória</td><td>125</td><td>75.000</td><td>0</td></tr>"
+         "<tr><td>Primeiro a maior propensão a pagar</td><td>180</td><td>108.000</td><td>33.000</td></tr>"
+         "<tr><td>Primeiro o maior valor adicional esperado</td><td>320</td><td><strong>192.000</strong></td><td><strong>117.000</strong></td></tr>"
+         "</tbody></table></div>"
+         "<p>Mesma equipe, mesmo custo, mais que o triplo de resultado líquido. A regra de equilíbrio é simples: uma conta vale um "
+         "contato quando a probabilidade adicional de pagamento vezes o valor supera o custo; aqui, 15 ÷ 600 = 2,5 pontos "
+         "percentuais de probabilidade adicional.</p>"),
+        ("Passo 4: acordos de pagamento",
+         "<p>Um acordo troca parte do saldo ou mais prazo por uma maior probabilidade de recuperação e um cliente que se mantém. "
+         "O modelo deve prever tanto a aceitação quanto o cumprimento: um acordo aceito que quebra no segundo mês vale pouco. "
+         "Ofereça onde a recuperação esperada mais o valor de manter o cliente supera o que você cede, e meça os acordos "
+         "cumpridos, não só os aceitos.</p>"),
+        ("Passo 5: meça com um grupo de controle",
+         "<p>Mantenha um grupo de controle pequeno e aleatório com a estratégia atual, ou use o modelo novo como desafiante em "
+         "parte da carteira. Compare recuperação, taxa de regularização, roll rates e custo por conta recuperada entre os dois "
+         "grupos. Sem controle, um bom mês parece um bom modelo.</p>"),
+        ("Erros comuns",
+         "<ul><li>Ligar para os clientes com mais probabilidade de pagar, que pagariam de qualquer forma.</li>"
+         "<li>Um só modelo para todas as faixas de atraso.</li>"
+         "<li>Ignorar a capacidade: um modelo que ordena bem mas recomenda mais contatos do que a equipe consegue fazer.</li>"
+         "<li>Contar acordos aceitos em vez de acordos cumpridos.</li>"
+         "<li>Usar dados registrados depois da data da decisão.</li>"
+         "<li>Não ter grupo de controle, de modo que o impacto não pode ser demonstrado para finanças nem para o regulador.</li></ul>"),
+        ("Como funciona na Thorcast",
+         "<p>Na Thorcast, os modelos de cobrança ficam na família <strong>Cobrança e Recuperação</strong>. A NORA prepara os dados "
+         "a partir de instruções em linguagem natural e o MJÖ treina e compara os modelos. Três camadas de decisão transformam o "
+         "score em uma estratégia: <strong>Propensão a pagar</strong>, <strong>Sucesso de contato</strong> e <strong>Aceitação de "
+         "acordos</strong>. Você informa o valor esperado de um caso de sucesso, o custo variável por conta acionada e o número de "
+         "contas por ano, e vê o resultado líquido em cada ponto de corte.</p>"
+         "<p>Com Champion–Challenger, o modelo novo é comparado com o atual no mesmo ponto de corte, com a economia de cada um, "
+         "antes de chegar à produção. Os dados sensíveis podem ficar na sua própria infraestrutura.</p>"),
+    ],
+    FAQ=[
+        ("O que é um modelo de cobrança?",
+         "Um modelo que prevê quais contas em atraso vão pagar, e se contatá-las ou oferecer um acordo muda o resultado, para que "
+         "a equipe de cobrança decida quem contatar, como e com qual oferta dentro da sua capacidade."),
+        ("O que é propensão a pagar?",
+         "A probabilidade de uma conta em atraso pagar, ou voltar a estar em dia, dentro de uma janela definida. Serve para ordenar "
+         "as contas, mas as melhores estratégias também estimam quanto um contato muda essa probabilidade."),
+        ("Como priorizar as ligações de cobrança?",
+         "Ordenando as contas pelo valor adicional esperado de contatá-las, líquido do custo da ligação, e avançando na lista até "
+         "esgotar a capacidade. Uma conta vale uma ligação quando probabilidade adicional de pagamento × valor > custo."),
+        ("O que é roll rate na cobrança?",
+         "A proporção de contas que passam de uma faixa de atraso para uma pior em um mês, por exemplo de 1–30 para 31–60 dias. "
+         "É a medida básica de como funciona cada etapa do processo de cobrança."),
+        ("Como medir um modelo de cobrança?",
+         "Com um grupo de controle aleatório ou um teste champion–challenger em parte da carteira, comparando recuperação, taxa de "
+         "regularização, roll rates e custo por conta recuperada entre a estratégia nova e a atual."),
+    ],
+    MORE=[
+        ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"),
+        ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"),
+        ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes"),
+        ("credit-scoring-com-ia.html", "Credit scoring com IA"),
         ("tutorials-pt.html", "Tutoriais em vídeo"),
     ],
 )

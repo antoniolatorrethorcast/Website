@@ -130,6 +130,7 @@ CUTOFF = dict(
          "La inferencia de rechazados estima cómo se habrían comportado, para que el nuevo corte no se fije sobre una muestra sesgada."),
     ],
     MORE=[
+        ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"),
         ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"),
         ("blog-12-es.html", "Inferencia de rechazados (reject inference) en credit scoring"),
         ("blog-03.html", "Beyond the score: why the cutoff decision is where the money is (en inglés)"),
@@ -255,6 +256,119 @@ REJECT = dict(
         ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"),
         ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio"),
         ("scoring-crediticio-ia.html", "Scoring crediticio con IA y datos alternativos"),
+        ("tutorials-es.html", "Tutoriales en video"),
+    ],
+)
+
+COLLECT = dict(
+    FILE="modelo-de-cobranza-propension-a-pagar.html",
+    TITLE="Modelo de cobranza: propensión a pagar y a quién contactar primero",
+    DESC=("Cómo construir un modelo de cobranza: propensión a pagar, éxito de contacto y acuerdos de pago, un ejemplo con "
+          "capacidad y costos, roll rates por tramo de mora y cómo medir el resultado."),
+    H1="Modelo de cobranza: propensión a pagar y a quién contactar primero",
+    TAG="GUÍA",
+    META="Thorcast.AI · Actualizado el 30 de noviembre de 2026 · 9 min de lectura",
+    MODIFIED="2026-11-30",
+    CRUMB="Modelo de cobranza",
+    ABOUT="Modelos de cobranza y recuperación",
+    VIDEO=dict(src="assets/use-cases/banking/02-cobranza-recuperacion.mp4", poster="assets/use-cases/banking/02-cobranza-recuperacion-cover.jpg",
+               name="Modelo de cobranza con IA: recuperar más con el mismo equipo",
+               cap="Video del caso de uso: a quién contactar con el mismo equipo de cobranza. Ejemplo ilustrativo."),
+    DEF=("Un <strong>modelo de cobranza</strong> predice qué cuentas en mora van a pagar, y si un contacto o una oferta cambia "
+         "el resultado, para que el equipo use sus llamadas, mensajes y acuerdos de pago donde recuperan más valor neto. "
+         "La regla central: gestionar una cuenta cuando <strong>recupero adicional × valor &gt; costo de la acción</strong>."),
+    SECTIONS=[
+        (None,
+         "<p>Todo equipo de cobranza trabaja con una capacidad fija: un número de ejecutivos, de llamadas por día y de acuerdos "
+         "de pago que puede ofrecer. Un modelo de cobranza decide cómo usar esa capacidad. Bien hecho, recupera más con el mismo "
+         "equipo; mal hecho, gasta llamadas en clientes que habrían pagado igual y deja sin gestión a los que necesitaban un "
+         "empujón.</p>"
+         "<p>Esta guía es para equipos de cobranza, riesgo y operaciones de bancos, financieras, fintechs, telcos y empresas de "
+         "servicios. Las cifras de los ejemplos son <strong>ilustrativas</strong>: números redondos para mostrar el método.</p>"),
+        ("Tres preguntas, tres modelos",
+         "<ul><li><strong>Propensión a pagar:</strong> ¿esta cuenta va a pagar, o a regularizarse, dentro de la ventana definida?</li>"
+         "<li><strong>Éxito de contacto:</strong> ¿vamos a llegar a la persona correcta por este canal y a esta hora?</li>"
+         "<li><strong>Aceptación de acuerdos:</strong> si ofrecemos un acuerdo de pago, ¿el cliente lo acepta y lo cumple?</li></ul>"
+         "<p>Cada uno responde una decisión operativa distinta: a quién priorizar, cómo llegar y qué ofrecer. La mayoría de los "
+         "equipos parte con propensión a pagar y suma los otros dos a medida que madura la estrategia.</p>"),
+        ("Paso 1: segmenta por tramo de mora",
+         "<div class=\"cmp-wrap\"><table class=\"cmp-table\"><thead><tr><th>Tramo</th><th>Objetivo habitual</th><th>Palanca principal</th></tr></thead><tbody>"
+         "<tr><td>Temprana (1 a 30 días de mora)</td><td>Regularizar antes de que la cuenta pase al tramo siguiente</td><td>Recordatorios, canales digitales, una llamada a tiempo</td></tr>"
+         "<tr><td>Media (31 a 90 días)</td><td>Recuperar y conservar al cliente</td><td>Acuerdos de pago y llamadas de ejecutivos</td></tr>"
+         "<tr><td>Tardía (más de 90 días, castigo)</td><td>Maximizar el recupero neto de costos</td><td>Convenios, empresas externas, acción judicial</td></tr>"
+         "</tbody></table></div>"
+         "<p>El <strong>roll rate</strong> (la proporción de cuentas que pasan a un tramo peor cada mes) es la medida básica de "
+         "salud de cada tramo. Un modelo por tramo suele funcionar mejor que uno solo para toda la cartera, porque el "
+         "comportamiento y las palancas son distintos.</p>"),
+        ("Paso 2: define el objetivo y reúne los datos",
+         "<p>Fija un resultado por modelo y una ventana, por ejemplo «paga al menos el mínimo dentro de 30 días» o «vuelve al día "
+         "dentro de 60 días». Después arma los datos tal como estaban al momento de la decisión:</p><ul>"
+         "<li>Historial de pagos, días de mora, saldo, historial de tramos y promesas de pago anteriores.</li>"
+         "<li>Historial de contactos: intentos, canales, horarios y resultados.</li>"
+         "<li>Datos del cliente y del producto: antigüedad, productos, indicadores de ingreso o de uso.</li>"
+         "<li>Datos externos donde esté permitido, como actualizaciones del buró o la validez de los datos de contacto.</li></ul>"
+         "<p>Deja fuera todo lo registrado después de la fecha de decisión: infla el modelo en la prueba y falla en producción.</p>"),
+        ("Paso 3: ordena por valor adicional, no por quién paga",
+         "<p>Ordenar solo por propensión a pagar manda a los ejecutivos a los clientes con más probabilidad de pagar, y muchos "
+         "habrían pagado sin llamada. Lo que importa es el recupero <strong>adicional</strong> que causa la acción. Ejemplo "
+         "ilustrativo con 5.000 contactos al mes, un valor recuperado de 600 por caso exitoso y un costo de 15 por contacto "
+         "(75.000 en total):</p>"
+         "<div class=\"cmp-wrap\"><table class=\"cmp-table\"><thead><tr><th>A quién van los 5.000 contactos</th><th>Cuentas adicionales recuperadas</th>"
+         "<th>Valor adicional</th><th>Neto del costo de contacto</th></tr></thead><tbody>"
+         "<tr><td>Selección al azar</td><td>125</td><td>75.000</td><td>0</td></tr>"
+         "<tr><td>Primero la mayor propensión a pagar</td><td>180</td><td>108.000</td><td>33.000</td></tr>"
+         "<tr><td>Primero el mayor valor adicional esperado</td><td>320</td><td><strong>192.000</strong></td><td><strong>117.000</strong></td></tr>"
+         "</tbody></table></div>"
+         "<p>Mismo equipo, mismo costo, más del triple de resultado neto. La regla de equilibrio es simple: una cuenta vale un "
+         "contacto cuando la probabilidad adicional de pago por el valor supera el costo; aquí, 15 ÷ 600 = 2,5 puntos "
+         "porcentuales de probabilidad adicional.</p>"),
+        ("Paso 4: acuerdos de pago",
+         "<p>Un acuerdo cambia parte del saldo o más plazo por una mayor probabilidad de recupero y un cliente que se conserva. "
+         "El modelo debe predecir tanto la aceptación como el cumplimiento: un acuerdo aceptado que se rompe al segundo mes vale "
+         "poco. Ofrécelo donde el recupero esperado más el valor de conservar al cliente supera lo que cedes, y mide los acuerdos "
+         "cumplidos, no solo los aceptados.</p>"),
+        ("Paso 5: mide con un grupo de control",
+         "<p>Mantén un grupo de control pequeño y al azar con la estrategia actual, o usa el modelo nuevo como desafiante en una "
+         "parte de la cartera. Compara recupero, tasa de regularización, roll rates y costo por cuenta recuperada entre ambos "
+         "grupos. Sin control, un buen mes parece un buen modelo.</p>"),
+        ("Errores frecuentes",
+         "<ul><li>Llamar a los clientes con más probabilidad de pagar, que habrían pagado igual.</li>"
+         "<li>Un solo modelo para todos los tramos de mora.</li>"
+         "<li>Ignorar la capacidad: un modelo que ordena bien pero recomienda más contactos de los que el equipo puede hacer.</li>"
+         "<li>Contar acuerdos aceptados en lugar de acuerdos cumplidos.</li>"
+         "<li>Usar datos registrados después de la fecha de decisión.</li>"
+         "<li>No tener grupo de control, de modo que el impacto no se puede demostrar a finanzas ni al regulador.</li></ul>"),
+        ("Cómo se hace en Thorcast",
+         "<p>En Thorcast, los modelos de cobranza viven en la familia <strong>Cobranza y Recuperación</strong>. NORA prepara los "
+         "datos a partir de instrucciones en lenguaje natural y MJÖ entrena y compara los modelos. Tres capas de decisión "
+         "convierten el score en una estrategia: <strong>Propensión a pagar</strong>, <strong>Éxito de contacto</strong> y "
+         "<strong>Aceptación de acuerdos</strong>. Ingresas el valor esperado de un caso exitoso, el costo variable por cuenta "
+         "gestionada y el número de cuentas al año, y ves el resultado neto en cada punto de corte.</p>"
+         "<p>Con Champion–Challenger, el modelo nuevo se compara con el actual en el mismo punto de corte, con la economía de "
+         "cada uno, antes de llegar a producción. Los datos sensibles pueden quedarse en tu propia infraestructura.</p>"),
+    ],
+    FAQ=[
+        ("¿Qué es un modelo de cobranza?",
+         "Un modelo que predice qué cuentas en mora van a pagar, y si contactarlas u ofrecerles un acuerdo cambia el resultado, "
+         "para que el equipo de cobranza decida a quién contactar, cómo y con qué oferta dentro de su capacidad."),
+        ("¿Qué es la propensión a pagar?",
+         "La probabilidad de que una cuenta en mora pague, o vuelva al día, dentro de una ventana definida. Sirve para ordenar "
+         "las cuentas, pero las mejores estrategias también estiman cuánto cambia esa probabilidad un contacto."),
+        ("¿Cómo se priorizan las llamadas de cobranza?",
+         "Ordenando las cuentas por el valor adicional esperado de contactarlas, neto del costo de la llamada, y avanzando en la "
+         "lista hasta agotar la capacidad. Una cuenta vale una llamada cuando probabilidad adicional de pago × valor > costo."),
+        ("¿Qué es el roll rate en cobranza?",
+         "La proporción de cuentas que pasan de un tramo de mora a uno peor en un mes, por ejemplo de 1–30 a 31–60 días. Es la "
+         "medida básica de cómo funciona cada etapa del proceso de cobranza."),
+        ("¿Cómo se mide un modelo de cobranza?",
+         "Con un grupo de control al azar o una prueba champion–challenger en parte de la cartera, comparando recupero, tasa de "
+         "regularización, roll rates y costo por cuenta recuperada entre la estrategia nueva y la actual."),
+    ],
+    MORE=[
+        ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"),
+        ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"),
+        ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes"),
+        ("scoring-crediticio-ia.html", "Scoring crediticio con IA"),
         ("tutorials-es.html", "Tutoriales en video"),
     ],
 )
