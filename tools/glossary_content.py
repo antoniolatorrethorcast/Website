@@ -709,4 +709,328 @@ ALTDATA = {
               ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("glossario.html", "Glossário completo")]),
 }
 
-TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA]
+
+# Shared worked example: 5 score bands, worst first, 1,000 bads and 9,000 goods. AUC 0.75, Gini 0.50, KS 0.383.
+BANDS = [("1", "400", "900", "30.8", "40.0", "10.0", "30.0"), ("2", "250", "1,500", "14.3", "65.0", "26.7", "38.3"),
+         ("3", "180", "1,900", "8.7", "83.0", "47.8", "35.2"), ("4", "110", "2,200", "4.8", "94.0", "72.2", "21.8"),
+         ("5", "60", "2,500", "2.3", "100.0", "100.0", "0.0")]
+
+
+def loc(x, lang):
+    if lang == "en":
+        return x
+    return x.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def bands(lang, ks_col):
+    head = {"en": ["Band (worst first)", "Bads", "Goods", "Bad rate", "Cum. % bads", "Cum. % goods"],
+            "es": ["Tramo (peor primero)", "Malos", "Buenos", "Tasa de malos", "% acum. malos", "% acum. buenos"],
+            "pt": ["Faixa (pior primeiro)", "Maus", "Bons", "Taxa de maus", "% acum. maus", "% acum. bons"]}[lang]
+    pct = "%" if lang != "es" else " %"
+    if ks_col:
+        head = head + [{"en": "Difference (KS)", "es": "Diferencia (KS)", "pt": "Diferença (KS)"}[lang]]
+    rows = []
+    for b in BANDS:
+        r = [b[0], loc(b[1], lang), loc(b[2], lang)] + [loc(v, lang) + pct for v in b[3:6]]
+        if ks_col:
+            v = loc(b[6], lang) + pct
+            r.append(f"<strong>{v}</strong>" if b[0] == "2" else v)
+        rows.append(r)
+    return table(head, rows)
+
+
+
+
+# ---------------------------------------------------------------- Gini
+GINI = {
+    "en": dict(
+        FILE="gini-coefficient-credit-scoring.html", TERM="Gini coefficient (credit scoring)",
+        TITLE="Gini coefficient in credit scoring: formula, AUC and what is a good value",
+        DESC="What the Gini coefficient means for a credit score, how it relates to AUC (Gini = 2 × AUC − 1), a worked example by score band, typical values and how to read it.",
+        SHORT="In credit scoring, the Gini coefficient measures how well a score separates good from bad customers: 0 means the score ranks no better than chance and 1 means perfect separation. It equals 2 × AUC − 1 and is the most common single number used to compare credit models.",
+        SECTIONS=[
+            ("Formula", FORMULA.format("Gini = 2 × AUC − 1") + "<p>AUC is the area under the ROC curve: the probability that a randomly chosen bad customer gets a worse score than a randomly chosen good one. An AUC of 0.75 is a Gini of 0.50. The Gini is also known as the accuracy ratio, the area between the model's cumulative accuracy profile (CAP) and the random line, relative to a perfect model.</p>"),
+            ("Worked example (illustrative figures)", "<p>A score split into five bands, from the riskiest to the safest, over 1,000 bads and 9,000 goods:</p>" + bands("en", False)
+             + "<p>The riskiest band holds 40% of the bads but only 10% of the goods. Plotting cumulative bads against cumulative goods gives an AUC of 0.75, so the Gini is 0.50. The same table gives a KS of 38.3 (see <a href=\"ks-statistic-credit-scoring.html\">KS statistic</a>).</p>"),
+            ("What is a good Gini?", table(["Gini (application scorecard)", "Usual reading"], [["Below 0.30", "Weak ranking"], ["0.30 to 0.45", "Acceptable"], ["0.45 to 0.60", "Good"], ["Above 0.60", "Very good: check there is no leakage"]])
+             + "<p>The right level depends on the product and the data: behavioral and collections models usually reach higher values than application models, and thin-file segments lower ones. Compare models on the same population and period, and look at the Gini on recent, out-of-time data.</p>"),
+            ("What Gini does not tell you", ul(["Whether probabilities are calibrated: a model can rank well and still predict too many or too few defaults.",
+                                               "The result at your cutoff: two models with a similar Gini can differ where you actually approve.",
+                                               "The economic impact: that comes from the decision at each cutoff."])),
+            ("How Thorcast.AI helps", ul(["MJÖ trains and compares several algorithms and presents the champion with Gini, KS and ROC on test data.",
+                                          "Model Monitoring compares observed Gini, AUC and KS with the modeling values, so you see when ranking power falls.",
+                                          "Champion–Challenger compares the Gini of your current score and a new model on the same records, and decision layers show the economic impact at every cutoff."])),
+        ],
+        FAQ=[("How do I convert AUC to Gini?", "Gini = 2 × AUC − 1. An AUC of 0.80 is a Gini of 0.60; an AUC of 0.50, a random model, is a Gini of 0."),
+             ("Is the Gini in credit scoring the same as the Gini index of income inequality?", "They share the name and the idea of an area under a Lorenz-type curve, but they measure different things. In credit scoring it measures how well a score separates goods from bads."),
+             ("Why did my Gini fall in production?", "Usually because the population changed (check the PSI), the outcome definition differs, or the model learned from information that is not available at decision time.")],
+        MORE=[("ks-statistic-credit-scoring.html", "KS statistic"), ("probability-of-default.html", "Probability of default (PD)"), ("champion-challenger.html", "Champion–challenger"),
+              ("population-stability-index.html", "Population Stability Index (PSI)"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="coeficiente-gini-scoring-crediticio.html", TERM="Coeficiente de Gini (scoring crediticio)",
+        TITLE="Coeficiente de Gini en scoring crediticio: fórmula, AUC y qué valor es bueno",
+        DESC="Qué significa el coeficiente de Gini en un score de crédito, cómo se relaciona con el AUC (Gini = 2 × AUC − 1), un ejemplo resuelto por tramo de score, valores habituales y cómo leerlo.",
+        SHORT="En scoring crediticio, el coeficiente de Gini mide qué tan bien un score separa a los buenos de los malos clientes: 0 significa que ordena igual que el azar y 1, separación perfecta. Es igual a 2 × AUC − 1 y es el número más usado para comparar modelos de crédito.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("Gini = 2 × AUC − 1") + "<p>El AUC es el área bajo la curva ROC: la probabilidad de que un cliente malo elegido al azar tenga peor score que uno bueno elegido al azar. Un AUC de 0,75 equivale a un Gini de 0,50. El Gini también se conoce como accuracy ratio: el área entre la curva de precisión acumulada (CAP) del modelo y la línea del azar, relativa a la de un modelo perfecto.</p>"),
+            ("Ejemplo resuelto (cifras ilustrativas)", "<p>Un score dividido en cinco tramos, del más riesgoso al más seguro, sobre 1.000 malos y 9.000 buenos:</p>" + bands("es", False)
+             + "<p>El tramo más riesgoso concentra el 40 % de los malos y solo el 10 % de los buenos. Al graficar los malos acumulados contra los buenos acumulados se obtiene un AUC de 0,75, así que el Gini es 0,50. La misma tabla da un KS de 38,3 (ver <a href=\"estadistico-ks-kolmogorov-smirnov.html\">estadístico KS</a>).</p>"),
+            ("¿Qué Gini es bueno?", table(["Gini (scorecard de originación)", "Lectura habitual"], [["Menor que 0,30", "Ordenamiento débil"], ["Entre 0,30 y 0,45", "Aceptable"], ["Entre 0,45 y 0,60", "Bueno"], ["Mayor que 0,60", "Muy bueno: revisa que no haya fuga de información"]])
+             + "<p>El nivel adecuado depende del producto y de los datos: los modelos de comportamiento y de cobranza suelen llegar a valores más altos que los de originación, y los segmentos sin historial a valores más bajos. Compara modelos sobre la misma población y el mismo período, y mira el Gini en datos recientes, fuera del tiempo de entrenamiento.</p>"),
+            ("Lo que el Gini no te dice", ul(["Si las probabilidades están calibradas: un modelo puede ordenar bien y aun así predecir demasiados o muy pocos incumplimientos.",
+                                              "El resultado en tu punto de corte: dos modelos con un Gini parecido pueden diferir justo donde apruebas.",
+                                              "El impacto económico: ese sale de la decisión en cada punto de corte."])),
+            ("Cómo ayuda Thorcast.AI", ul(["MJÖ entrena y compara varios algoritmos y presenta al campeón con Gini, KS y curva ROC sobre datos de prueba.",
+                                           "Model Monitoring compara el Gini, el AUC y el KS observados con los del modelamiento, para que veas cuándo cae el poder de ordenamiento.",
+                                           "Champion–Challenger compara el Gini de tu score actual y el de un modelo nuevo sobre los mismos registros, y las capas de decisión muestran el impacto económico en cada punto de corte."])),
+        ],
+        FAQ=[("¿Cómo convierto el AUC en Gini?", "Gini = 2 × AUC − 1. Un AUC de 0,80 es un Gini de 0,60; un AUC de 0,50, un modelo al azar, es un Gini de 0."),
+             ("¿El Gini del scoring es el mismo índice de Gini de la desigualdad de ingresos?", "Comparten el nombre y la idea de un área bajo una curva tipo Lorenz, pero miden cosas distintas. En scoring mide qué tan bien un score separa buenos de malos."),
+             ("¿Por qué cayó mi Gini en producción?", "Normalmente porque cambió la población (revisa el PSI), la definición del resultado es distinta, o el modelo aprendió de información que no está disponible al momento de decidir.")],
+        MORE=[("estadistico-ks-kolmogorov-smirnov.html", "Estadístico KS"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("modelo-campeon-retador.html", "Champion–challenger"),
+              ("indice-de-estabilidad-poblacional.html", "Índice de estabilidad poblacional (PSI)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="coeficiente-gini-credit-scoring.html", TERM="Coeficiente de Gini (credit scoring)",
+        TITLE="Coeficiente de Gini em credit scoring: fórmula, AUC e que valor é bom",
+        DESC="O que o coeficiente de Gini significa em um score de crédito, como se relaciona com o AUC (Gini = 2 × AUC − 1), um exemplo resolvido por faixa de score, valores usuais e como lê-lo.",
+        SHORT="Em credit scoring, o coeficiente de Gini mede o quanto um score separa bons de maus clientes: 0 significa que ordena igual ao acaso e 1, separação perfeita. É igual a 2 × AUC − 1 e é o número mais usado para comparar modelos de crédito.",
+        SECTIONS=[
+            ("Fórmula", FORMULA.format("Gini = 2 × AUC − 1") + "<p>O AUC é a área sob a curva ROC: a probabilidade de um cliente mau escolhido ao acaso ter score pior que um bom escolhido ao acaso. Um AUC de 0,75 equivale a um Gini de 0,50. O Gini também é conhecido como accuracy ratio: a área entre a curva de precisão acumulada (CAP) do modelo e a linha do acaso, relativa à de um modelo perfeito.</p>"),
+            ("Exemplo resolvido (números ilustrativos)", "<p>Um score dividido em cinco faixas, da mais arriscada à mais segura, sobre 1.000 maus e 9.000 bons:</p>" + bands("pt", False)
+             + "<p>A faixa mais arriscada concentra 40% dos maus e só 10% dos bons. Ao plotar os maus acumulados contra os bons acumulados obtém-se um AUC de 0,75, então o Gini é 0,50. A mesma tabela dá um KS de 38,3 (veja <a href=\"estatistica-ks-kolmogorov-smirnov.html\">estatística KS</a>).</p>"),
+            ("Que Gini é bom?", table(["Gini (scorecard de concessão)", "Leitura usual"], [["Abaixo de 0,30", "Ordenação fraca"], ["De 0,30 a 0,45", "Aceitável"], ["De 0,45 a 0,60", "Bom"], ["Acima de 0,60", "Muito bom: verifique se não há vazamento de informação"]])
+             + "<p>O nível adequado depende do produto e dos dados: modelos comportamentais e de cobrança costumam chegar a valores mais altos que os de concessão, e segmentos sem histórico a valores mais baixos. Compare modelos na mesma população e no mesmo período, e olhe o Gini em dados recentes, fora do tempo de treino.</p>"),
+            ("O que o Gini não diz", ul(["Se as probabilidades estão calibradas: um modelo pode ordenar bem e ainda prever inadimplência demais ou de menos.",
+                                         "O resultado no seu ponto de corte: dois modelos com Gini parecido podem diferir justamente onde você aprova.",
+                                         "O impacto econômico: ele vem da decisão em cada ponto de corte."])),
+            ("Como a Thorcast.AI ajuda", ul(["O MJÖ treina e compara vários algoritmos e apresenta o campeão com Gini, KS e curva ROC em dados de teste.",
+                                             "O Model Monitoring compara o Gini, o AUC e o KS observados com os da modelagem, para você ver quando o poder de ordenação cai.",
+                                             "O Champion–Challenger compara o Gini do seu score atual e o de um modelo novo nos mesmos registros, e as camadas de decisão mostram o impacto econômico em cada ponto de corte."])),
+        ],
+        FAQ=[("Como converto AUC em Gini?", "Gini = 2 × AUC − 1. Um AUC de 0,80 é um Gini de 0,60; um AUC de 0,50, um modelo ao acaso, é um Gini de 0."),
+             ("O Gini do credit scoring é o mesmo índice de Gini da desigualdade de renda?", "Compartilham o nome e a ideia de uma área sob uma curva tipo Lorenz, mas medem coisas diferentes. Em credit scoring mede o quanto um score separa bons de maus."),
+             ("Por que meu Gini caiu em produção?", "Normalmente porque a população mudou (veja o PSI), a definição do resultado é diferente, ou o modelo aprendeu com informação que não está disponível no momento da decisão.")],
+        MORE=[("estatistica-ks-kolmogorov-smirnov.html", "Estatística KS"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("modelo-campeao-desafiante.html", "Champion–challenger"),
+              ("indice-de-estabilidade-populacional.html", "Índice de estabilidade populacional (PSI)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- KS
+KS = {
+    "en": dict(
+        FILE="ks-statistic-credit-scoring.html", TERM="KS statistic (Kolmogorov–Smirnov)",
+        TITLE="KS statistic in credit scoring: how to calculate and read it",
+        DESC="What the Kolmogorov–Smirnov (KS) statistic means for a credit score, how to calculate it from cumulative goods and bads, a worked example, typical values and how it differs from Gini.",
+        SHORT="The KS (Kolmogorov–Smirnov) statistic is the maximum distance between the cumulative distribution of bad customers and that of good customers across the score. The larger the gap, the better the score separates them; it is usually reported from 0 to 100.",
+        SECTIONS=[
+            ("How KS is calculated", FORMULA.format("KS = max | cumulative % of bads − cumulative % of goods |")
+             + "<p>Sort the score from riskiest to safest, accumulate the share of bads and the share of goods band by band (or record by record), and take the largest difference. The point where it happens is a natural reference for the cutoff.</p>"),
+            ("Worked example (illustrative figures)", "<p>The same five bands used for the <a href=\"gini-coefficient-credit-scoring.html\">Gini example</a>:</p>" + bands("en", True)
+             + "<p>The maximum gap is 38.3 points, after band 2: the riskiest 30.5% of applicants hold 65% of the bads and only 26.7% of the goods. The same score has a Gini of 0.50.</p>"),
+            ("How to read KS", table(["KS", "Usual reading"], [["Below 20", "Weak separation"], ["20 to 40", "Acceptable to good"], ["40 to 60", "Very good"], ["Above 60", "Unusually high: check for leakage"]])
+             + "<p>KS looks at a single point of the score, while Gini summarizes the whole ranking. Report both, and compare them on the same population and period.</p>"),
+            ("How Thorcast.AI helps", ul(["Every model comes with Gini, KS and ROC on test data, plus plain-language explanations from MJÖ.",
+                                          "Model Monitoring compares observed KS with the modeling value, alongside the score PSI.",
+                                          "Champion–Challenger reports AUC, Gini and KS for both models on the same records."])),
+        ],
+        FAQ=[("What is a good KS for a credit scorecard?", "For application scorecards, values between 30 and 50 are common. Behavioral and collections models often reach higher values. Very high values deserve a check for leakage."),
+             ("What is the difference between KS and Gini?", "KS is the largest gap between cumulative bads and goods at one point of the score; Gini summarizes separation across the whole score. They usually move together but can differ."),
+             ("Is the KS point the best cutoff?", "It is where the score separates goods and bads the most, which is a useful reference. The best cutoff, though, comes from the economics of the product and your risk appetite.")],
+        MORE=[("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("credit-cutoff-optimization.html", "Credit cutoff optimization"), ("probability-of-default.html", "Probability of default (PD)"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="estadistico-ks-kolmogorov-smirnov.html", TERM="Estadístico KS (Kolmogorov–Smirnov)",
+        TITLE="Estadístico KS en scoring crediticio: cómo calcularlo y leerlo",
+        DESC="Qué significa el estadístico KS (Kolmogorov–Smirnov) en un score de crédito, cómo calcularlo con los buenos y malos acumulados, un ejemplo resuelto, valores habituales y en qué se diferencia del Gini.",
+        SHORT="El estadístico KS (Kolmogorov–Smirnov) es la máxima distancia entre la distribución acumulada de los clientes malos y la de los buenos a lo largo del score. Mientras mayor es la brecha, mejor los separa el score; suele informarse de 0 a 100.",
+        SECTIONS=[
+            ("Cómo se calcula el KS", FORMULA.format("KS = máx | % acumulado de malos − % acumulado de buenos |")
+             + "<p>Ordena el score del más riesgoso al más seguro, acumula la proporción de malos y la de buenos tramo a tramo (o registro a registro) y toma la mayor diferencia. El punto donde ocurre es una referencia natural para el punto de corte.</p>"),
+            ("Ejemplo resuelto (cifras ilustrativas)", "<p>Los mismos cinco tramos del <a href=\"coeficiente-gini-scoring-crediticio.html\">ejemplo del Gini</a>:</p>" + bands("es", True)
+             + "<p>La brecha máxima es de 38,3 puntos, después del tramo 2: el 30,5 % más riesgoso de los solicitantes concentra el 65 % de los malos y solo el 26,7 % de los buenos. El mismo score tiene un Gini de 0,50.</p>"),
+            ("Cómo leer el KS", table(["KS", "Lectura habitual"], [["Menor que 20", "Separación débil"], ["Entre 20 y 40", "Aceptable a buena"], ["Entre 40 y 60", "Muy buena"], ["Mayor que 60", "Inusualmente alta: revisa la fuga de información"]])
+             + "<p>El KS mira un solo punto del score, mientras que el Gini resume todo el ordenamiento. Informa ambos y compáralos sobre la misma población y el mismo período.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["Cada modelo trae Gini, KS y curva ROC sobre datos de prueba, más explicaciones en lenguaje claro de MJÖ.",
+                                           "Model Monitoring compara el KS observado con el del modelamiento, junto con el PSI del score.",
+                                           "Champion–Challenger informa AUC, Gini y KS de ambos modelos sobre los mismos registros."])),
+        ],
+        FAQ=[("¿Qué KS es bueno para un scorecard de crédito?", "En scorecards de originación son comunes valores entre 30 y 50. Los modelos de comportamiento y de cobranza suelen llegar más alto. Los valores muy altos merecen revisar si hay fuga de información."),
+             ("¿Qué diferencia hay entre el KS y el Gini?", "El KS es la mayor brecha entre malos y buenos acumulados en un punto del score; el Gini resume la separación en todo el score. Suelen moverse juntos, pero pueden diferir."),
+             ("¿El punto del KS es el mejor punto de corte?", "Es donde el score más separa buenos de malos, lo que sirve de referencia. Pero el mejor corte sale de la economía del producto y de tu apetito de riesgo.")],
+        MORE=[("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="estatistica-ks-kolmogorov-smirnov.html", TERM="Estatística KS (Kolmogorov–Smirnov)",
+        TITLE="Estatística KS em credit scoring: como calcular e ler",
+        DESC="O que a estatística KS (Kolmogorov–Smirnov) significa em um score de crédito, como calculá-la com os bons e maus acumulados, um exemplo resolvido, valores usuais e a diferença para o Gini.",
+        SHORT="A estatística KS (Kolmogorov–Smirnov) é a distância máxima entre a distribuição acumulada dos clientes maus e a dos bons ao longo do score. Quanto maior a distância, melhor o score os separa; costuma ser informada de 0 a 100.",
+        SECTIONS=[
+            ("Como o KS é calculado", FORMULA.format("KS = máx | % acumulado de maus − % acumulado de bons |")
+             + "<p>Ordene o score do mais arriscado ao mais seguro, acumule a proporção de maus e a de bons faixa a faixa (ou registro a registro) e pegue a maior diferença. O ponto onde ela ocorre é uma referência natural para o ponto de corte.</p>"),
+            ("Exemplo resolvido (números ilustrativos)", "<p>As mesmas cinco faixas do <a href=\"coeficiente-gini-credit-scoring.html\">exemplo do Gini</a>:</p>" + bands("pt", True)
+             + "<p>A distância máxima é de 38,3 pontos, depois da faixa 2: os 30,5% mais arriscados dos proponentes concentram 65% dos maus e só 26,7% dos bons. O mesmo score tem Gini de 0,50.</p>"),
+            ("Como ler o KS", table(["KS", "Leitura usual"], [["Abaixo de 20", "Separação fraca"], ["De 20 a 40", "Aceitável a boa"], ["De 40 a 60", "Muito boa"], ["Acima de 60", "Alta demais: verifique vazamento de informação"]])
+             + "<p>O KS olha um único ponto do score, enquanto o Gini resume toda a ordenação. Informe os dois e compare-os na mesma população e no mesmo período.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["Cada modelo traz Gini, KS e curva ROC em dados de teste, além de explicações em linguagem clara do MJÖ.",
+                                             "O Model Monitoring compara o KS observado com o da modelagem, junto com o PSI do score.",
+                                             "O Champion–Challenger informa AUC, Gini e KS dos dois modelos nos mesmos registros."])),
+        ],
+        FAQ=[("Que KS é bom para um scorecard de crédito?", "Em scorecards de concessão são comuns valores entre 30 e 50. Modelos comportamentais e de cobrança costumam ir mais alto. Valores muito altos pedem verificar se há vazamento de informação."),
+             ("Qual a diferença entre KS e Gini?", "O KS é a maior distância entre maus e bons acumulados em um ponto do score; o Gini resume a separação em todo o score. Costumam andar juntos, mas podem diferir."),
+             ("O ponto do KS é o melhor ponto de corte?", "É onde o score mais separa bons de maus, o que serve de referência. Mas o melhor corte vem da economia do produto e do seu apetite de risco.")],
+        MORE=[("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- Roll rate
+ROLL = {
+    "en": dict(
+        FILE="roll-rate-analysis.html", TERM="Roll rate analysis",
+        TITLE="Roll rate analysis: how delinquent balances flow to loss",
+        DESC="What a roll rate is, how to calculate roll rates between delinquency buckets, a worked example of the flow to 90+ days, how to use them for collections and provisions, and how they differ from vintage analysis.",
+        SHORT="A roll rate is the share of balances (or accounts) in one delinquency bucket that moves to the next, worse bucket a month later, for example from 1–30 to 31–60 days past due. Chaining roll rates shows how much of today's current portfolio is likely to reach serious delinquency or loss.",
+        SECTIONS=[
+            ("How roll rates are calculated", FORMULA.format("Roll rate (bucket k → k+1) = balance in bucket k+1 this month that was in bucket k last month ÷ balance in bucket k last month")
+             + "<p>Compute it for every step: current to 1–30 days, 1–30 to 31–60, 31–60 to 61–90 and 61–90 to 90+. Track it monthly and by product, channel or segment.</p>"),
+            ("Worked example (illustrative figures)", table(["Step", "Roll rate"], [["Current → 1–30 days", "4%"], ["1–30 → 31–60 days", "30%"], ["31–60 → 61–90 days", "50%"], ["61–90 → 90+ days", "70%"],
+                                                                                    ["<strong>Flow from current to 90+</strong>", "<strong>4% × 30% × 50% × 70% = 0.42%</strong>"]])
+             + "<p>About 0.42% of the current balance reaches 90+ days four months later. On a current portfolio of 10,000,000 that is roughly 42,000 per monthly cohort. If collections lowers the 1–30 → 31–60 roll from 30% to 25%, the flow to 90+ falls by a sixth, to 0.35%.</p>"),
+            ("How roll rates are used", ul(["<strong>Collections:</strong> the early buckets are where action changes the most; roll rates show where to put the team's capacity.",
+                                            "<strong>Forecasting and provisions:</strong> chained roll rates project how today's delinquency will turn into tomorrow's losses.",
+                                            "<strong>Early warning:</strong> a rise in the first roll (current → 1–30) often appears before the delinquency rate moves."])),
+            ("Roll rates and vintage analysis", "<p>Roll rates follow balances between buckets from one month to the next; <a href=\"vintage-analysis.html\">vintage analysis</a> follows cohorts of originations as they age. Roll rates tell collections where to act; vintages tell origination whether new loans are better or worse. Together they explain most changes in delinquency.</p>"),
+            ("How Thorcast.AI helps", ul(["Collections models rank overdue accounts by propensity to pay, contact success and acceptance of a payment arrangement, so the team calls first where it lowers the roll the most.",
+                                          "Decision layers for collections show the recovered value and the cost of each strategy at every cutoff.",
+                                          "Champion–Challenger compares a new collections strategy with the current one before changing anything in production."])),
+        ],
+        FAQ=[("What is a good roll rate?", "It depends on the product and the bucket. What matters most is the trend: a rising first roll, from current to 1–30 days, is an early signal that deserves attention."),
+             ("Should roll rates be calculated on balances or on accounts?", "Both are useful. Balance-based roll rates feed loss and provision forecasts; account-based roll rates help plan collections capacity."),
+             ("What is a cure rate?", "The share of balances that move back to current or to a better bucket. Roll rates and cure rates together describe the full flow of the portfolio.")],
+        MORE=[("vintage-analysis.html", "Vintage analysis"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay"), ("what-is-loan-delinquency.html", "What is loan delinquency"), ("probability-of-default.html", "Probability of default (PD)"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="tasas-de-rodamiento-roll-rate.html", TERM="Tasas de rodamiento (roll rate)",
+        TITLE="Tasas de rodamiento (roll rate): cómo fluye la mora hacia la pérdida",
+        DESC="Qué es una tasa de rodamiento o roll rate, cómo calcularla entre tramos de mora, un ejemplo resuelto del flujo hacia 90 días, cómo usarla en cobranza y provisiones, y en qué se diferencia del análisis de cosechas.",
+        SHORT="Una tasa de rodamiento (roll rate) es la proporción de saldos (o cuentas) de un tramo de mora que pasa al tramo siguiente, peor, un mes después; por ejemplo, de 1–30 a 31–60 días de atraso. Encadenar las tasas muestra qué parte de la cartera al día hoy probablemente llegará a mora grave o a pérdida.",
+        SECTIONS=[
+            ("Cómo se calcula la tasa de rodamiento", FORMULA.format("Roll rate (tramo k → k+1) = saldo en el tramo k+1 este mes que estaba en el tramo k el mes pasado ÷ saldo en el tramo k el mes pasado")
+             + "<p>Calcúlala para cada paso: al día a 1–30 días, 1–30 a 31–60, 31–60 a 61–90 y 61–90 a más de 90. Síguela mes a mes y por producto, canal o segmento.</p>"),
+            ("Ejemplo resuelto (cifras ilustrativas)", table(["Paso", "Roll rate"], [["Al día → 1–30 días", "4 %"], ["1–30 → 31–60 días", "30 %"], ["31–60 → 61–90 días", "50 %"], ["61–90 → más de 90 días", "70 %"],
+                                                                                 ["<strong>Flujo de al día a más de 90</strong>", "<strong>4 % × 30 % × 50 % × 70 % = 0,42 %</strong>"]])
+             + "<p>Alrededor del 0,42 % del saldo al día llega a más de 90 días cuatro meses después. En una cartera al día de 10.000.000 son unos 42.000 por cohorte mensual. Si la cobranza baja el rodamiento de 1–30 a 31–60 del 30 % al 25 %, el flujo a más de 90 cae en un sexto, a 0,35 %.</p>"),
+            ("Para qué se usan", ul(["<strong>Cobranza:</strong> los primeros tramos son donde la gestión cambia más el resultado; las tasas muestran dónde poner la capacidad del equipo.",
+                                     "<strong>Proyecciones y provisiones:</strong> las tasas encadenadas proyectan cómo la mora de hoy se convertirá en las pérdidas de mañana.",
+                                     "<strong>Alerta temprana:</strong> una subida del primer rodamiento (al día → 1–30) suele aparecer antes de que se mueva la tasa de mora."])),
+            ("Rodamiento y análisis de cosechas", "<p>Las tasas de rodamiento siguen los saldos entre tramos de un mes al siguiente; el <a href=\"analisis-de-cosechas-vintage.html\">análisis de cosechas</a> sigue cohortes de colocaciones a medida que envejecen. El rodamiento le dice a la cobranza dónde actuar; las cosechas le dicen a la originación si los créditos nuevos son mejores o peores. Juntos explican la mayoría de los cambios en la mora.</p>"),
+            ("Cómo ayuda Thorcast.AI", ul(["Los modelos de cobranza ordenan las cuentas atrasadas por propensión a pagar, éxito de contacto y aceptación de un acuerdo de pago, para que el equipo llame primero donde más baja el rodamiento.",
+                                           "Las capas de decisión de cobranza muestran el valor recuperado y el costo de cada estrategia en cada punto de corte.",
+                                           "Champion–Challenger compara una estrategia de cobranza nueva con la actual antes de cambiar nada en producción."])),
+        ],
+        FAQ=[("¿Qué roll rate es bueno?", "Depende del producto y del tramo. Lo que más importa es la tendencia: un primer rodamiento que sube, de al día a 1–30 días, es una señal temprana que merece atención."),
+             ("¿Conviene calcular las tasas sobre saldos o sobre cuentas?", "Ambas sirven. Las tasas sobre saldos alimentan las proyecciones de pérdida y provisiones; las tasas sobre cuentas ayudan a planificar la capacidad de cobranza."),
+             ("¿Qué es la tasa de cura?", "La proporción de saldos que vuelve al día o a un tramo mejor. Las tasas de rodamiento y de cura juntas describen el flujo completo de la cartera.")],
+        MORE=[("analisis-de-cosechas-vintage.html", "Análisis de cosechas (vintage)"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar"), ("que-es-la-morosidad.html", "Qué es la morosidad"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="taxa-de-rolagem-roll-rate.html", TERM="Taxa de rolagem (roll rate)",
+        TITLE="Taxa de rolagem (roll rate): como o atraso flui para a perda",
+        DESC="O que é a taxa de rolagem ou roll rate, como calculá-la entre faixas de atraso, um exemplo resolvido do fluxo para 90 dias, como usá-la em cobrança e provisões, e a diferença para a análise de safras.",
+        SHORT="A taxa de rolagem (roll rate) é a proporção de saldos (ou contas) de uma faixa de atraso que passa para a faixa seguinte, pior, um mês depois; por exemplo, de 1–30 para 31–60 dias de atraso. Encadear as taxas mostra que parte da carteira em dia hoje provavelmente chegará a atraso grave ou a perda.",
+        SECTIONS=[
+            ("Como a taxa de rolagem é calculada", FORMULA.format("Roll rate (faixa k → k+1) = saldo na faixa k+1 este mês que estava na faixa k no mês passado ÷ saldo na faixa k no mês passado")
+             + "<p>Calcule para cada passo: em dia para 1–30 dias, 1–30 para 31–60, 31–60 para 61–90 e 61–90 para mais de 90. Acompanhe mês a mês e por produto, canal ou segmento.</p>"),
+            ("Exemplo resolvido (números ilustrativos)", table(["Passo", "Roll rate"], [["Em dia → 1–30 dias", "4%"], ["1–30 → 31–60 dias", "30%"], ["31–60 → 61–90 dias", "50%"], ["61–90 → mais de 90 dias", "70%"],
+                                                                                    ["<strong>Fluxo de em dia para mais de 90</strong>", "<strong>4% × 30% × 50% × 70% = 0,42%</strong>"]])
+             + "<p>Cerca de 0,42% do saldo em dia chega a mais de 90 dias quatro meses depois. Em uma carteira em dia de 10.000.000 são uns 42.000 por coorte mensal. Se a cobrança reduz a rolagem de 1–30 para 31–60 de 30% para 25%, o fluxo para mais de 90 cai um sexto, para 0,35%.</p>"),
+            ("Para que serve", ul(["<strong>Cobrança:</strong> as primeiras faixas são onde a ação muda mais o resultado; as taxas mostram onde colocar a capacidade da equipe.",
+                                   "<strong>Projeções e provisões:</strong> as taxas encadeadas projetam como o atraso de hoje vira a perda de amanhã.",
+                                   "<strong>Alerta precoce:</strong> uma alta da primeira rolagem (em dia → 1–30) costuma aparecer antes de a taxa de inadimplência se mover."])),
+            ("Rolagem e análise de safras", "<p>As taxas de rolagem acompanham os saldos entre faixas de um mês para o outro; a <a href=\"analise-de-safras-vintage.html\">análise de safras</a> acompanha coortes de concessões à medida que envelhecem. A rolagem diz à cobrança onde agir; as safras dizem à concessão se os empréstimos novos são melhores ou piores. Juntas explicam a maior parte das mudanças na inadimplência.</p>"),
+            ("Como a Thorcast.AI ajuda", ul(["Os modelos de cobrança ordenam as contas em atraso por propensão a pagar, sucesso de contato e aceitação de um acordo de pagamento, para a equipe ligar primeiro onde mais reduz a rolagem.",
+                                             "As camadas de decisão de cobrança mostram o valor recuperado e o custo de cada estratégia em cada ponto de corte.",
+                                             "O Champion–Challenger compara uma estratégia de cobrança nova com a atual antes de mudar qualquer coisa em produção."])),
+        ],
+        FAQ=[("Que roll rate é bom?", "Depende do produto e da faixa. O que mais importa é a tendência: uma primeira rolagem subindo, de em dia para 1–30 dias, é um sinal precoce que merece atenção."),
+             ("Calcular as taxas sobre saldos ou sobre contas?", "As duas servem. As taxas sobre saldos alimentam as projeções de perda e provisões; as taxas sobre contas ajudam a planejar a capacidade de cobrança."),
+             ("O que é a taxa de cura?", "A proporção de saldos que volta a ficar em dia ou a uma faixa melhor. As taxas de rolagem e de cura juntas descrevem o fluxo completo da carteira.")],
+        MORE=[("analise-de-safras-vintage.html", "Análise de safras (vintage)"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar"), ("o-que-e-inadimplencia.html", "O que é inadimplência"), ("probabilidade-de-inadimplencia-pd.html", "Probabilidade de inadimplência (PD)"), ("glossario.html", "Glossário completo")]),
+}
+
+# ---------------------------------------------------------------- PD
+PD = {
+    "en": dict(
+        FILE="probability-of-default.html", TERM="Probability of default (PD)",
+        TITLE="Probability of default (PD): definition, calibration and uses",
+        DESC="What probability of default (PD) is, how a score becomes a PD, how to check calibration band by band, how PD is used in pricing, cutoffs and provisions (12-month and lifetime PD), and its link to expected loss.",
+        SHORT="Probability of default (PD) is the likelihood that a borrower defaults within a set horizon, usually 12 months, where default is a defined event such as 90+ days past due. It is the core output of a credit risk model and, with LGD and EAD, gives the expected loss.",
+        SECTIONS=[
+            ("Defining default and horizon", ul(["<strong>Event:</strong> often 90 or more days past due, a write-off or a restructuring; the definition must match how the business and the regulator measure it.",
+                                                  "<strong>Horizon:</strong> 12 months is the usual choice for origination; provisions may also need the PD over the whole life of the loan.",
+                                                  "<strong>Population:</strong> the accounts the PD applies to, for example new applicants or the current portfolio."])),
+            ("From a score to a PD", "<p>Many models, such as logistic regression or gradient boosting, produce a probability directly. A scorecard expresses the same information in points, linked to the odds of being good:</p>"
+             + FORMULA.format("PD = 1 ÷ (1 + odds of good) &nbsp;·&nbsp; Expected loss = PD × LGD × EAD")
+             + '<p>A model that ranks well (high <a href="gini-coefficient-credit-scoring.html">Gini</a>) is not automatically calibrated. Calibration means that a predicted PD of 5% turns out to be about 5 defaults per 100.</p>'),
+            ("Calibration check (illustrative figures)", table(["Score band", "Predicted PD", "Observed default rate"], [["A", "1.0%", "1.2%"], ["B", "2.5%", "2.4%"], ["C", "5.0%", "5.3%"], ["D", "10.0%", "9.6%"], ["E", "20.0%", "21.0%"]])
+             + "<p>Predicted and observed rates are close in every band, so the model is well calibrated for this period. When they drift apart, recalibrate the PD before using it for pricing or provisions.</p>"),
+            ("How PD is used", ul(["<strong>Approval and cutoffs:</strong> approve while the expected margin covers the expected loss.",
+                                   "<strong>Pricing and limits:</strong> higher PD, higher price or a smaller limit.",
+                                   "<strong>Provisions:</strong> under IFRS 9, 12-month PD for performing loans and lifetime PD when credit risk has increased significantly.",
+                                   "<strong>Capital:</strong> under internal-ratings approaches, PD feeds the capital requirement."])),
+            ("How Thorcast.AI helps", ul(["For credit-risk models the score is the probability of the bad event, so decision layers can turn it into approval, risk and economic impact at every cutoff.",
+                                          "MJÖ reports Gini, KS and ROC and explains the main drivers of each model in plain language.",
+                                          "Model Monitoring compares modeling and observed bad rates by score decile, which shows when the PD needs recalibration, alongside the score PSI."])),
+        ],
+        FAQ=[("What is the difference between PD and a credit score?", "A score ranks borrowers; a PD states the probability of default in a defined period. A score becomes a PD once it is calibrated against observed defaults."),
+             ("What is the difference between 12-month PD and lifetime PD?", "12-month PD covers defaults in the next year; lifetime PD covers the remaining life of the loan. IFRS 9 uses 12-month PD for performing loans and lifetime PD once credit risk has increased significantly."),
+             ("How often should PD be recalibrated?", "When observed default rates drift away from predicted ones, when the population shifts (rising PSI), or at least once a year as part of model review.")],
+        MORE=[("credit-risk-model.html", "Credit risk model (PD, LGD, EAD)"), ("gini-coefficient-credit-scoring.html", "Gini coefficient"), ("roll-rate-analysis.html", "Roll rate analysis"), ("credit-cutoff-optimization.html", "Credit cutoff optimization"), ("glossary.html", "Full glossary")]),
+    "es": dict(
+        FILE="probabilidad-de-incumplimiento-pd.html", TERM="Probabilidad de incumplimiento (PD)",
+        TITLE="Probabilidad de incumplimiento (PD): definición, calibración y usos",
+        DESC="Qué es la probabilidad de incumplimiento (PD), cómo un score se convierte en PD, cómo revisar la calibración tramo a tramo, cómo se usa en precios, puntos de corte y provisiones (PD a 12 meses y de por vida) y su relación con la pérdida esperada.",
+        SHORT="La probabilidad de incumplimiento (PD, por probability of default) es la probabilidad de que un deudor caiga en incumplimiento dentro de un horizonte definido, normalmente 12 meses, donde el incumplimiento es un evento definido, como 90 o más días de mora. Es el resultado central de un modelo de riesgo de crédito y, junto con la LGD y la EAD, da la pérdida esperada.",
+        SECTIONS=[
+            ("Definir el incumplimiento y el horizonte", ul(["<strong>Evento:</strong> a menudo 90 o más días de mora, un castigo o una reestructuración; la definición debe coincidir con cómo lo miden el negocio y el regulador.",
+                                                            "<strong>Horizonte:</strong> 12 meses es lo habitual en originación; las provisiones pueden necesitar además la PD para toda la vida del crédito.",
+                                                            "<strong>Población:</strong> las cuentas a las que se aplica la PD, por ejemplo nuevos solicitantes o la cartera vigente."])),
+            ("De un score a una PD", "<p>Muchos modelos, como la regresión logística o el gradient boosting, entregan directamente una probabilidad. Un scorecard expresa la misma información en puntos, ligados a las chances de ser bueno:</p>"
+             + FORMULA.format("PD = 1 ÷ (1 + chances de ser bueno) &nbsp;·&nbsp; Pérdida esperada = PD × LGD × EAD")
+             + '<p>Un modelo que ordena bien (<a href="coeficiente-gini-scoring-crediticio.html">Gini</a> alto) no está automáticamente calibrado. Calibración significa que una PD predicha de 5 % termina siendo unos 5 incumplimientos de cada 100.</p>'),
+            ("Revisión de calibración (cifras ilustrativas)", table(["Tramo de score", "PD predicha", "Tasa de incumplimiento observada"], [["A", "1,0 %", "1,2 %"], ["B", "2,5 %", "2,4 %"], ["C", "5,0 %", "5,3 %"], ["D", "10,0 %", "9,6 %"], ["E", "20,0 %", "21,0 %"]])
+             + "<p>Las tasas predichas y observadas están cerca en todos los tramos, así que el modelo está bien calibrado para este período. Cuando se separan, recalibra la PD antes de usarla en precios o provisiones.</p>"),
+            ("Para qué se usa la PD", ul(["<strong>Aprobación y puntos de corte:</strong> aprobar mientras el margen esperado cubra la pérdida esperada.",
+                                         "<strong>Precios y cupos:</strong> a mayor PD, mayor precio o menor cupo.",
+                                         "<strong>Provisiones:</strong> bajo IFRS 9, PD a 12 meses para créditos sin deterioro y PD de por vida cuando el riesgo de crédito aumentó significativamente.",
+                                         "<strong>Capital:</strong> en los enfoques de calificaciones internas, la PD alimenta el requerimiento de capital."])),
+            ("Cómo ayuda Thorcast.AI", ul(["En los modelos de riesgo de crédito el score es la probabilidad del evento malo, así que las capas de decisión pueden convertirlo en aprobación, riesgo e impacto económico en cada punto de corte.",
+                                           "MJÖ informa Gini, KS y curva ROC y explica en lenguaje claro las variables principales de cada modelo.",
+                                           "Model Monitoring compara la tasa de malos del modelamiento y la observada por decil de score, lo que muestra cuándo hay que recalibrar la PD, junto con el PSI del score."])),
+        ],
+        FAQ=[("¿Qué diferencia hay entre la PD y un score de crédito?", "Un score ordena a los deudores; la PD indica la probabilidad de incumplimiento en un período definido. Un score se convierte en PD cuando se calibra contra los incumplimientos observados."),
+             ("¿Qué diferencia hay entre la PD a 12 meses y la PD de por vida?", "La PD a 12 meses cubre los incumplimientos del próximo año; la PD de por vida cubre el resto de la vida del crédito. IFRS 9 usa la PD a 12 meses para créditos sin deterioro y la de por vida cuando el riesgo aumentó significativamente."),
+             ("¿Cada cuánto se recalibra la PD?", "Cuando las tasas de incumplimiento observadas se alejan de las predichas, cuando la población cambia (PSI que sube) o al menos una vez al año como parte de la revisión del modelo.")],
+        MORE=[("modelo-de-riesgo-de-credito.html", "Modelo de riesgo de crédito (PD, LGD, EAD)"), ("coeficiente-gini-scoring-crediticio.html", "Coeficiente de Gini"), ("tasas-de-rodamiento-roll-rate.html", "Tasas de rodamiento (roll rate)"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"), ("glosario.html", "Glosario completo")]),
+    "pt": dict(
+        FILE="probabilidade-de-inadimplencia-pd.html", TERM="Probabilidade de inadimplência (PD)",
+        TITLE="Probabilidade de inadimplência (PD): definição, calibração e usos",
+        DESC="O que é a probabilidade de inadimplência (PD), como um score vira PD, como verificar a calibração faixa a faixa, como é usada em preço, pontos de corte e provisões (PD de 12 meses e de vida inteira) e a relação com a perda esperada.",
+        SHORT="A probabilidade de inadimplência (PD, de probability of default) é a probabilidade de um tomador ficar inadimplente dentro de um horizonte definido, normalmente 12 meses, onde a inadimplência é um evento definido, como 90 ou mais dias de atraso. É o resultado central de um modelo de risco de crédito e, junto com a LGD e a EAD, dá a perda esperada.",
+        SECTIONS=[
+            ("Definir a inadimplência e o horizonte", ul(["<strong>Evento:</strong> muitas vezes 90 ou mais dias de atraso, uma baixa a prejuízo ou uma reestruturação; a definição deve coincidir com a forma como o negócio e o regulador medem.",
+                                                          "<strong>Horizonte:</strong> 12 meses é o usual na concessão; as provisões podem exigir também a PD para toda a vida do empréstimo.",
+                                                          "<strong>População:</strong> as contas às quais a PD se aplica, por exemplo novos proponentes ou a carteira vigente."])),
+            ("De um score a uma PD", "<p>Muitos modelos, como a regressão logística ou o gradient boosting, entregam diretamente uma probabilidade. Um scorecard expressa a mesma informação em pontos, ligados às chances de ser bom:</p>"
+             + FORMULA.format("PD = 1 ÷ (1 + chances de ser bom) &nbsp;·&nbsp; Perda esperada = PD × LGD × EAD")
+             + '<p>Um modelo que ordena bem (<a href="coeficiente-gini-credit-scoring.html">Gini</a> alto) não está automaticamente calibrado. Calibração significa que uma PD prevista de 5% resulta em cerca de 5 inadimplências a cada 100.</p>'),
+            ("Verificação de calibração (números ilustrativos)", table(["Faixa de score", "PD prevista", "Taxa de inadimplência observada"], [["A", "1,0%", "1,2%"], ["B", "2,5%", "2,4%"], ["C", "5,0%", "5,3%"], ["D", "10,0%", "9,6%"], ["E", "20,0%", "21,0%"]])
+             + "<p>As taxas previstas e observadas estão próximas em todas as faixas, então o modelo está bem calibrado para este período. Quando se afastam, recalibre a PD antes de usá-la em preço ou provisões.</p>"),
+            ("Para que serve a PD", ul(["<strong>Aprovação e pontos de corte:</strong> aprovar enquanto a margem esperada cobre a perda esperada.",
+                                        "<strong>Preço e limites:</strong> quanto maior a PD, maior o preço ou menor o limite.",
+                                        "<strong>Provisões:</strong> pelo IFRS 9, PD de 12 meses para créditos sem deterioração e PD de vida inteira quando o risco de crédito aumentou significativamente.",
+                                        "<strong>Capital:</strong> nas abordagens de classificação interna, a PD alimenta o requerimento de capital."])),
+            ("Como a Thorcast.AI ajuda", ul(["Nos modelos de risco de crédito o score é a probabilidade do evento ruim, então as camadas de decisão podem transformá-lo em aprovação, risco e impacto econômico em cada ponto de corte.",
+                                             "O MJÖ informa Gini, KS e curva ROC e explica em linguagem clara as principais variáveis de cada modelo.",
+                                             "O Model Monitoring compara a taxa de maus da modelagem e a observada por decil de score, o que mostra quando é preciso recalibrar a PD, junto com o PSI do score."])),
+        ],
+        FAQ=[("Qual a diferença entre PD e score de crédito?", "Um score ordena os tomadores; a PD indica a probabilidade de inadimplência em um período definido. Um score vira PD quando é calibrado contra as inadimplências observadas."),
+             ("Qual a diferença entre PD de 12 meses e PD de vida inteira?", "A PD de 12 meses cobre as inadimplências do próximo ano; a de vida inteira cobre o restante da vida do empréstimo. O IFRS 9 usa a PD de 12 meses para créditos sem deterioração e a de vida inteira quando o risco aumentou significativamente."),
+             ("Com que frequência recalibrar a PD?", "Quando as taxas de inadimplência observadas se afastam das previstas, quando a população muda (PSI subindo) ou pelo menos uma vez por ano na revisão do modelo.")],
+        MORE=[("modelo-de-risco-de-credito.html", "Modelo de risco de crédito (PD, LGD, EAD)"), ("coeficiente-gini-credit-scoring.html", "Coeficiente de Gini"), ("taxa-de-rolagem-roll-rate.html", "Taxa de rolagem (roll rate)"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte"), ("glossario.html", "Glossário completo")]),
+}
+
+TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD]
