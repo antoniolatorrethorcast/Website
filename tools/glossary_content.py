@@ -627,7 +627,7 @@ ALTDATA = {
         FAQ=[("What is a thin-file customer?", "An applicant with little or no credit history at the bureau, such as a young adult, a recent immigrant or someone who has always paid in cash. Traditional scores cannot rank them well."),
              ("Does alternative data replace the credit bureau?", "No. It usually complements the bureau: the bureau remains the strongest source where it has history, and alternative data adds signals where the bureau sees little or nothing."),
              ("Is alternative data credit scoring explainable?", "Yes, when each signal has a clear meaning and the model reports which variables drove each decision. That is what lets the lender explain a decline to the customer and the regulator.")],
-        MORE=[("credit-risk-model.html", "Credit risk model"), ("champion-challenger.html", "Champion–challenger"),
+        MORE=[("thin-file-credit-scoring.html", "Thin-file credit scoring: step-by-step guide"), ("credit-risk-model.html", "Credit risk model"), ("champion-challenger.html", "Champion–challenger"),
               ("reject-inference-analysis.html", "Reject inference analysis"), ("ai-credit-scoring.html", "AI credit scoring"), ("glossary.html", "Full glossary")]),
     "es": dict(
         FILE="datos-alternativos-scoring-crediticio.html", TERM="Datos alternativos para scoring crediticio",
@@ -666,7 +666,7 @@ ALTDATA = {
         FAQ=[("¿Qué es un cliente sin historial (thin-file)?", "Un solicitante con poco o ningún historial crediticio en el buró, como un adulto joven, un inmigrante reciente o alguien que siempre ha pagado en efectivo. Los scores tradicionales no logran ordenarlo bien."),
              ("¿Los datos alternativos reemplazan al buró?", "No. Normalmente lo complementan: el buró sigue siendo la fuente más fuerte donde tiene historial, y los datos alternativos suman señales donde el buró ve poco o nada."),
              ("¿El scoring con datos alternativos es explicable?", "Sí, cuando cada señal tiene un significado claro y el modelo informa qué variables pesaron en cada decisión. Eso es lo que permite explicar un rechazo al cliente y al regulador.")],
-        MORE=[("modelo-de-riesgo-de-credito.html", "Modelo de riesgo de crédito"), ("modelo-campeon-retador.html", "Champion–challenger"),
+        MORE=[("scoring-clientes-sin-historial-crediticio.html", "Scoring para clientes sin historial crediticio: guía paso a paso"), ("modelo-de-riesgo-de-credito.html", "Modelo de riesgo de crédito"), ("modelo-campeon-retador.html", "Champion–challenger"),
               ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados"), ("scoring-crediticio-ia.html", "Scoring crediticio con IA"), ("glosario.html", "Glosario completo")]),
     "pt": dict(
         FILE="dados-alternativos-credit-scoring.html", TERM="Dados alternativos para credit scoring",
@@ -705,7 +705,7 @@ ALTDATA = {
         FAQ=[("O que é um cliente sem histórico (thin-file)?", "Um proponente com pouco ou nenhum histórico de crédito no bureau, como um adulto jovem, um imigrante recente ou alguém que sempre pagou em dinheiro. Os scores tradicionais não conseguem ordená-lo bem."),
              ("Os dados alternativos substituem o bureau?", "Não. Normalmente o complementam: o bureau continua sendo a fonte mais forte onde há histórico, e os dados alternativos somam sinais onde o bureau vê pouco ou nada."),
              ("O credit scoring com dados alternativos é explicável?", "Sim, quando cada sinal tem um significado claro e o modelo informa quais variáveis pesaram em cada decisão. É isso que permite explicar uma recusa ao cliente e ao regulador.")],
-        MORE=[("modelo-de-risco-de-credito.html", "Modelo de risco de crédito"), ("modelo-campeao-desafiante.html", "Champion–challenger"),
+        MORE=[("score-de-credito-clientes-sem-historico.html", "Score de crédito para clientes sem histórico: guia passo a passo"), ("modelo-de-risco-de-credito.html", "Modelo de risco de crédito"), ("modelo-campeao-desafiante.html", "Champion–challenger"),
               ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("glossario.html", "Glossário completo")]),
 }
 
