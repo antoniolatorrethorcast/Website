@@ -120,6 +120,8 @@ for lang, fname, items, title, desc, h1, tag, crumb, other in [
          alternates=[("en", "faq.html"), ("es", "preguntas-frecuentes.html"), ("pt-BR", "perguntas-frequentes.html"), ("x-default", "faq.html")])
 
 # ---------- comparisons (EN / ES / PT)
+from alternatives_content import FILES as _ALT_FILES
+_ALT_H1 = {"en": "{n} alternatives", "es": "Alternativas a {n}", "pt": "Alternativas ao {n}"}
 for c in COMPARE:
     alts = [("en", cfile(c["base"], "en")), ("es", cfile(c["base"], "es")), ("pt-BR", cfile(c["base"], "pt")), ("x-default", cfile(c["base"], "en"))]
     for lang in LANGS:
@@ -131,6 +133,8 @@ for c in COMPARE:
         choose = f'<h2>{ui["when_us"]}</h2><ul>' + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>"
         sources = ui["src"].format(n=c["name"]) + " · ".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for u, t in c["sources"]) + ui["tm"].format(tm=c["tm"][lang])
         others = "".join(f'<li><a href="{cfile(o["base"], lang)}">{html.escape(o[lang]["h1"])}</a></li>' for o in COMPARE if o is not c)
+        if c["name"] in _ALT_FILES:  # link to the "Alternatives to <rival>" page
+            others = f'<li><a href="{_ALT_FILES[c["name"]][lang]}">{html.escape(_ALT_H1[lang].format(n=c["name"]))}</a></li>' + others
         body = "\n".join([L["intro"], f'<h2>{ui["glance"]}</h2>', table, choose, '<p class="src">' + sources + "</p>",
                           f'<h2>{ui["more"]}</h2><ul>{others}<li><a href="{FAQ[lang]}">{ui["faq"]}</a></li></ul>'])
         f = cfile(c["base"], lang)
@@ -461,3 +465,36 @@ for lang in _GL_LANGS:
                "publisher": ORG, "hasDefinedTerm": [{"@type": "DefinedTerm", "@id": BASE + T_[lang]["FILE"] + "#term", "name": T_[lang]["TERM"],
                                                      "description": T_[lang]["SHORT"], "url": BASE + T_[lang]["FILE"]} for T_ in _GL.TERMS]}
     page(_ix["FILE"], lang, _ix["TITLE"], _ix["DESC"], _ix["TAG"], _ix["H1"], _ix["META"], _ix["INTRO"] + _items, cta(lang), _set_ld, _ix["CRUMB"], alternates=_alts_ix)
+
+# ---------- "Alternatives to <rival>" (EN / ES / PT)
+import alternatives_content as _ALT
+_OR = {"en": " or ", "es": " o ", "pt": " ou "}
+for _c in [c for c in COMPARE if c["name"] in _ALT.FILES]:
+    _n, _files = _c["name"], _ALT.FILES[_c["name"]]
+    _others = [o for o in COMPARE if o["name"] in _ALT.FILES and o is not _c]
+    for lang in LANGS:
+        U, R, L = _ALT.UI[lang], _ALT.RIVAL[_n][lang], _c[lang]
+        _oth = [f'<a href="{cfile(o["base"], lang)}">{_e(o["name"])}</a>' for o in _others]
+        _oth_txt = ", ".join(_oth[:-1]) + _OR[lang] + _oth[-1]
+        _rows = [k for k in _c["rows"] if k not in ("agents", "fit")]  # no TERRA mention; fit is covered by the text
+        _tbl = (f'<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th><th>Thorcast.AI</th><th>{_e(_n)}</th></tr></thead><tbody>'
+                + "".join(f"<tr><td>{_e(LABELS[lang][k])}</td><td>{T[lang][k]}</td><td>{L['them'][k]}</td></tr>" for k in _rows) + "</tbody></table></div>")
+        _faq = [(q.format(n=_n), a.format(n=_n, answer=R["answer"])) for q, a in U["faq"]]
+        _src = U["src"].format(n=_n) + " · ".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for u, t in _c["sources"]) + U["tm"].format(tm=_c["tm"][lang])
+        _more = ([(cfile(_c["base"], lang), U["vs"].format(n=_n))] + [(_ALT.FILES[o["name"]][lang], U["h1"].format(n=o["name"])) for o in _others] + _ALT.GUIDES[lang])
+        _b = [f"<p>{_e(R['why'])}</p>",
+              f"<h2>{_e(U['types_h'])}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(h)}</h2><p>{t.format(others=_oth_txt) if "{others}" in t else _e(t)}</p></div>' for h, t in U["types"]),
+              f"<h2>{_e(U['us_h'].format(n=_n))}</h2><p>{_e(R['answer'])}</p><ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>",
+              f"<h2>{_e(U['glance_h'].format(n=_n))}</h2>" + _tbl + f'<p class="src">{_src}</p>',
+              f"<h2>{_e(U['eval_h'])}</h2><ol>" + "".join(f"<li>{_e(x)}</li>" for x in U["eval"]) + "</ol>",
+              f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in _faq),
+              f"<h2>{_e(U['more_h'])}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _more) + "</ul>"]
+        _b[0] = f'<p style="font-size:18px">{_e(R["why"])}</p>'
+        _f = _files[lang]
+        _ld = [{"@type": "Article", "headline": U["h1"].format(n=_n), "description": U["desc"].format(n=_n), "url": BASE + _f, "inLanguage": _LANG_ATTR[lang],
+                "datePublished": _ALT.DATE, "dateModified": _ALT.DATE, "author": ORG, "publisher": ORG, "image": OG,
+                "about": [{"@type": "SoftwareApplication", "name": "Thorcast.AI", "applicationCategory": "BusinessApplication", "url": BASE},
+                          {"@type": "SoftwareApplication", "name": _n, "applicationCategory": "BusinessApplication", "url": _c["url"]}]},
+               {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]}]
+        page(_f, lang, U["title"].format(n=_n), U["desc"].format(n=_n), U["tag"], U["h1"].format(n=_n), U["meta"], "\n".join(_b), cta(lang), _ld,
+             U["crumb"].format(n=_n), alternates=[(_LANG_ATTR[l], _files[l]) for l in LANGS] + [("x-default", _files["en"])])
