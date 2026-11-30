@@ -390,7 +390,7 @@ def _ri_video_ld(lang):
             "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": _LANG_ATTR[lang]}
 
 import glossary_content as _GLC
-_GL_BACK = {"DELINQ": [_GLC.VINTAGE], "CUTOFF": [_GLC.CHAMP], "REJECT": [_GLC.CHAMP], "CREDITDEC": [_GLC.CHAMP, _GLC.PSI], "AUTOML": [_GLC.WOE, _GLC.PSI], "COLLECT": [_GLC.CHAMP]}
+_GL_BACK = {"DELINQ": [_GLC.VINTAGE, _GLC.RISKMODEL], "CUTOFF": [_GLC.CHAMP], "REJECT": [_GLC.CHAMP, _GLC.ALTDATA], "CREDITDEC": [_GLC.CHAMP, _GLC.PSI, _GLC.RISKMODEL], "AUTOML": [_GLC.WOE, _GLC.PSI], "COLLECT": [_GLC.CHAMP]}
 
 
 def _gl_more(key, lang):  # glossary back-links from the credit guides
