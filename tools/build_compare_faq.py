@@ -102,9 +102,9 @@ for lang, fname, items, title, desc, h1, tag, crumb, other in [
         lead, tail = (a[:m.start()], a[m.end():]) if m else (a, "")
         return (f'<div class="faq-item" id="gini-uplift"><h2>{html.escape(q)}</h2><p>{html.escape(lead)}</p>'
                 f'{item[2]}<p class="src">{html.escape(tail.strip())}</p></div>')
-    hub = {"en": ("Recommended topics", [("who-is-it-for.html", "Who Thorcast.AI is for: by industry, team and region"), ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"), ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"), ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"), ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay and who to contact first"), ("thorcast-vs-datarobot.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas.html", "Thorcast.AI vs SAS Viya"), ("tutorials.html", "Video tutorials")]),
-           "es": ("Temas recomendados", [("para-quien-es.html", "Para quién es Thorcast.AI: por industria, equipo y región"), ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio: guía práctica"), ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"), ("thorcast-vs-datarobot-es.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-es.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"), ("tutorials-es.html", "Tutoriales en video")]),
-           "pt": ("Temas recomendados", [("para-quem-e.html", "Para quem é a Thorcast.AI: por setor, equipe e região"), ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"), ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar e quem contatar primeiro"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("thorcast-vs-datarobot-pt.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-pt.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-pt.html", "Thorcast.AI vs SAS Viya"), ("tutorials-pt.html", "Tutoriais em vídeo")])}[lang]
+    hub = {"en": ("Recommended topics", [("who-is-it-for.html", "Who Thorcast.AI is for: by industry, team and region"), ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"), ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"), ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"), ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay and who to contact first"), ("what-is-churn.html", "What is churn? Churn rate formula and calculator"), ("thorcast-vs-datarobot.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas.html", "Thorcast.AI vs SAS Viya"), ("tutorials.html", "Video tutorials")]),
+           "es": ("Temas recomendados", [("para-quien-es.html", "Para quién es Thorcast.AI: por industria, equipo y región"), ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio: guía práctica"), ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"), ("que-es-churn.html", "Qué es el churn: fórmula de la tasa de churn y calculadora"), ("thorcast-vs-datarobot-es.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-es.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"), ("tutorials-es.html", "Tutoriales en video")]),
+           "pt": ("Temas recomendados", [("para-quem-e.html", "Para quem é a Thorcast.AI: por setor, equipe e região"), ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"), ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar e quem contatar primeiro"), ("o-que-e-churn.html", "O que é churn: fórmula da taxa de churn e calculadora"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("thorcast-vs-datarobot-pt.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-pt.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-pt.html", "Thorcast.AI vs SAS Viya"), ("tutorials-pt.html", "Tutoriais em vídeo")])}[lang]
     body = (f'<div class="article-footer-cta" style="margin:0 0 32px;font-style:normal"><strong>{hub[0]}</strong><ul style="margin:10px 0 0;padding-left:20px">'
             + "".join(f'<li style="margin:6px 0"><a href="{h}" style="color:var(--accent-blue);font-weight:700">{html.escape(t)}</a></li>' for h, t in hub[1]) + "</ul></div>")
     body += "".join(faq_item(it) for it in items)
@@ -268,6 +268,55 @@ _CALC = {
                best=["Maior lucro esperado: aprovar {b}, com {p}.", "Nenhuma faixa é lucrativa com estes números: revise preço ou perdas antes de aprovar."],
                note="Faixas ilustrativas com PD fixas. Com os seus dados, use PD calibradas por faixa de score e confira as restrições do passo 3."),
 }
+def _churn_calc(lang, C):
+    """Churn rate calculator: monthly churn, retention, annual equivalent, average lifetime, revenue lost. Runs in the browser."""
+    loc = {"en": "en-US", "es": "es-CL", "pt": "pt-BR"}[lang]
+    field = lambda k, v: (f'<label style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px;color:#b0b8c8">{_e(C[k])}'
+                          f'<input type="number" min="0" step="any" value="{v}" data-in="{k}" style="background:var(--bg-card);color:var(--text-white);'
+                          f'border:1px solid var(--border-dark);border-radius:8px;padding:10px 12px;font-size:16px;width:100%"></label>')
+    out = "".join(f'<tr><td style="width:62%">{_e(lbl)}</td><td data-o="{k}" style="font-weight:700;color:var(--text-white);white-space:nowrap"></td></tr>' for k, lbl in C["out"])
+    return (f'<h2 id="calculator">{_e(C["h"])}</h2><p>{C["intro"]}</p>'
+            '<div id="churn-calc" style="border:1px solid var(--border-dark);border-radius:14px;padding:20px;margin:8px 0 40px;background:rgba(255,255,255,0.02)">'
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px">'
+            + field("start", 1000) + field("lost", 50) + field("rev", 30) + '</div>'
+            f'<div class="cmp-wrap"><table class="cmp-table" style="margin-bottom:12px"><tbody>{out}</tbody></table></div>'
+            f'<p class="src" style="margin:10px 0 0">{_e(C["note"])}</p></div>'
+            "<script>(function(){var r=document.getElementById('churn-calc');if(!r)return;"
+            f"var L='{loc}',P='{"%" if lang in ("en", "pt") else " %"}',M={json.dumps(C['months'], ensure_ascii=False)},NA='—';"
+            "function v(k){var x=parseFloat(r.querySelector('[data-in='+k+']').value);return isFinite(x)&&x>=0?x:0}"
+            "function f(n,d){return n.toLocaleString(L,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}"
+            "function o(k,t){r.querySelector('[data-o='+k+']').textContent=t}"
+            "function run(){var s=v('start'),l=Math.min(v('lost'),v('start')),rv=v('rev'),m=s>0?l/s:0;"
+            "o('churn',s>0?f(m*100,2)+P:NA);o('ret',s>0?f((1-m)*100,2)+P:NA);"
+            "o('annual',s>0?f((1-Math.pow(1-m,12))*100,1)+P:NA);"
+            "o('life',m>0?M.replace('{n}',f(1/m,1)):NA);"
+            "o('lostrev',f(l*rv));o('lostyear',f(l*rv*12))}"
+            "r.addEventListener('input',run);run()})();</script>")
+
+
+_CHURN_CALC = {
+    "en": dict(h="Churn rate calculator",
+               intro="Enter your own numbers for one month. The results are computed in your browser; nothing is sent anywhere.",
+               start="Customers at the start of the month", lost="Customers lost during the month", rev="Monthly revenue per customer",
+               out=[("churn", "Monthly churn rate"), ("ret", "Monthly retention rate"), ("annual", "Annual churn equivalent"),
+                    ("life", "Average customer lifetime"), ("lostrev", "Monthly revenue lost"), ("lostyear", "Revenue lost over the next 12 months")],
+               months="{n} months",
+               note="Assumes the monthly churn rate stays constant. Revenue lost over 12 months counts only the customers lost this month."),
+    "es": dict(h="Calculadora de la tasa de churn",
+               intro="Ingresa tus propios números de un mes. Los resultados se calculan en tu navegador; no se envía nada.",
+               start="Clientes al inicio del mes", lost="Clientes perdidos durante el mes", rev="Ingreso mensual por cliente",
+               out=[("churn", "Tasa de churn mensual"), ("ret", "Tasa de retención mensual"), ("annual", "Churn anual equivalente"),
+                    ("life", "Vida media del cliente"), ("lostrev", "Ingreso mensual perdido"), ("lostyear", "Ingreso perdido en los próximos 12 meses")],
+               months="{n} meses",
+               note="Supone que la tasa de churn mensual se mantiene constante. El ingreso perdido en 12 meses cuenta solo los clientes perdidos este mes."),
+    "pt": dict(h="Calculadora da taxa de churn",
+               intro="Informe os seus próprios números de um mês. Os resultados são calculados no seu navegador; nada é enviado.",
+               start="Clientes no início do mês", lost="Clientes perdidos durante o mês", rev="Receita mensal por cliente",
+               out=[("churn", "Taxa de churn mensal"), ("ret", "Taxa de retenção mensal"), ("annual", "Churn anual equivalente"),
+                    ("life", "Tempo médio de vida do cliente"), ("lostrev", "Receita mensal perdida"), ("lostyear", "Receita perdida nos próximos 12 meses")],
+               months="{n} meses",
+               note="Supõe que a taxa de churn mensal fica constante. A receita perdida em 12 meses conta só os clientes perdidos neste mês."),
+}
 _DEF_LABEL = {"en": "In short", "es": "En resumen", "pt": "Em resumo"}
 # Tutorial T9 (1 min) incrustado en las guías de reject inference. YouTube: canal Thorcast AI.
 _RI_VIDEO = {
@@ -293,7 +342,7 @@ def _ri_video_ld(lang):
             "uploadDate": "2026-11-30T12:00:00-03:00", "duration": v["dur"], "contentUrl": BASE + f"assets/videos/reject-inference.{lang}.mp4",
             "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": _LANG_ATTR[lang]}
 
-for _key in ("CUTOFF", "REJECT", "COLLECT"):
+for _key in ("CUTOFF", "REJECT", "COLLECT", "CHURNWHAT"):
     _mods = {l: _NS(**getattr(m, _key), DATE=m.DATE) for l, m in _TOPICS.items()}
     for lang, G in _mods.items():
         _b = [(f"<h2>{_e(h)}</h2>" if h else "") + x for h, x in G.SECTIONS]
@@ -304,6 +353,9 @@ for _key in ("CUTOFF", "REJECT", "COLLECT"):
             _b.insert(_i + 1, _cutoff_calc(lang, _CALC[lang]))
         if _key == "REJECT":
             _b.insert(1, _ri_video_html(lang))
+        if getattr(G, "CALC", None) == "churn":
+            _i = next(i for i, x in enumerate(_b) if "<sup>12</sup>" in x)  # after the formula section
+            _b.insert(_i + 1, _churn_calc(lang, _CHURN_CALC[lang]))
         if getattr(G, "VIDEO", None):
             _v = G.VIDEO
             _b.insert(2 if getattr(G, "DEF", None) else 1,

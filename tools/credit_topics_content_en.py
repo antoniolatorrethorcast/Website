@@ -371,3 +371,85 @@ COLLECT = dict(
         ("tutorials.html", "Video tutorials"),
     ],
 )
+
+CHURNWHAT = dict(
+    FILE="what-is-churn.html",
+    TITLE="What Is Churn? Churn Rate Formula, Calculator and How to Predict It",
+    DESC=("What churn means, how to calculate the churn rate (with a free calculator), monthly vs annual churn, customer vs "
+          "revenue churn, and how banks, insurers and telcos predict and reduce it."),
+    H1="What is churn? Churn rate, formula and how to predict it",
+    TAG="GUIDE",
+    META="Thorcast.AI · Updated November 30, 2026 · 7 min read",
+    MODIFIED="2026-11-30",
+    CRUMB="What is churn",
+    ABOUT="Customer churn and churn rate",
+    CALC="churn",
+    DEF=("<strong>Churn</strong> is the share of customers who stop doing business with you in a period: they cancel a policy, "
+         "close an account, switch telco or simply stop buying. The basic formula is <strong>churn rate = customers lost in the "
+         "period ÷ customers at the start of the period</strong>. <a href=\"#calculator\">Try the calculator</a>."),
+    SECTIONS=[
+        (None,
+         "<p>Every business loses customers. Churn measures how fast. It is one of the numbers that most directly moves revenue "
+         "and profit, because keeping a customer is usually cheaper than winning a new one, and every customer lost takes their "
+         "future revenue with them.</p>"),
+        ("How to calculate the churn rate",
+         "<p><strong>Churn rate = customers lost during the period ÷ customers at the start of the period.</strong></p>"
+         "<p>Example: you start the month with 1,000 customers and 50 of them leave. The monthly churn rate is 50 ÷ 1,000 = 5%. "
+         "Do not count the new customers who joined during the month in the denominator: they were not there to be lost.</p>"
+         "<ul><li><strong>Retention rate</strong> = 1 − churn rate. Here, 95%.</li>"
+         "<li><strong>Annual churn from a monthly rate</strong> = 1 − (1 − monthly churn)<sup>12</sup>. A monthly 5% is about "
+         "46% a year, not 60%: you cannot simply multiply by twelve.</li>"
+         "<li><strong>Average customer lifetime</strong> ≈ 1 ÷ churn rate. At 5% a month, about 20 months.</li></ul>"),
+        ("Types of churn",
+         "<ul><li><strong>Voluntary churn:</strong> the customer decides to leave, for price, service or a better offer.</li>"
+         "<li><strong>Involuntary churn:</strong> the relationship ends without a decision, for example a failed payment or a "
+         "lapsed policy.</li>"
+         "<li><strong>Customer churn vs revenue churn:</strong> losing ten small customers is not the same as losing one large "
+         "one. Revenue churn measures the share of recurring revenue lost.</li>"
+         "<li><strong>Silent churn:</strong> in banking and retail, customers often do not close anything; they just stop using "
+         "the card or the account. Define churn as inactivity over a set window, for example no transactions in 90 days.</li></ul>"),
+        ("Why churn matters",
+         "<p>Churn sets how long a customer stays and therefore their <strong>customer lifetime value</strong>. Lowering monthly "
+         "churn from 5% to 4% stretches the average lifetime from about 20 to 25 months: a quarter more revenue from the same "
+         "customers, with no extra acquisition cost. That is why insurers watch policy lapses, banks watch account and card "
+         "attrition, and telcos watch port-outs so closely.</p>"),
+        ("How to predict churn",
+         "<p>The churn rate tells you how many leave; a churn model tells you <strong>who</strong> is about to leave, early enough "
+         "to act. It learns from past customers who left and who stayed, using signals such as falling usage, complaints, "
+         "payment delays, contract end dates and price changes, and gives each customer a probability of leaving.</p>"
+         "<p>The step-by-step method, with data, metrics and how to target retention offers, is in our guide "
+         "<a href=\"how-to-predict-customer-churn-banking-insurance-telco.html\">how to predict customer churn in banking, "
+         "insurance and telco</a>.</p>"),
+        ("How to reduce churn without wasting offers",
+         "<p>Calling every customer at risk is expensive, and some would have stayed anyway. Target the customers where a "
+         "retention offer is most likely to change the outcome and where their value is larger than the cost of the offer. "
+         "Measure the result against a control group that receives no offer.</p>"),
+        ("How Thorcast handles it",
+         "<p>In Thorcast, NORA prepares the customer data from plain-language instructions and MJÖ trains and compares churn "
+         "models. The <strong>Churn &amp; attrition</strong> decision layer turns the score into a retention plan: you enter the "
+         "cost of the retention offer, the contact cost, the expected success rate and a minimum return, and see how many "
+         "customers to contact and the net result at every cutoff. Sensitive data can stay in your own infrastructure.</p>"),
+    ],
+    FAQ=[
+        ("What does churn mean?",
+         "Churn is when a customer stops doing business with a company: cancels a subscription or policy, closes an account, "
+         "switches provider or stops buying. The churn rate is the share of customers lost in a period."),
+        ("What is the churn rate formula?",
+         "Churn rate = customers lost during the period ÷ customers at the start of the period. With 1,000 customers at the "
+         "start of the month and 50 lost, the monthly churn rate is 5%."),
+        ("How do you convert monthly churn to annual churn?",
+         "Annual churn = 1 − (1 − monthly churn)^12. A 5% monthly churn equals about 46% a year, not 60%, because each month "
+         "applies to the customers who are left."),
+        ("What is the difference between churn rate and retention rate?",
+         "They add up to 100%. If the churn rate is 5% in a period, the retention rate is 95%."),
+        ("How can you predict which customers will churn?",
+         "With a churn prediction model trained on past customers who left and who stayed. It scores every current customer "
+         "with a probability of leaving, so retention efforts go to those at risk while there is still time."),
+    ],
+    MORE=[
+        ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"),
+        ("customer-churn-prediction-model.html", "Customer churn prediction model"),
+        ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay"),
+        ("tutorials.html", "Video tutorials"),
+    ],
+)

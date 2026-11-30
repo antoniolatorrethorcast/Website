@@ -372,3 +372,85 @@ COLLECT = dict(
         ("tutorials-es.html", "Tutoriales en video"),
     ],
 )
+
+CHURNWHAT = dict(
+    FILE="que-es-churn.html",
+    TITLE="Qué es el churn: fórmula de la tasa de churn, calculadora y cómo predecirlo",
+    DESC=("Qué significa churn, cómo calcular la tasa de churn (con calculadora gratuita), churn mensual vs anual, churn de "
+          "clientes vs de ingresos, y cómo lo predicen y reducen bancos, aseguradoras y telcos."),
+    H1="Qué es el churn: tasa de churn, fórmula y cómo predecirlo",
+    TAG="GUÍA",
+    META="Thorcast.AI · Actualizado el 30 de noviembre de 2026 · 7 min de lectura",
+    MODIFIED="2026-11-30",
+    CRUMB="Qué es el churn",
+    ABOUT="Fuga de clientes y tasa de churn",
+    CALC="churn",
+    DEF=("El <strong>churn</strong> (fuga de clientes) es la proporción de clientes que deja de hacer negocios contigo en un "
+         "período: cancela una póliza, cierra una cuenta, se cambia de compañía o simplemente deja de comprar. La fórmula básica "
+         "es <strong>tasa de churn = clientes perdidos en el período ÷ clientes al inicio del período</strong>. "
+         "<a href=\"#calculator\">Prueba la calculadora</a>."),
+    SECTIONS=[
+        (None,
+         "<p>Toda empresa pierde clientes. El churn mide a qué velocidad. Es uno de los números que más directamente mueve los "
+         "ingresos y la utilidad, porque conservar un cliente suele costar menos que conseguir uno nuevo, y cada cliente que se va "
+         "se lleva sus ingresos futuros.</p>"),
+        ("Cómo calcular la tasa de churn",
+         "<p><strong>Tasa de churn = clientes perdidos durante el período ÷ clientes al inicio del período.</strong></p>"
+         "<p>Ejemplo: empiezas el mes con 1.000 clientes y se van 50. La tasa de churn mensual es 50 ÷ 1.000 = 5 %. No sumes al "
+         "denominador los clientes que llegaron durante el mes: no estaban para perderse.</p>"
+         "<ul><li><strong>Tasa de retención</strong> = 1 − tasa de churn. Aquí, 95 %.</li>"
+         "<li><strong>Churn anual a partir del mensual</strong> = 1 − (1 − churn mensual)<sup>12</sup>. Un 5 % mensual es cerca "
+         "de 46 % al año, no 60 %: no basta con multiplicar por doce.</li>"
+         "<li><strong>Vida media del cliente</strong> ≈ 1 ÷ tasa de churn. Con 5 % mensual, unos 20 meses.</li></ul>"),
+        ("Tipos de churn",
+         "<ul><li><strong>Churn voluntario:</strong> el cliente decide irse, por precio, servicio o una mejor oferta.</li>"
+         "<li><strong>Churn involuntario:</strong> la relación termina sin una decisión, por ejemplo un pago fallido o una póliza "
+         "que caduca.</li>"
+         "<li><strong>Churn de clientes vs churn de ingresos:</strong> perder diez clientes pequeños no es lo mismo que perder uno "
+         "grande. El churn de ingresos mide la proporción de ingresos recurrentes perdidos.</li>"
+         "<li><strong>Churn silencioso:</strong> en banca y retail el cliente muchas veces no cierra nada; solo deja de usar la "
+         "tarjeta o la cuenta. Define el churn como inactividad en una ventana fija, por ejemplo sin transacciones en 90 días.</li></ul>"),
+        ("Por qué importa el churn",
+         "<p>El churn define cuánto tiempo se queda un cliente y, por lo tanto, su <strong>valor de vida (CLTV)</strong>. Bajar el "
+         "churn mensual de 5 % a 4 % alarga la vida media de unos 20 a 25 meses: una cuarta parte más de ingresos de los mismos "
+         "clientes, sin costo adicional de captación. Por eso las aseguradoras miran la caducidad de pólizas, los bancos la fuga de "
+         "cuentas y tarjetas, y las telcos la portabilidad con tanta atención.</p>"),
+        ("Cómo predecir el churn",
+         "<p>La tasa de churn dice cuántos se van; un modelo de churn dice <strong>quién</strong> está por irse, con tiempo para "
+         "actuar. Aprende de clientes que se fueron y que se quedaron, con señales como la caída del uso, los reclamos, los atrasos "
+         "de pago, el fin de contrato y los cambios de precio, y le asigna a cada cliente una probabilidad de irse.</p>"
+         "<p>El método paso a paso, con datos, métricas y cómo dirigir las ofertas de retención, está en nuestra guía "
+         "<a href=\"como-predecir-churn-banca-seguros-telco.html\">cómo predecir la fuga de clientes en banca, seguros y telco</a>.</p>"),
+        ("Cómo reducir el churn sin desperdiciar ofertas",
+         "<p>Llamar a todos los clientes en riesgo es caro, y algunos se habrían quedado igual. Dirige la retención a los clientes "
+         "donde una oferta tiene más probabilidad de cambiar el resultado y donde su valor supera el costo de la oferta. Mide el "
+         "resultado contra un grupo de control que no recibe oferta.</p>"),
+        ("Cómo se hace en Thorcast",
+         "<p>En Thorcast, NORA prepara los datos de clientes a partir de instrucciones en lenguaje natural y MJÖ entrena y compara "
+         "modelos de churn. La capa de decisión <strong>Churn y fuga</strong> convierte el score en un plan de retención: ingresas "
+         "el costo de la oferta, el costo de contacto, la tasa de éxito esperada y un retorno mínimo, y ves a cuántos clientes "
+         "contactar y el resultado neto en cada punto de corte. Los datos sensibles pueden quedarse en tu propia infraestructura.</p>"),
+    ],
+    FAQ=[
+        ("¿Qué significa churn?",
+         "Churn es cuando un cliente deja de hacer negocios con una empresa: cancela una suscripción o una póliza, cierra una "
+         "cuenta, se cambia de proveedor o deja de comprar. La tasa de churn es la proporción de clientes perdidos en un período."),
+        ("¿Cuál es la fórmula de la tasa de churn?",
+         "Tasa de churn = clientes perdidos durante el período ÷ clientes al inicio del período. Con 1.000 clientes al inicio del "
+         "mes y 50 perdidos, la tasa de churn mensual es 5 %."),
+        ("¿Cómo se convierte el churn mensual en anual?",
+         "Churn anual = 1 − (1 − churn mensual)^12. Un churn mensual de 5 % equivale a cerca de 46 % al año, no 60 %, porque cada "
+         "mes se aplica sobre los clientes que quedan."),
+        ("¿Qué diferencia hay entre tasa de churn y tasa de retención?",
+         "Suman 100 %. Si la tasa de churn es 5 % en un período, la tasa de retención es 95 %."),
+        ("¿Cómo se predice qué clientes se van a ir?",
+         "Con un modelo de predicción de churn entrenado con clientes que se fueron y que se quedaron. Asigna a cada cliente actual "
+         "una probabilidad de irse, para que la retención llegue a los que están en riesgo mientras aún hay tiempo."),
+    ],
+    MORE=[
+        ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"),
+        ("modelo-churn-fuga-clientes.html", "Modelo de churn y fuga de clientes"),
+        ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar"),
+        ("tutorials-es.html", "Tutoriales en video"),
+    ],
+)

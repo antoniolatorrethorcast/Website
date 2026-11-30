@@ -366,3 +366,84 @@ COLLECT = dict(
         ("tutorials-pt.html", "Tutoriais em vídeo"),
     ],
 )
+
+CHURNWHAT = dict(
+    FILE="o-que-e-churn.html",
+    TITLE="O que é churn: fórmula da taxa de churn, calculadora e como prever",
+    DESC=("O que significa churn, como calcular a taxa de churn (com calculadora gratuita), churn mensal vs anual, churn de "
+          "clientes vs de receita, e como bancos, seguradoras e telcos preveem e reduzem o churn."),
+    H1="O que é churn: taxa de churn, fórmula e como prever",
+    TAG="GUIA",
+    META="Thorcast.AI · Atualizado em 30 de novembro de 2026 · 7 min de leitura",
+    MODIFIED="2026-11-30",
+    CRUMB="O que é churn",
+    ABOUT="Churn de clientes e taxa de churn",
+    CALC="churn",
+    DEF=("<strong>Churn</strong> é a proporção de clientes que deixa de fazer negócios com você em um período: cancela uma apólice, "
+         "encerra uma conta, troca de operadora ou simplesmente para de comprar. A fórmula básica é <strong>taxa de churn = "
+         "clientes perdidos no período ÷ clientes no início do período</strong>. <a href=\"#calculator\">Teste a calculadora</a>."),
+    SECTIONS=[
+        (None,
+         "<p>Toda empresa perde clientes. O churn mede em que velocidade. É um dos números que mais diretamente move a receita e o "
+         "lucro, porque manter um cliente costuma custar menos do que conquistar um novo, e cada cliente que sai leva junto a sua "
+         "receita futura.</p>"),
+        ("Como calcular a taxa de churn",
+         "<p><strong>Taxa de churn = clientes perdidos durante o período ÷ clientes no início do período.</strong></p>"
+         "<p>Exemplo: você começa o mês com 1.000 clientes e 50 saem. A taxa de churn mensal é 50 ÷ 1.000 = 5%. Não some ao "
+         "denominador os clientes que entraram durante o mês: eles não estavam lá para serem perdidos.</p>"
+         "<ul><li><strong>Taxa de retenção</strong> = 1 − taxa de churn. Aqui, 95%.</li>"
+         "<li><strong>Churn anual a partir do mensal</strong> = 1 − (1 − churn mensal)<sup>12</sup>. Um churn de 5% ao mês dá "
+         "cerca de 46% ao ano, não 60%: não basta multiplicar por doze.</li>"
+         "<li><strong>Tempo médio de vida do cliente</strong> ≈ 1 ÷ taxa de churn. Com 5% ao mês, cerca de 20 meses.</li></ul>"),
+        ("Tipos de churn",
+         "<ul><li><strong>Churn voluntário:</strong> o cliente decide sair, por preço, atendimento ou uma oferta melhor.</li>"
+         "<li><strong>Churn involuntário:</strong> a relação termina sem uma decisão, por exemplo um pagamento recusado ou uma "
+         "apólice que caduca.</li>"
+         "<li><strong>Churn de clientes vs churn de receita:</strong> perder dez clientes pequenos não é o mesmo que perder um "
+         "grande. O churn de receita mede a proporção de receita recorrente perdida.</li>"
+         "<li><strong>Churn silencioso:</strong> em bancos e varejo o cliente muitas vezes não encerra nada; só para de usar o "
+         "cartão ou a conta. Defina o churn como inatividade em uma janela fixa, por exemplo sem transações em 90 dias.</li></ul>"),
+        ("Por que o churn importa",
+         "<p>O churn define quanto tempo um cliente fica e, portanto, o seu <strong>valor de vida (CLTV)</strong>. Reduzir o churn "
+         "mensal de 5% para 4% aumenta o tempo médio de vida de cerca de 20 para 25 meses: um quarto a mais de receita dos mesmos "
+         "clientes, sem custo adicional de aquisição. Por isso as seguradoras acompanham a caducidade de apólices, os bancos a "
+         "evasão de contas e cartões, e as telcos a portabilidade com tanta atenção.</p>"),
+        ("Como prever o churn",
+         "<p>A taxa de churn diz quantos saem; um modelo de churn diz <strong>quem</strong> está prestes a sair, com tempo para agir. "
+         "Ele aprende com clientes que saíram e que ficaram, usando sinais como queda de uso, reclamações, atrasos de pagamento, "
+         "fim de contrato e mudanças de preço, e atribui a cada cliente uma probabilidade de sair.</p>"
+         "<p>O método passo a passo, com dados, métricas e como direcionar as ofertas de retenção, está no nosso guia "
+         "<a href=\"como-prever-churn-bancos-seguros-telecom.html\">como prever o churn de clientes em bancos, seguros e telecom</a>.</p>"),
+        ("Como reduzir o churn sem desperdiçar ofertas",
+         "<p>Ligar para todos os clientes em risco é caro, e alguns ficariam de qualquer forma. Direcione a retenção aos clientes "
+         "onde uma oferta tem mais chance de mudar o resultado e onde o valor deles supera o custo da oferta. Meça o resultado "
+         "contra um grupo de controle que não recebe oferta.</p>"),
+        ("Como funciona na Thorcast",
+         "<p>Na Thorcast, a NORA prepara os dados de clientes a partir de instruções em linguagem natural e o MJÖ treina e compara "
+         "modelos de churn. A camada de decisão <strong>Churn e evasão</strong> transforma o score em um plano de retenção: você "
+         "informa o custo da oferta, o custo de contato, a taxa de sucesso esperada e um retorno mínimo, e vê quantos clientes "
+         "contatar e o resultado líquido em cada ponto de corte. Os dados sensíveis podem ficar na sua própria infraestrutura.</p>"),
+    ],
+    FAQ=[
+        ("O que significa churn?",
+         "Churn é quando um cliente deixa de fazer negócios com uma empresa: cancela uma assinatura ou apólice, encerra uma conta, "
+         "troca de fornecedor ou para de comprar. A taxa de churn é a proporção de clientes perdidos em um período."),
+        ("Qual é a fórmula da taxa de churn?",
+         "Taxa de churn = clientes perdidos durante o período ÷ clientes no início do período. Com 1.000 clientes no início do mês "
+         "e 50 perdidos, a taxa de churn mensal é 5%."),
+        ("Como converter o churn mensal em anual?",
+         "Churn anual = 1 − (1 − churn mensal)^12. Um churn mensal de 5% equivale a cerca de 46% ao ano, não 60%, porque cada mês "
+         "se aplica sobre os clientes que restam."),
+        ("Qual a diferença entre taxa de churn e taxa de retenção?",
+         "Elas somam 100%. Se a taxa de churn é 5% em um período, a taxa de retenção é 95%."),
+        ("Como prever quais clientes vão sair?",
+         "Com um modelo de previsão de churn treinado com clientes que saíram e que ficaram. Ele atribui a cada cliente atual uma "
+         "probabilidade de sair, para que a retenção chegue aos que estão em risco enquanto ainda há tempo."),
+    ],
+    MORE=[
+        ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"),
+        ("modelo-de-churn-clientes.html", "Modelo de churn de clientes"),
+        ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar"),
+        ("tutorials-pt.html", "Tutoriais em vídeo"),
+    ],
+)
