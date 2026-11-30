@@ -1355,6 +1355,7 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 700px) { .paper-downloads { grid-template-columns: 1fr; } .nav { padding: 0 20px; } .nav-logo { width: 140px; } .nav-links { gap: 0; } .nav-links a { display: none; } .nav-cta { padding: 9px 12px; font-size: 10px; } }
 @media (max-width: 900px) { #article-hero { padding: 60px 32px 40px; } .article-title { font-size: 36px; } #article-body { padding: 60px 32px 80px; } }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Reject inference in credit scoring, in 1 minute", "description": "1-minute tutorial: how reject inference works in Thorcast. Figures from a demo dataset.", "thumbnailUrl": "https://thorcast.ai/assets/videos/reject-inference.en.jpg", "uploadDate": "2026-11-30T12:00:00-03:00", "duration": "PT1M10S", "contentUrl": "https://thorcast.ai/assets/videos/reject-inference.en.mp4", "embedUrl": "https://www.youtube.com/embed/YgE1gA7uiIw", "inLanguage": "en"}</script>
 </head>
 <body>
 <nav class="nav">
@@ -1377,6 +1378,7 @@ a { text-decoration: none; color: inherit; }
 <section id="article-body">
 <div class="article-body">
 <p>Every application scorecard is trained on a biased sample. To learn who pays back, a model needs outcomes, and a lender only observes outcomes for the applicants it approved. The people it rejected never got a loan, so they never had the chance to pay or default. The training data is whatever the previous credit policy let through.</p>
+<figure style="margin:8px 0 36px"><video controls preload="none" playsinline poster="assets/videos/reject-inference.en.jpg" src="assets/videos/reject-inference.en.mp4" aria-label="Reject inference in credit scoring, in 1 minute" style="width:100%;border-radius:14px;border:1px solid var(--border-dark);background:#000"></video><figcaption class="src" style="margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-gray)">1-minute tutorial: how reject inference works in Thorcast. Figures from a demo dataset. <a href="https://youtu.be/YgE1gA7uiIw" style="color:var(--accent-blue)">YouTube ↗</a></figcaption></figure>
 <p>That would not matter if the new model were only ever applied to the same kind of applicant. It is not. A scorecard scores everyone who applies — the full through-the-door population — including the profiles the old policy filtered out. And the decisions that move the business happen exactly there: around the cutoff, and in the segments you are considering approving for the first time.</p>
 <p><strong>Reject inference</strong> is the set of techniques that tries to correct this selection bias by estimating how the rejected applicants would have performed, and adding them to the training data.</p>
 
