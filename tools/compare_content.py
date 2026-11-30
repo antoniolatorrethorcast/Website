@@ -27,21 +27,27 @@ UI = {
                meta="Thorcast.AI · Atualizado em novembro de 2026", locale="pt_BR"),
 }
 
-# When to choose Thorcast.AI: the four reasons common to every comparison (user's wording, 2026-11-30)
+# When to choose Thorcast.AI: reasons common to every comparison (user's wording, 2026-11-30; ease of use and best models in least time added 2026-11-30)
 WHY = {
     "en": [
+        "<strong>When you want the easiest platform to use.</strong> Thorcast.AI is designed to be the easiest and most intuitive AutoML and business analytics platform: no training is needed, because AI guides, explains and supervises every step of the journey.",
+        "<strong>When you want the best models in the shortest time.</strong> The whole workflow is automated, from data preparation and enrichment to modeling, decisioning and deployment, and Thorcast's own data sources lift model quality: across 68 models in 12 countries, enrichment raised Gini by a median of 35%.",
         "<strong>When time matters.</strong> Data preparation, enrichment, modeling, decisioning and deployment happen in one place, with AI agents assisting every step, so a new model takes hours rather than months.",
         "<strong>When a miscalibrated model can seriously hurt business results.</strong> If a model that drifts or loses calibration can cost you approvals, losses or revenue, Thorcast lets you spot it, rebuild it and compare a challenger quickly, seeing the economic impact at every cutoff before anything changes in production.",
         "<strong>When analytics need fast answers.</strong> Business analysts and data scientists ask in plain language and the agents do the technical work, so new questions are answered in the same day instead of waiting in a queue.",
         "<strong>When you want higher predictive power.</strong> AI in the development process, plus Thorcast's proprietary alternative data built in from an address, email or phone, lifts the predictive power of your models without buying and integrating a new provider.",
     ],
     "es": [
+        "<strong>Cuando quieres la plataforma más fácil de usar.</strong> Thorcast.AI está diseñada para ser la plataforma de AutoML y business analytics más fácil e intuitiva: no necesitas capacitación, porque la IA te guía, te explica y supervisa cada paso, de principio a fin.",
+        "<strong>Cuando quieres los mejores modelos en el menor tiempo.</strong> Todo el flujo está automatizado, desde la preparación y el enriquecimiento de los datos hasta el modelamiento, la decisión y el despliegue, y las fuentes de datos propias de Thorcast suben la calidad de los modelos: en 68 modelos de 12 países, el enriquecimiento subió el Gini en una mediana de 35 %.",
         "<strong>Cuando el tiempo importa.</strong> Preparar los datos, enriquecerlos, modelar, decidir y desplegar ocurre en un mismo lugar, con agentes de IA que te asisten en cada paso, así que un modelo nuevo toma horas y no meses.",
         "<strong>Cuando un modelo descalibrado puede afectar considerablemente el resultado del negocio.</strong> Si un modelo que se desvía o pierde calibración puede costarte aprobación, pérdidas o ingresos, Thorcast te permite detectarlo, reconstruirlo y comparar un desafiante rápido, viendo el impacto económico en cada punto de corte antes de cambiar nada en producción.",
         "<strong>Cuando la analítica necesita tiempos de respuesta rápidos.</strong> Analistas de negocio y data scientists preguntan en lenguaje natural y los agentes hacen el trabajo técnico, así que las preguntas nuevas se responden en el día en vez de esperar en una cola.",
         "<strong>Cuando quieres un poder predictivo superior.</strong> La IA en el proceso de desarrollo, más los datos alternativos propios de Thorcast, incluidos a partir de una dirección, un email o un teléfono, suben el poder predictivo de tus modelos sin comprar ni integrar un proveedor nuevo.",
     ],
     "pt": [
+        "<strong>Quando você quer a plataforma mais fácil de usar.</strong> A Thorcast.AI foi pensada para ser a plataforma de AutoML e business analytics mais fácil e intuitiva: não é preciso treinamento, porque a IA guia, explica e supervisiona cada etapa, do início ao fim.",
+        "<strong>Quando você quer os melhores modelos no menor tempo.</strong> Todo o fluxo é automatizado, da preparação e do enriquecimento dos dados à modelagem, à decisão e à implantação, e as fontes de dados próprias da Thorcast elevam a qualidade dos modelos: em 68 modelos de 12 países, o enriquecimento elevou o Gini em uma mediana de 35%.",
         "<strong>Quando o tempo importa.</strong> Preparar os dados, enriquecê-los, modelar, decidir e implantar acontece em um só lugar, com agentes de IA que apoiam cada etapa, então um modelo novo leva horas e não meses.",
         "<strong>Quando um modelo descalibrado pode afetar consideravelmente o resultado do negócio.</strong> Se um modelo que se desvia ou perde calibração pode custar aprovação, perdas ou receita, a Thorcast permite detectá-lo, reconstruí-lo e comparar um desafiante rapidamente, vendo o impacto econômico em cada ponto de corte antes de mudar qualquer coisa em produção.",
         "<strong>Quando a análise precisa de tempos de resposta rápidos.</strong> Analistas de negócio e cientistas de dados perguntam em linguagem natural e os agentes fazem o trabalho técnico, então as perguntas novas são respondidas no mesmo dia em vez de esperar em uma fila.",
