@@ -359,6 +359,7 @@ COLLECT = dict(
          "regularização, roll rates e custo por conta recuperada entre a estratégia nova e a atual."),
     ],
     MORE=[
+        ("o-que-e-inadimplencia.html", "O que é inadimplência: taxa de inadimplência e calculadora"),
         ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"),
         ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"),
         ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes"),
@@ -445,5 +446,100 @@ CHURNWHAT = dict(
         ("modelo-de-churn-clientes.html", "Modelo de churn de clientes"),
         ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar"),
         ("tutorials-pt.html", "Tutoriais em vídeo"),
+    ],
+)
+
+DELINQ = dict(
+    FILE="o-que-e-inadimplencia.html",
+    TITLE="O que é inadimplência: fórmula da taxa de inadimplência, calculadora e como prever",
+    DESC=("O que é inadimplência para quem concede crédito, como calcular a taxa de inadimplência e a carteira vencida (com "
+          "calculadora gratuita), faixas de dias de atraso, roll rates e como prever e reduzir com IA."),
+    H1="O que é inadimplência: taxa de inadimplência, fórmula e como prever",
+    TAG="GUIA",
+    META="Thorcast.AI · Atualizado em 30 de novembro de 2026 · 7 min de leitura",
+    MODIFIED="2026-11-30",
+    CRUMB="O que é inadimplência",
+    ABOUT="Inadimplência de carteira e taxa de inadimplência",
+    CALC="delinq",
+    DEF=("<strong>Inadimplência</strong> é o atraso no pagamento de um crédito depois da data de vencimento. Para quem concede "
+         "crédito, a <strong>taxa de inadimplência</strong> é a proporção da carteira que está em atraso: <strong>taxa de "
+         "inadimplência = saldo em atraso ÷ saldo total da carteira</strong>, medida normalmente a 30 e a 90 dias de atraso. "
+         "<a href=\"#calculator\">Teste a calculadora</a>."),
+    SECTIONS=[
+        (None,
+         "<p>Toda instituição que concede crédito convive com pagamentos atrasados. A inadimplência mede quanto da carteira está "
+         "atrasado e há quanto tempo. É o primeiro sinal visível das perdas de crédito: um empréstimo com 90 dias de atraso hoje "
+         "é, muito provavelmente, a baixa para prejuízo de amanhã. Este guia olha a inadimplência do lado de quem empresta: como "
+         "medir, interpretar e prever.</p>"),
+        ("Como calcular a taxa de inadimplência",
+         "<p><strong>Taxa de inadimplência = saldo dos créditos em atraso ÷ saldo total da carteira.</strong></p>"
+         "<p>Exemplo: uma carteira de 10.000.000 tem 600.000 em créditos com 30 dias ou mais de atraso. A inadimplência acima de "
+         "30 dias é 600.000 ÷ 10.000.000 = 6%. Se 350.000 disso tem 90 dias ou mais de atraso, a inadimplência acima de 90 dias "
+         "é 3,5%.</p>"
+         "<ul><li><strong>Por saldo ou por número de contratos:</strong> o saldo mostra o dinheiro em risco; o número mostra "
+         "quantos clientes estão com problemas. Reporte os dois.</li>"
+         "<li><strong>Atraso acima de 30 dias:</strong> um sinal precoce. Muitos desses créditos voltam a ficar em dia.</li>"
+         "<li><strong>Atraso acima de 90 dias (carteira vencida, NPL):</strong> o indicador mais usado no mercado. Poucos desses "
+         "créditos voltam ao normal, por isso eles movem as provisões e as perdas.</li>"
+         "<li><strong>Perda esperada do atraso acima de 90 dias</strong> ≈ saldo com 90 dias ou mais × (1 − taxa de recuperação "
+         "esperada).</li></ul>"),
+        ("Faixas de dias de atraso e roll rates",
+         "<p>Os créditos em atraso são agrupados por <strong>dias de atraso</strong>: em dia, 1–29, 30–59, 60–89 e 90 ou mais. O "
+         "<strong>roll rate</strong> é a proporção de créditos que passa de uma faixa para a seguinte em um mês, por exemplo de "
+         "30–59 para 60–89. A <strong>taxa de cura</strong> é a proporção que paga e volta a ficar em dia.</p>"
+         "<p>Os roll rates mostram onde agir: se a maioria dos créditos que chegam a 60 dias termina acima de 90, a cobrança "
+         "precisa começar antes.</p>"),
+        ("Inadimplência vs default",
+         "<ul><li><strong>Inadimplência</strong> começa no dia seguinte a um pagamento não feito. Pode ser passageira.</li>"
+         "<li><strong>Default</strong> é a definição que a instituição usa para considerar um crédito ruim, muitas vezes 90 dias "
+         "de atraso. É o que os modelos de credit scoring preveem.</li>"
+         "<li><strong>Baixa para prejuízo</strong> é o passo contábil de reconhecer o crédito como perda.</li></ul>"),
+        ("Leia a inadimplência por safra, não só no total",
+         "<p>Uma taxa total mistura créditos antigos e novos. Quando a carteira cresce rápido, os créditos novos, que ainda não "
+         "tiveram tempo de atrasar, fazem a taxa parecer melhor do que é. A <strong>análise de safras (vintage)</strong> agrupa os "
+         "créditos por mês de concessão e compara o atraso na mesma idade, assim você vê se as aprovações recentes são melhores "
+         "ou piores.</p>"),
+        ("Como prever a inadimplência",
+         "<p>Há dois momentos para prever:</p>"
+         "<ul><li><strong>Na concessão:</strong> um modelo de credit scoring estima a probabilidade de default de cada proponente, "
+         "e o <a href=\"otimizacao-ponto-de-corte-credito.html\">ponto de corte</a> decide quanto risco aceitar. A "
+         "<a href=\"analise-inferencia-de-rejeitados.html\">inferência de rejeitados</a> corrige o viés de treinar só com "
+         "créditos aprovados.</li>"
+         "<li><strong>Durante a vida do crédito:</strong> um modelo de comportamento usa o histórico de pagamentos, o uso do "
+         "limite e outros sinais para apontar os clientes com mais chance de atrasar nos próximos meses, antes do primeiro "
+         "pagamento perdido.</li></ul>"),
+        ("Como reduzir a inadimplência",
+         "<p>Aprove com um modelo calibrado e um ponto de corte explícito, contate cedo os clientes com mais chance de passar para "
+         "a faixa seguinte e ordene a cobrança por <a href=\"modelo-de-cobranca-propensao-a-pagar.html\">propensão a pagar</a>, "
+         "para que cada contato vá onde muda o resultado. Meça sempre contra um grupo de controle.</p>"),
+        ("Como funciona na Thorcast",
+         "<p>Na Thorcast, a NORA prepara os dados da carteira a partir de instruções em linguagem natural e o MJÖ treina e compara "
+         "modelos de credit scoring, de comportamento e de cobrança. As camadas de decisão transformam os scores em um ponto de "
+         "corte ou em um plano de contato, e os dados alternativos podem melhorar a previsão para clientes com pouco histórico de "
+         "crédito. Os dados sensíveis podem ficar na sua própria infraestrutura.</p>"),
+    ],
+    FAQ=[
+        ("O que é inadimplência?",
+         "É o atraso no pagamento de um crédito depois da data de vencimento. Dura até que o valor em atraso seja pago. A taxa de "
+         "inadimplência é a proporção da carteira que está em atraso."),
+        ("Qual é a fórmula da taxa de inadimplência?",
+         "Taxa de inadimplência = saldo dos créditos em atraso ÷ saldo total da carteira. Com uma carteira de 10.000.000 e 600.000 "
+         "com 30 dias ou mais de atraso, a inadimplência acima de 30 dias é 6%."),
+        ("Qual a diferença entre inadimplência acima de 30 e acima de 90 dias?",
+         "Acima de 30 dias conta os créditos com pelo menos 30 dias de atraso e é um sinal precoce; muitos voltam a ficar em dia. "
+         "Acima de 90 dias conta os créditos com pelo menos 90 dias de atraso, normalmente tratados como carteira vencida, e fica "
+         "mais perto da perda final."),
+        ("Qual a diferença entre inadimplência e default?",
+         "A inadimplência começa com qualquer pagamento não feito. O default é o ponto em que a instituição considera o crédito "
+         "ruim, muitas vezes aos 90 dias de atraso."),
+        ("Como prever a inadimplência?",
+         "Com um modelo de credit scoring na concessão e um modelo de comportamento durante a vida do crédito. Os dois estimam a "
+         "probabilidade de atraso de cada cliente, para ajustar as aprovações e contatar a tempo."),
+    ],
+    MORE=[
+        ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar"),
+        ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte de crédito"),
+        ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados"),
+        ("credit-scoring-com-ia.html", "Credit scoring com IA"),
     ],
 )

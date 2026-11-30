@@ -365,6 +365,7 @@ COLLECT = dict(
          "regularización, roll rates y costo por cuenta recuperada entre la estrategia nueva y la actual."),
     ],
     MORE=[
+        ("que-es-la-morosidad.html", "Qué es la morosidad: índice de morosidad y calculadora"),
         ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"),
         ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"),
         ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes"),
@@ -452,5 +453,97 @@ CHURNWHAT = dict(
         ("modelo-churn-fuga-clientes.html", "Modelo de churn y fuga de clientes"),
         ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar"),
         ("tutorials-es.html", "Tutoriales en video"),
+    ],
+)
+
+DELINQ = dict(
+    FILE="que-es-la-morosidad.html",
+    TITLE="Qué es la morosidad: fórmula del índice de morosidad, calculadora y cómo predecirla",
+    DESC=("Qué es la morosidad para una entidad que presta, cómo calcular el índice de morosidad y la cartera vencida (con "
+          "calculadora gratuita), tramos de días de atraso, roll rates y cómo predecirla y reducirla con IA."),
+    H1="Qué es la morosidad: índice de morosidad, fórmula y cómo predecirla",
+    TAG="GUÍA",
+    META="Thorcast.AI · Actualizado el 30 de noviembre de 2026 · 7 min de lectura",
+    MODIFIED="2026-11-30",
+    CRUMB="Qué es la morosidad",
+    ABOUT="Morosidad de cartera e índice de morosidad",
+    CALC="delinq",
+    DEF=("La <strong>morosidad</strong> es el atraso en el pago de un crédito después de su fecha de vencimiento. Para quien "
+         "presta, el <strong>índice de morosidad</strong> es la proporción de la cartera que está atrasada: <strong>índice de "
+         "morosidad = saldo en mora ÷ saldo total de la cartera</strong>, medido normalmente a 30 y a 90 días de atraso. "
+         "<a href=\"#calculator\">Prueba la calculadora</a>."),
+    SECTIONS=[
+        (None,
+         "<p>Toda entidad que presta convive con pagos atrasados. La morosidad mide cuánto de la cartera está atrasado y cuánto. "
+         "Es la primera señal visible de las pérdidas de crédito: un préstamo con 90 días de atraso hoy es muy probablemente el "
+         "castigo de mañana. Esta guía mira la morosidad desde el lado de quien presta: cómo medirla, leerla y predecirla.</p>"),
+        ("Cómo calcular el índice de morosidad",
+         "<p><strong>Índice de morosidad = saldo de créditos atrasados ÷ saldo total de la cartera.</strong></p>"
+         "<p>Ejemplo: una cartera de 10.000.000 tiene 600.000 en créditos con 30 días o más de atraso. La morosidad a 30 días es "
+         "600.000 ÷ 10.000.000 = 6 %. Si 350.000 de eso tiene 90 días o más de atraso, la morosidad a 90 días es 3,5 %.</p>"
+         "<ul><li><strong>Por saldo o por número de créditos:</strong> el saldo muestra el dinero en riesgo; el número muestra "
+         "cuántos clientes tienen problemas. Reporta ambos.</li>"
+         "<li><strong>Mora de 30 días o más:</strong> una señal temprana. Muchos de estos créditos se normalizan.</li>"
+         "<li><strong>Mora de 90 días o más (cartera vencida o deteriorada):</strong> el indicador más usado en el mercado. Pocos "
+         "de estos créditos vuelven a estar al día, así que mueven las provisiones y las pérdidas.</li>"
+         "<li><strong>Pérdida esperada de la mora a 90 días</strong> ≈ saldo con 90 días o más × (1 − tasa de recupero esperada).</li></ul>"),
+        ("Tramos de días de atraso y roll rates",
+         "<p>Los créditos atrasados se agrupan por <strong>días de atraso</strong>: al día, 1–29, 30–59, 60–89 y 90 o más. El "
+         "<strong>roll rate</strong> es la proporción de créditos que pasa de un tramo al siguiente en un mes, por ejemplo de 30–59 "
+         "a 60–89. La <strong>tasa de cura</strong> es la proporción que paga y vuelve a estar al día.</p>"
+         "<p>Los roll rates dicen dónde actuar: si la mayoría de los créditos que llegan a 60 días termina en 90 o más, la "
+         "cobranza tiene que empezar antes.</p>"),
+        ("Morosidad vs incumplimiento (default)",
+         "<ul><li><strong>Morosidad</strong> empieza el día siguiente a un pago no hecho. Puede ser pasajera.</li>"
+         "<li><strong>Incumplimiento (default)</strong> es la definición que usa la entidad para considerar malo un crédito, muy "
+         "a menudo 90 días de atraso. Es lo que predicen los modelos de scoring.</li>"
+         "<li><strong>Castigo</strong> es el paso contable de reconocer el crédito como pérdida.</li></ul>"),
+        ("Lee la morosidad por cosecha, no solo en total",
+         "<p>Un índice total mezcla créditos antiguos y nuevos. Cuando la cartera crece rápido, los créditos nuevos, que aún no "
+         "tuvieron tiempo de atrasarse, hacen que el índice se vea mejor de lo que es. El <strong>análisis de cosechas "
+         "(vintage)</strong> agrupa los créditos por mes de otorgamiento y compara su mora a la misma edad, así ves si las "
+         "aprobaciones recientes son mejores o peores.</p>"),
+        ("Cómo predecir la morosidad",
+         "<p>Hay dos momentos para predecirla:</p>"
+         "<ul><li><strong>En el otorgamiento:</strong> un modelo de scoring estima la probabilidad de incumplimiento de cada "
+         "solicitante, y el <a href=\"optimizacion-punto-de-corte-credito.html\">punto de corte</a> decide cuánto riesgo aceptar. "
+         "La <a href=\"analisis-inferencia-de-rechazados.html\">inferencia de rechazados</a> corrige el sesgo de entrenar solo con "
+         "créditos aprobados.</li>"
+         "<li><strong>Durante la vida del crédito:</strong> un modelo de comportamiento usa el historial de pagos, el uso del cupo "
+         "y otras señales para marcar a los clientes con más probabilidad de atrasarse en los próximos meses, antes del primer "
+         "pago no hecho.</li></ul>"),
+        ("Cómo reducir la morosidad",
+         "<p>Aprueba con un modelo calibrado y un punto de corte explícito, contacta temprano a los clientes con más probabilidad "
+         "de pasar al siguiente tramo y ordena la cobranza por <a href=\"modelo-de-cobranza-propension-a-pagar.html\">propensión a "
+         "pagar</a>, para que cada contacto vaya donde cambia el resultado. Mide siempre contra un grupo de control.</p>"),
+        ("Cómo se hace en Thorcast",
+         "<p>En Thorcast, NORA prepara los datos de la cartera a partir de instrucciones en lenguaje natural y MJÖ entrena y "
+         "compara modelos de scoring, de comportamiento y de cobranza. Las capas de decisión convierten los scores en un punto de "
+         "corte o un plan de contacto, y los datos alternativos pueden mejorar la predicción en clientes con poco historial de "
+         "crédito. Los datos sensibles pueden quedarse en tu propia infraestructura.</p>"),
+    ],
+    FAQ=[
+        ("¿Qué es la morosidad?",
+         "Es el atraso en el pago de un crédito después de su fecha de vencimiento. Dura hasta que se paga lo atrasado. El índice "
+         "de morosidad es la proporción de la cartera que está atrasada."),
+        ("¿Cuál es la fórmula del índice de morosidad?",
+         "Índice de morosidad = saldo de créditos atrasados ÷ saldo total de la cartera. Con una cartera de 10.000.000 y 600.000 "
+         "con 30 días o más de atraso, la morosidad a 30 días es 6 %."),
+        ("¿Qué diferencia hay entre la mora a 30 y a 90 días?",
+         "La mora a 30 días cuenta los créditos con al menos 30 días de atraso y es una señal temprana; muchos se normalizan. La "
+         "mora a 90 días cuenta los créditos con al menos 90 días de atraso, que suelen considerarse cartera vencida, y está más "
+         "cerca de la pérdida final."),
+        ("¿Qué diferencia hay entre morosidad e incumplimiento?",
+         "La morosidad empieza con cualquier pago no hecho. El incumplimiento es el punto en que la entidad considera malo el "
+         "crédito, muy a menudo a los 90 días de atraso."),
+        ("¿Cómo se puede predecir la morosidad?",
+         "Con un modelo de scoring en el otorgamiento y un modelo de comportamiento durante la vida del crédito. Ambos estiman la "
+         "probabilidad de atraso de cada cliente, para ajustar las aprobaciones y contactar a tiempo."),
+    ],
+    MORE=[
+        ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar"),
+        ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte de crédito"),
+        ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados"),
+        ("scoring-crediticio-ia.html", "Scoring crediticio con IA"),
     ],
 )

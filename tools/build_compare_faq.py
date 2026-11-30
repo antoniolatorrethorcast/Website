@@ -102,9 +102,9 @@ for lang, fname, items, title, desc, h1, tag, crumb, other in [
         lead, tail = (a[:m.start()], a[m.end():]) if m else (a, "")
         return (f'<div class="faq-item" id="gini-uplift"><h2>{html.escape(q)}</h2><p>{html.escape(lead)}</p>'
                 f'{item[2]}<p class="src">{html.escape(tail.strip())}</p></div>')
-    hub = {"en": ("Recommended topics", [("who-is-it-for.html", "Who Thorcast.AI is for: by industry, team and region"), ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"), ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"), ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"), ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay and who to contact first"), ("what-is-churn.html", "What is churn? Churn rate formula and calculator"), ("thorcast-vs-datarobot.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas.html", "Thorcast.AI vs SAS Viya"), ("tutorials.html", "Video tutorials")]),
-           "es": ("Temas recomendados", [("para-quien-es.html", "Para quién es Thorcast.AI: por industria, equipo y región"), ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio: guía práctica"), ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"), ("que-es-churn.html", "Qué es el churn: fórmula de la tasa de churn y calculadora"), ("thorcast-vs-datarobot-es.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-es.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"), ("tutorials-es.html", "Tutoriales en video")]),
-           "pt": ("Temas recomendados", [("para-quem-e.html", "Para quem é a Thorcast.AI: por setor, equipe e região"), ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"), ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar e quem contatar primeiro"), ("o-que-e-churn.html", "O que é churn: fórmula da taxa de churn e calculadora"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("thorcast-vs-datarobot-pt.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-pt.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-pt.html", "Thorcast.AI vs SAS Viya"), ("tutorials-pt.html", "Tutoriais em vídeo")])}[lang]
+    hub = {"en": ("Recommended topics", [("who-is-it-for.html", "Who Thorcast.AI is for: by industry, team and region"), ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software: a practical guide"), ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"), ("credit-cutoff-optimization.html", "Credit cutoff optimization: how to set the score cutoff"), ("reject-inference-analysis.html", "Reject inference analysis: a step-by-step guide"), ("collections-model-propensity-to-pay.html", "Collections model: propensity to pay and who to contact first"), ("what-is-churn.html", "What is churn? Churn rate formula and calculator"), ("what-is-loan-delinquency.html", "What is loan delinquency? Delinquency rate formula and calculator"), ("thorcast-vs-datarobot.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas.html", "Thorcast.AI vs SAS Viya"), ("tutorials.html", "Video tutorials")]),
+           "es": ("Temas recomendados", [("para-quien-es.html", "Para quién es Thorcast.AI: por industria, equipo y región"), ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio: guía práctica"), ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"), ("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte en crédito"), ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"), ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"), ("que-es-churn.html", "Qué es el churn: fórmula de la tasa de churn y calculadora"), ("que-es-la-morosidad.html", "Qué es la morosidad: fórmula del índice de morosidad y calculadora"), ("thorcast-vs-datarobot-es.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-es.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"), ("tutorials-es.html", "Tutoriales en video")]),
+           "pt": ("Temas recomendados", [("para-quem-e.html", "Para quem é a Thorcast.AI: por setor, equipe e região"), ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring: guia prático"), ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"), ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"), ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"), ("modelo-de-cobranca-propensao-a-pagar.html", "Modelo de cobrança: propensão a pagar e quem contatar primeiro"), ("o-que-e-churn.html", "O que é churn: fórmula da taxa de churn e calculadora"), ("o-que-e-inadimplencia.html", "O que é inadimplência: fórmula da taxa de inadimplência e calculadora"), ("credit-scoring-com-ia.html", "Credit scoring com IA"), ("thorcast-vs-datarobot-pt.html", "Thorcast.AI vs DataRobot"), ("thorcast-vs-h2o-pt.html", "Thorcast.AI vs H2O.ai"), ("thorcast-vs-sas-pt.html", "Thorcast.AI vs SAS Viya"), ("tutorials-pt.html", "Tutoriais em vídeo")])}[lang]
     body = (f'<div class="article-footer-cta" style="margin:0 0 32px;font-style:normal"><strong>{hub[0]}</strong><ul style="margin:10px 0 0;padding-left:20px">'
             + "".join(f'<li style="margin:6px 0"><a href="{h}" style="color:var(--accent-blue);font-weight:700">{html.escape(t)}</a></li>' for h, t in hub[1]) + "</ul></div>")
     body += "".join(faq_item(it) for it in items)
@@ -317,6 +317,54 @@ _CHURN_CALC = {
                months="{n} meses",
                note="Supõe que a taxa de churn mensal fica constante. A receita perdida em 12 meses conta só os clientes perdidos neste mês."),
 }
+def _delinq_calc(lang, C):
+    """Delinquency rate calculator: 30+ and 90+ rates, early delinquency, expected loss on 90+. Runs in the browser."""
+    loc = {"en": "en-US", "es": "es-CL", "pt": "pt-BR"}[lang]
+    field = lambda k, v: (f'<label style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-size:14px;color:#b0b8c8">{_e(C[k])}'
+                          f'<input type="number" min="0" step="any" value="{v}" data-in="{k}" style="background:var(--bg-card);color:var(--text-white);'
+                          f'border:1px solid var(--border-dark);border-radius:8px;padding:10px 12px;font-size:16px;width:100%"></label>')
+    out = "".join(f'<tr><td style="width:62%">{_e(lbl)}</td><td data-o="{k}" style="font-weight:700;color:var(--text-white);white-space:nowrap"></td></tr>' for k, lbl in C["out"])
+    return (f'<h2 id="calculator">{_e(C["h"])}</h2><p>{C["intro"]}</p>'
+            '<div id="delinq-calc" style="border:1px solid var(--border-dark);border-radius:14px;padding:20px;margin:8px 0 40px;background:rgba(255,255,255,0.02)">'
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:18px">'
+            + field("total", 10000000) + field("p30", 600000) + field("p90", 350000) + field("rec", 40) + '</div>'
+            f'<div class="cmp-wrap"><table class="cmp-table" style="margin-bottom:12px"><tbody>{out}</tbody></table></div>'
+            f'<p data-o="warn" style="margin:0;color:var(--accent-blue)"></p><p class="src" style="margin:10px 0 0">{_e(C["note"])}</p></div>'
+            "<script>(function(){var r=document.getElementById('delinq-calc');if(!r)return;"
+            f"var L='{loc}',P='{"%" if lang in ("en", "pt") else " %"}',W={json.dumps(C['warn'], ensure_ascii=False)},NA='—';"
+            "function v(k){var x=parseFloat(r.querySelector('[data-in='+k+']').value);return isFinite(x)&&x>=0?x:0}"
+            "function f(n,d){return n.toLocaleString(L,{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}"
+            "function o(k,t){r.querySelector('[data-o='+k+']').textContent=t}"
+            "function run(){var t=v('total'),a=v('p30'),b=v('p90'),rc=Math.min(v('rec'),100)/100,bad=a>t||b>a;"
+            "o('warn',bad?W:'');a=Math.min(a,t);b=Math.min(b,a);var el=b*(1-rc);"
+            "o('r30',t>0?f(a/t*100,2)+P:NA);o('r90',t>0?f(b/t*100,2)+P:NA);o('early',t>0?f((a-b)/t*100,2)+P:NA);"
+            "o('el',f(Math.round(el)));o('elp',t>0?f(el/t*100,2)+P:NA)}"
+            "r.addEventListener('input',run);run()})();</script>")
+
+
+_DELINQ_CALC = {
+    "en": dict(h="Delinquency rate calculator",
+               intro="Enter the balances of your own portfolio. The results are computed in your browser; nothing is sent anywhere.",
+               total="Total portfolio balance", p30="Balance 30+ days past due", p90="Balance 90+ days past due", rec="Expected recovery on 90+ (%)",
+               out=[("r30", "30+ delinquency rate"), ("r90", "90+ delinquency rate (NPL ratio)"), ("early", "Early delinquency (30–89 days)"),
+                    ("el", "Expected loss on the 90+ balance"), ("elp", "Expected loss as a share of the portfolio")],
+               warn="Check the inputs: the 30+ balance includes the 90+ balance and cannot exceed the portfolio.",
+               note="Rates by balance. The 30+ balance includes loans 90+ days past due. Expected loss is a simple estimate: 90+ balance × (1 − recovery)."),
+    "es": dict(h="Calculadora del índice de morosidad",
+               intro="Ingresa los saldos de tu propia cartera. Los resultados se calculan en tu navegador; no se envía nada.",
+               total="Saldo total de la cartera", p30="Saldo con 30 días o más de atraso", p90="Saldo con 90 días o más de atraso", rec="Recupero esperado de la mora a 90 días (%)",
+               out=[("r30", "Morosidad a 30 días o más"), ("r90", "Morosidad a 90 días o más (cartera vencida)"), ("early", "Mora temprana (30 a 89 días)"),
+                    ("el", "Pérdida esperada de la mora a 90 días"), ("elp", "Pérdida esperada sobre la cartera")],
+               warn="Revisa los datos: el saldo con 30 días o más incluye el de 90 días o más y no puede superar la cartera.",
+               note="Índices por saldo. El saldo con 30 días o más incluye los créditos con 90 días o más. La pérdida esperada es una estimación simple: saldo a 90 días × (1 − recupero)."),
+    "pt": dict(h="Calculadora da taxa de inadimplência",
+               intro="Informe os saldos da sua própria carteira. Os resultados são calculados no seu navegador; nada é enviado.",
+               total="Saldo total da carteira", p30="Saldo com 30 dias ou mais de atraso", p90="Saldo com 90 dias ou mais de atraso", rec="Recuperação esperada acima de 90 dias (%)",
+               out=[("r30", "Inadimplência acima de 30 dias"), ("r90", "Inadimplência acima de 90 dias (carteira vencida)"), ("early", "Atraso precoce (30 a 89 dias)"),
+                    ("el", "Perda esperada do saldo acima de 90 dias"), ("elp", "Perda esperada sobre a carteira")],
+               warn="Confira os dados: o saldo acima de 30 dias inclui o de 90 dias ou mais e não pode passar da carteira.",
+               note="Taxas por saldo. O saldo acima de 30 dias inclui os créditos com 90 dias ou mais. A perda esperada é uma estimativa simples: saldo acima de 90 dias × (1 − recuperação)."),
+}
 _DEF_LABEL = {"en": "In short", "es": "En resumen", "pt": "Em resumo"}
 # Tutorial T9 (1 min) incrustado en las guías de reject inference. YouTube: canal Thorcast AI.
 _RI_VIDEO = {
@@ -342,7 +390,7 @@ def _ri_video_ld(lang):
             "uploadDate": "2026-11-30T12:00:00-03:00", "duration": v["dur"], "contentUrl": BASE + f"assets/videos/reject-inference.{lang}.mp4",
             "embedUrl": f"https://www.youtube.com/embed/{v['yt']}", "inLanguage": _LANG_ATTR[lang]}
 
-for _key in ("CUTOFF", "REJECT", "COLLECT", "CHURNWHAT"):
+for _key in ("CUTOFF", "REJECT", "COLLECT", "CHURNWHAT", "DELINQ"):
     _mods = {l: _NS(**getattr(m, _key), DATE=m.DATE) for l, m in _TOPICS.items()}
     for lang, G in _mods.items():
         _b = [(f"<h2>{_e(h)}</h2>" if h else "") + x for h, x in G.SECTIONS]
@@ -356,6 +404,9 @@ for _key in ("CUTOFF", "REJECT", "COLLECT", "CHURNWHAT"):
         if getattr(G, "CALC", None) == "churn":
             _i = next(i for i, x in enumerate(_b) if "<sup>12</sup>" in x)  # after the formula section
             _b.insert(_i + 1, _churn_calc(lang, _CHURN_CALC[lang]))
+        if getattr(G, "CALC", None) == "delinq":
+            _i = next(i for i, x in enumerate(_b) if re.search(r"10[.,]000[.,]000", x))  # after the formula section
+            _b.insert(_i + 1, _delinq_calc(lang, _DELINQ_CALC[lang]))
         if getattr(G, "VIDEO", None):
             _v = G.VIDEO
             _b.insert(2 if getattr(G, "DEF", None) else 1,
