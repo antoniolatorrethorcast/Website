@@ -1,6 +1,6 @@
 """Comparison pages in EN / ES / PT.
 Thorcast claims = what thorcast.ai publishes, plus the three reasons the user wrote on 2026-11-23
-(simplicity, decision layers, end to end). TERRA is labelled as coming soon, as on the rest of the site.
+(simplicity, decision layers, end to end). No TERRA mention (Antonio, 2026-12-09).
 Competitor claims = vendor pages verified 2026-11-23 (links in each page's sources line)."""
 
 A = lambda url, txt: f'<a href="{url}" target="_blank" rel="noopener noreferrer">{txt}</a>'
@@ -65,7 +65,7 @@ ENRICH_WHY = {
 T = {
     "en": dict(
         what="Predictive analytics platform with AI agents for credit, fraud, churn, cross-sell, pricing and geo use cases.",
-        agents="Built-in agents: <strong>NORA</strong> prepares data from plain-language instructions and <strong>MJÖ</strong> builds, compares and explains models; TERRA for geographic intelligence is coming soon. Every plan waits for your approval.",
+        agents="Built-in agents: <strong>NORA</strong> prepares data from plain-language instructions and <strong>MJÖ</strong> builds, compares and explains models. Every plan waits for your approval.",
         prep="NORA merges, cleans and engineers your tables; every step is checked by a deterministic validation engine. You get a versioned dataset, reproducible Python and a reusable Playbook.",
         automl="MJÖ plans the preprocessing, recommends variables, trains and compares several algorithms and presents the champion with Gini, KS and ROC.",
         enrich='Built in: the Data Enrichment Network adds 3,000+ data points (261 model-ready signals) from an address, email or phone. Across 68 models in 12 countries it raised Gini by a median of 35% (<a href="faq.html#gini-uplift">results by country</a>). Coverage depends on the country.',
@@ -78,7 +78,7 @@ T = {
     ),
     "es": dict(
         what="Plataforma de analítica predictiva con agentes de IA para crédito, fraude, fuga, venta cruzada, pricing y casos geográficos.",
-        agents="Agentes integrados: <strong>NORA</strong> prepara los datos a partir de instrucciones en lenguaje natural y <strong>MJÖ</strong> construye, compara y explica los modelos; TERRA, para inteligencia geográfica, llega pronto. Cada plan espera tu aprobación.",
+        agents="Agentes integrados: <strong>NORA</strong> prepara los datos a partir de instrucciones en lenguaje natural y <strong>MJÖ</strong> construye, compara y explica los modelos. Cada plan espera tu aprobación.",
         prep="NORA une, limpia y transforma tus tablas; cada paso pasa por un motor de validación determinístico. Recibes un dataset versionado, código Python reproducible y un Playbook reutilizable.",
         automl="MJÖ planifica el preprocesamiento, recomienda variables, entrena y compara varios algoritmos y presenta el campeón con Gini, KS y ROC.",
         enrich='Incluido: la Data Enrichment Network agrega más de 3.000 data points (261 señales listas para el modelo) a partir de una dirección, un email o un teléfono. En 68 modelos de 12 países subió el Gini en una mediana de 35 % (<a href="preguntas-frecuentes.html#gini-uplift">resultados por país</a>). La cobertura depende del país.',
@@ -91,7 +91,7 @@ T = {
     ),
     "pt": dict(
         what="Plataforma de análise preditiva com agentes de IA para crédito, fraude, churn, venda cruzada, pricing e casos geográficos.",
-        agents="Agentes integrados: <strong>NORA</strong> prepara os dados a partir de instruções em linguagem natural e <strong>MJÖ</strong> constrói, compara e explica os modelos; TERRA, para inteligência geográfica, chega em breve. Cada plano espera a sua aprovação.",
+        agents="Agentes integrados: <strong>NORA</strong> prepara os dados a partir de instruções em linguagem natural e <strong>MJÖ</strong> constrói, compara e explica os modelos. Cada plano espera a sua aprovação.",
         prep="A NORA une, limpa e transforma suas tabelas; cada etapa passa por um motor de validação determinístico. Você recebe um dataset versionado, código Python reprodutível e um Playbook reutilizável.",
         automl="O MJÖ planeja o pré-processamento, recomenda variáveis, treina e compara vários algoritmos e apresenta o campeão com Gini, KS e ROC.",
         enrich='Incluído: a Data Enrichment Network adiciona mais de 3.000 data points (261 sinais prontos para o modelo) a partir de um endereço, e-mail ou telefone. Em 68 modelos de 12 países, elevou o Gini em uma mediana de 35% (<a href="perguntas-frequentes.html#gini-uplift">resultados por país</a>). A cobertura depende do país.',
