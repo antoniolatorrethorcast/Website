@@ -2743,11 +2743,26 @@ section[id] { scroll-margin-top: 64px; }
 @media (max-width: 700px) { .ag-node .ag-soon { display: block; margin: 4px auto 0; font-size: 8px; padding: 1px 5px; } }
 
 </style>
+<style>@media (min-width:1201px){.nav-links .nav-yt{margin-left:-12px}}@media (min-width:1201px) and (max-width:1440px){.nav-links{gap:18px}}@media (min-width:993px) and (max-width:1200px){.nav-links .nav-yt{display:none!important}}</style>
+<style>/* Tablet: collapse the full menu into the ☰ button up to 1260px, so long ES/PT labels never push "Contact us" off screen */
+@media (min-width:993px) and (max-width:1260px){
+.nav{height:auto;min-height:60px;padding:10px 28px;flex-wrap:wrap;position:sticky}
+.nav-brand{max-width:calc(100% - 58px);gap:12px}
+.nav-toggle{display:inline-flex;margin-left:auto}
+.nav-links{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 0 6px;border-top:1px solid rgba(42,47,58,0.5);margin-top:10px}
+.nav-links.open{display:flex}
+.nav-links a,.nav-links .nav-cta{width:100%;padding:14px 0;text-align:left}
+.nav-cta{margin-top:8px;padding:14px 18px;border:none;text-align:center}
+.nav-links .lang-switch{width:fit-content;margin:10px 0 4px}
+.nav-links .nav-yt{display:inline-flex!important}
+}
+@media (max-width:1260px){
+.nav-links .nav-li{width:auto!important;align-self:flex-start;justify-content:flex-start!important;padding:10px 0!important;margin-left:0!important}
+}</style>
 <link rel="alternate" hreflang="en" href="https://thorcast.ai/about.html"/>
 <link rel="alternate" hreflang="es" href="https://thorcast.ai/about-es.html"/>
 <link rel="alternate" hreflang="pt-BR" href="https://thorcast.ai/about-pt.html"/>
 <link rel="alternate" hreflang="x-default" href="https://thorcast.ai/about.html"/>
-<style>@media (min-width:1201px){.nav-links .nav-yt{margin-left:-12px}}@media (min-width:1201px) and (max-width:1440px){.nav-links{gap:18px}}@media (min-width:993px) and (max-width:1200px){.nav-links .nav-yt{display:none!important}}</style>
 </head>
 <body>
 <!-- ============================================================
