@@ -128,8 +128,8 @@ dict(
              ("https://docs.datarobot.com/en/data/transform-data/feature-discovery/index.html", "Feature Discovery")],
     rows=["what", "agents", "prep", "automl", "enrich", "explain", "decide", "deploy", "start", "fit"],
     en=dict(
-        title="Thorcast.AI vs DataRobot: AutoML compared (2026)", h1="Thorcast.AI vs DataRobot",
-        desc="An honest comparison of Thorcast.AI and DataRobot: AI agents, data preparation, AutoML, built-in data enrichment, explainability, deployment and when to choose each.",
+        title="Thorcast.AI vs DataRobot: Features Compared (2026)", h1="Thorcast.AI vs DataRobot",
+        desc="Thorcast.AI vs DataRobot, feature by feature: AI agents, data preparation, AutoML, built-in data enrichment, explainability and deployment.",
         intro="""<p><strong>DataRobot</strong> is a broad enterprise AI platform that today positions itself around building, operating and governing AI agents, alongside its long-standing AutoML. <strong>Thorcast.AI</strong> is narrower: a predictive analytics platform for banks, insurers, telcos and retailers, where AI agents take a model from raw data to a business decision, with alternative data built in.</p>
 <p>Both run in the cloud or on your premises and both produce explainable models. The main differences are scope, who does the work, and where the extra data comes from.</p>""",
         them=dict(what="Enterprise platform to build, operate and govern AI agents and predictive models across industries.",
@@ -147,8 +147,8 @@ dict(
                      "You need SaaS, VPC or air-gapped deployment from a large vendor across many business units."],
     ),
     es=dict(
-        title="Thorcast.AI vs DataRobot: comparativa de AutoML (2026)", h1="Thorcast.AI vs DataRobot",
-        desc="Una comparativa honesta entre Thorcast.AI y DataRobot: agentes de IA, preparación de datos, AutoML, enriquecimiento de datos, explicabilidad, despliegue y cuándo elegir cada uno.",
+        title="Thorcast.AI vs DataRobot: comparativa de funciones (2026)", h1="Thorcast.AI vs DataRobot",
+        desc="Thorcast.AI vs DataRobot, función por función: agentes de IA, preparación de datos, AutoML, enriquecimiento de datos, explicabilidad y despliegue.",
         intro="""<p><strong>DataRobot</strong> es una plataforma empresarial de IA amplia que hoy se presenta en torno a construir, operar y gobernar agentes de IA, junto a su AutoML de larga trayectoria. <strong>Thorcast.AI</strong> es más específica: una plataforma de analítica predictiva para bancos, aseguradoras, telcos y retail, donde agentes de IA llevan un modelo desde los datos crudos hasta una decisión de negocio, con datos alternativos incluidos.</p>
 <p>Ambas corren en la nube o en tus instalaciones y ambas producen modelos explicables. Las diferencias principales están en el alcance, en quién hace el trabajo y en de dónde vienen los datos adicionales.</p>""",
         them=dict(what="Plataforma empresarial para construir, operar y gobernar agentes de IA y modelos predictivos en muchas industrias.",
@@ -166,8 +166,8 @@ dict(
                      "Necesitas despliegue SaaS, en VPC o sin conexión de un gran proveedor, para muchas unidades de negocio."],
     ),
     pt=dict(
-        title="Thorcast.AI vs DataRobot: comparação de AutoML (2026)", h1="Thorcast.AI vs DataRobot",
-        desc="Uma comparação honesta entre Thorcast.AI e DataRobot: agentes de IA, preparação de dados, AutoML, enriquecimento de dados, explicabilidade, implantação e quando escolher cada um.",
+        title="Thorcast.AI vs DataRobot: comparação de recursos (2026)", h1="Thorcast.AI vs DataRobot",
+        desc="Thorcast.AI vs DataRobot, recurso por recurso: agentes de IA, preparação de dados, AutoML, enriquecimento de dados, explicabilidade e implantação.",
         intro="""<p><strong>DataRobot</strong> é uma plataforma corporativa de IA ampla que hoje se posiciona em torno de construir, operar e governar agentes de IA, junto ao seu AutoML de longa trajetória. <strong>Thorcast.AI</strong> é mais específica: uma plataforma de análise preditiva para bancos, seguradoras, telcos e varejo, onde agentes de IA levam um modelo dos dados brutos até uma decisão de negócio, com dados alternativos incluídos.</p>
 <p>Ambas rodam na nuvem ou nas suas instalações e ambas produzem modelos explicáveis. As principais diferenças estão no escopo, em quem faz o trabalho e na origem dos dados adicionais.</p>""",
         them=dict(what="Plataforma corporativa para construir, operar e governar agentes de IA e modelos preditivos em vários setores.",

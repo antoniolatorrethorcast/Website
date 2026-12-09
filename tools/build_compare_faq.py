@@ -4,6 +4,7 @@ import html, json, re, sys
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from faq_content import FAQ_EN, FAQ_ES, FAQ_PT
 from compare_content import COMPARE, LANGS, UI, WHY, ENRICH_WHY, T, LABELS, FAQ, fname as cfile
+import compare_extra_content as _CX
 
 BASE = "https://thorcast.ai/"
 OG = BASE + "assets/images/og-image.png"
@@ -135,13 +136,29 @@ for c in COMPARE:
         others = "".join(f'<li><a href="{cfile(o["base"], lang)}">{html.escape(o[lang]["h1"])}</a></li>' for o in COMPARE if o is not c)
         if c["name"] in _ALT_FILES:  # link to the "Alternatives to <rival>" page
             others = f'<li><a href="{_ALT_FILES[c["name"]][lang]}">{html.escape(_ALT_H1[lang].format(n=c["name"]))}</a></li>' + others
-        body = "\n".join([L["intro"], f'<h2>{ui["glance"]}</h2>', table, choose, '<p class="src">' + sources + "</p>",
-                          f'<h2>{ui["more"]}</h2><ul>{others}<li><a href="{FAQ[lang]}">{ui["faq"]}</a></li></ul>'])
+        # Extra feature-by-feature sections and FAQ (tools/compare_extra_content.py, 2026-12-09)
+        X = _CX.EXTRA.get(c["name"], {}).get(lang)
+        parts = [L["intro"]]
+        if c["name"] in _ALT_FILES:
+            parts.append("<p>" + _CX.ALT_LINK[lang].format(f=_ALT_FILES[c["name"]][lang], n=html.escape(c["name"])) + "</p>")
+        parts += [f'<h2>{ui["glance"]}</h2>', table]
+        if X:
+            parts.append(f'<h2>{html.escape(X["sections_h"])}</h2>' + "".join(
+                f'<h3>{html.escape(h)}</h3><p>{html.escape(t)}</p><p>{html.escape(u)}</p>' for h, t, u in X["sections"]))
+        parts += [choose, '<p class="src">' + sources + "</p>"]
+        if X:
+            parts.append(f'<h2>{html.escape(X["faq_h"])}</h2>' + "".join(
+                f'<div class="faq-item"><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></div>' for q, a in X["faq"]))
+        parts.append(f'<h2>{ui["more"]}</h2><ul>{others}<li><a href="{FAQ[lang]}">{ui["faq"]}</a></li></ul>')
+        body = "\n".join(parts)
         f = cfile(c["base"], lang)
         ld = {"@type": "WebPage", "name": L["h1"], "description": L["desc"], "url": BASE + f, "inLanguage": "pt-BR" if lang == "pt" else lang,
               "dateModified": c.get("date", "2026-11-23"), "publisher": ORG,
               "about": [{"@type": "SoftwareApplication", "name": "Thorcast.AI", "applicationCategory": "BusinessApplication", "url": BASE},
                         {"@type": "SoftwareApplication", "name": c["name"], "applicationCategory": "BusinessApplication", "url": c["url"]}]}
+        if X:
+            ld = [ld, {"@type": "FAQPage", "inLanguage": "pt-BR" if lang == "pt" else lang, "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in X["faq"]]}]
         page(f, lang, L["title"], L["desc"], ui["tag"], L["h1"], ui["meta"], body, cta(lang), ld, L["h1"], alternates=alts)
 
 # ---------- "Who it's for" (EN / ES / PT)
