@@ -6,9 +6,9 @@ DATE = "2026-11-26"
 
 CUTOFF = dict(
     FILE="credit-cutoff-optimization.html",
-    TITLE="Credit Cutoff Optimization: Set the Optimal Score Cutoff (Calculator)",
-    DESC=("Credit cutoff optimization step by step: the break-even PD formula, a worked example, a free cutoff calculator, "
-          "cut-off rate vs bad rate, swap-set analysis and segment cutoffs."),
+    TITLE="Credit & Approval Cutoff Optimization (Free Calculator)",
+    DESC=("Set the approval cutoff that maximizes profit: break-even PD formula, worked example, free calculator, "
+          "swap-set analysis and cutoffs by segment."),
     H1="Credit cutoff optimization: how to set the score cutoff that maximizes profit",
     TAG="GUIDE",
     META="Thorcast.AI · Updated November 27, 2026 · 10 min read",

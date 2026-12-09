@@ -592,8 +592,8 @@ RISKMODEL = {
 ALTDATA = {
     "en": dict(
         FILE="alternative-data-credit-scoring.html", TERM="Alternative data credit scoring",
-        TITLE="Alternative data credit scoring: what it is and how it works",
-        DESC="What alternative data credit scoring is, which data sources it uses, how it helps score thin-file and new-to-credit customers, and good practice for consent, fairness and explainability.",
+        TITLE="Alternative Data Credit Scoring: How It Works",
+        DESC="How alternative data credit scoring works, which data sources it uses, how it scores thin-file customers and good practice for consent and fairness.",
         SHORT="Alternative data credit scoring adds information beyond the traditional credit bureau, such as digital, contact, location or transactional signals, to a credit risk model. It helps lenders assess thin-file and new-to-credit applicants and sharpens the risk ranking of customers the bureau already knows.",
         SECTIONS=[
             ("Common types of alternative data",
@@ -618,6 +618,11 @@ ALTDATA = {
                  "Check fairness: the model should not act as a proxy for protected characteristics.",
                  "Keep every variable explainable, so adverse decisions can be justified to the customer and the regulator.",
                  "Enrich at the moment of the decision, with the same sources you will use in production."])),
+            ("Using alternative data in underwriting",
+             "<p>In underwriting, alternative data enters at the moment of the decision. Lenders usually deliver it in one of two ways:</p>"
+             + ul(["<strong>At application time:</strong> the origination system sends the applicant's keys (email, phone, address) to an alternative credit scoring API and receives the signals or the score in seconds.",
+                   "<strong>In batches:</strong> a list of customers or prospects is enriched and scored at once, for pre-approved offers, limit increases or portfolio reviews."])
+             + "<p>Either way, the score feeds a decision layer: a cutoff, or rules by segment, that turns risk into approve, review or decline.</p>"),
             ("How Thorcast.AI helps",
              ul(["Every record already has a key (an email, a phone, an address) and the Data Enrichment Network turns it into model-ready signals: more than 3,000 data points condensed into 261 signals.",
                  "You choose which families to add: Core Signals (area profile and essential email and phone attributes), Deep Signals (the digital footprint behind an email or phone), Geo Intelligence and Credit Bureau.",
@@ -631,8 +636,8 @@ ALTDATA = {
               ("reject-inference-analysis.html", "Reject inference analysis"), ("ai-credit-scoring.html", "AI credit scoring"), ("glossary.html", "Full glossary")]),
     "es": dict(
         FILE="datos-alternativos-scoring-crediticio.html", TERM="Datos alternativos para scoring crediticio",
-        TITLE="Datos alternativos para scoring crediticio: qué son y cómo funcionan",
-        DESC="Qué es el scoring crediticio con datos alternativos, qué fuentes usa, cómo ayuda a evaluar a clientes sin historial (thin-file) y buenas prácticas de consentimiento, equidad y explicabilidad.",
+        TITLE="Scoring crediticio con datos alternativos",
+        DESC="Cómo funciona el scoring crediticio con datos alternativos, qué fuentes usa, cómo evalúa a clientes sin historial y buenas prácticas de consentimiento.",
         SHORT="El scoring crediticio con datos alternativos suma a un modelo de riesgo información que va más allá del buró tradicional, como señales digitales, de contacto, de ubicación o transaccionales. Ayuda a evaluar a solicitantes sin historial o nuevos al crédito y afina el ordenamiento de los clientes que el buró ya conoce.",
         SECTIONS=[
             ("Tipos comunes de datos alternativos",
@@ -657,6 +662,11 @@ ALTDATA = {
                  "Revisa la equidad: el modelo no debe actuar como sustituto de características protegidas.",
                  "Mantén cada variable explicable, para poder justificar ante el cliente y el regulador una decisión negativa.",
                  "Enriquece en el momento de la decisión, con las mismas fuentes que usarás en producción."])),
+            ("Datos alternativos en la originación",
+             "<p>En la originación, los datos alternativos entran en el momento de la decisión. Normalmente se entregan de una de dos formas:</p>"
+             + ul(["<strong>En la solicitud:</strong> el sistema de originación envía las llaves del solicitante (email, teléfono, dirección) a una API de scoring con datos alternativos y recibe las señales o el score en segundos.",
+                   "<strong>En lotes:</strong> una lista de clientes o prospectos se enriquece y se puntúa de una vez, para ofertas preaprobadas, aumentos de cupo o revisiones de cartera."])
+             + "<p>En ambos casos el score alimenta una capa de decisión: un punto de corte, o reglas por segmento, que convierte el riesgo en aprobar, revisar o rechazar.</p>"),
             ("Cómo ayuda Thorcast.AI",
              ul(["Cada registro ya tiene una llave (un email, un teléfono, una dirección) y la red de enriquecimiento la convierte en señales listas para el modelo: más de 3.000 data points condensados en 261 señales.",
                  "Tú eliges qué familias agregar: Core Signals (perfil del área y atributos esenciales del email y el teléfono), Deep Signals (la huella digital detrás de un email o un teléfono), Geo Intelligence y Credit Bureau.",
@@ -670,8 +680,8 @@ ALTDATA = {
               ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados"), ("scoring-crediticio-ia.html", "Scoring crediticio con IA"), ("glosario.html", "Glosario completo")]),
     "pt": dict(
         FILE="dados-alternativos-credit-scoring.html", TERM="Dados alternativos para credit scoring",
-        TITLE="Dados alternativos para credit scoring: o que são e como funcionam",
-        DESC="O que é credit scoring com dados alternativos, que fontes usa, como ajuda a avaliar clientes sem histórico (thin-file) e boas práticas de consentimento, equidade e explicabilidade.",
+        TITLE="Credit scoring com dados alternativos",
+        DESC="Como funciona o credit scoring com dados alternativos, que fontes usa, como avalia clientes sem histórico e boas práticas de consentimento.",
         SHORT="O credit scoring com dados alternativos soma a um modelo de risco informações além do bureau tradicional, como sinais digitais, de contato, de localização ou transacionais. Ajuda a avaliar proponentes sem histórico ou novos no crédito e refina a ordenação dos clientes que o bureau já conhece.",
         SECTIONS=[
             ("Tipos comuns de dados alternativos",
@@ -696,6 +706,11 @@ ALTDATA = {
                  "Verifique a equidade: o modelo não deve funcionar como substituto de características protegidas.",
                  "Mantenha cada variável explicável, para justificar ao cliente e ao regulador uma decisão negativa.",
                  "Enriqueça no momento da decisão, com as mesmas fontes que usará em produção."])),
+            ("Dados alternativos na concessão",
+             "<p>Na concessão de crédito, os dados alternativos entram no momento da decisão. Normalmente são entregues de uma de duas formas:</p>"
+             + ul(["<strong>Na proposta:</strong> o sistema de originação envia as chaves do proponente (e-mail, telefone, endereço) a uma API de credit scoring com dados alternativos e recebe os sinais ou o score em segundos.",
+                   "<strong>Em lotes:</strong> uma lista de clientes ou prospects é enriquecida e pontuada de uma vez, para ofertas pré-aprovadas, aumentos de limite ou revisões de carteira."])
+             + "<p>Nos dois casos o score alimenta uma camada de decisão: um ponto de corte, ou regras por segmento, que transforma o risco em aprovar, revisar ou recusar.</p>"),
             ("Como a Thorcast.AI ajuda",
              ul(["Cada registro já tem uma chave (um e-mail, um telefone, um endereço) e a rede de enriquecimento a transforma em sinais prontos para o modelo: mais de 3.000 data points condensados em 261 sinais.",
                  "Você escolhe quais famílias somar: Core Signals (perfil da região e atributos essenciais do e-mail e do telefone), Deep Signals (a pegada digital por trás de um e-mail ou telefone), Geo Intelligence e Credit Bureau.",
@@ -1840,8 +1855,8 @@ PROPENSITY = {
 BADRATE = {
     "en": dict(
         FILE="bad-rate.html", TERM="Bad rate",
-        TITLE="Bad rate in credit: definition, marginal vs cumulative and example",
-        DESC="What the bad rate is, how to define a bad account and the observation window, the difference between cumulative and marginal bad rate at a cutoff, and a worked example by score band.",
+        TITLE="Bad Rate in Credit Risk: Definition & Example",
+        DESC="What bad rate means in credit risk, how to calculate it, cumulative vs marginal bad rate at a cutoff, and a worked example by score band.",
         SHORT="The bad rate is the share of accounts that turned out bad, according to a fixed definition (for example 90+ days past due) within a fixed window (for example 12 months). It is the basic measure of risk for a segment, a score band or the population approved at a cutoff.",
         SECTIONS=[
             ("Defining bad", ul(["<strong>Event:</strong> for example 60+ or 90+ days past due, a charge-off or a restructuring.", "<strong>Window:</strong> how long each account is observed, for example 12 months from origination.", "<strong>Indeterminates:</strong> accounts that are neither clearly good nor bad are often left out of model development.", "Keep the same definition when comparing models, periods or vendors."])),
@@ -1857,8 +1872,8 @@ BADRATE = {
         MORE=[("credit-cutoff-optimization.html", "Credit cutoff optimization"), ("probability-of-default.html", "Probability of default (PD)"), ("vintage-analysis.html", "Vintage analysis"), ("swap-set-analysis.html", "Swap set analysis"), ("glossary.html", "Full glossary")]),
     "es": dict(
         FILE="tasa-de-malos-bad-rate.html", TERM="Tasa de malos (bad rate)",
-        TITLE="Tasa de malos (bad rate) en crédito: definición, marginal frente a acumulada y ejemplo",
-        DESC="Qué es la tasa de malos (bad rate), cómo definir una cuenta mala y la ventana de observación, la diferencia entre tasa de malos acumulada y marginal en un punto de corte, y un ejemplo por tramo de score.",
+        TITLE="Tasa de malos (bad rate): definición y ejemplo",
+        DESC="Qué es la tasa de malos (bad rate), cómo calcularla, la diferencia entre la tasa acumulada y la marginal en un punto de corte y un ejemplo por tramo de score.",
         SHORT="La tasa de malos (bad rate) es la proporción de cuentas que resultaron malas según una definición fija (por ejemplo 90 o más días de mora) dentro de una ventana fija (por ejemplo 12 meses). Es la medida básica de riesgo de un segmento, de un tramo de score o de la población aprobada en un punto de corte.",
         SECTIONS=[
             ("Definir qué es malo", ul(["<strong>Evento:</strong> por ejemplo 60 o 90 días de mora o más, un castigo o una reestructuración.", "<strong>Ventana:</strong> cuánto tiempo se observa cada cuenta, por ejemplo 12 meses desde el otorgamiento.", "<strong>Indeterminados:</strong> las cuentas que no son claramente buenas ni malas suelen quedar fuera del desarrollo del modelo.", "Mantén la misma definición al comparar modelos, períodos o proveedores."])),
@@ -1874,8 +1889,8 @@ BADRATE = {
         MORE=[("optimizacion-punto-de-corte-credito.html", "Optimización del punto de corte"), ("probabilidad-de-incumplimiento-pd.html", "Probabilidad de incumplimiento (PD)"), ("analisis-de-cosechas-vintage.html", "Análisis de cosechas (vintage)"), ("analisis-swap-set.html", "Análisis de swap set"), ("glosario.html", "Glosario completo")]),
     "pt": dict(
         FILE="taxa-de-maus-bad-rate.html", TERM="Taxa de maus (bad rate)",
-        TITLE="Taxa de maus (bad rate) em crédito: definição, marginal versus acumulada e exemplo",
-        DESC="O que é a taxa de maus (bad rate), como definir uma conta má e a janela de observação, a diferença entre taxa de maus acumulada e marginal em um ponto de corte, e um exemplo por faixa de score.",
+        TITLE="Taxa de maus (bad rate): definição e exemplo",
+        DESC="O que é a taxa de maus (bad rate), como calculá-la, a diferença entre a taxa acumulada e a marginal em um ponto de corte e um exemplo por faixa de score.",
         SHORT="A taxa de maus (bad rate) é a proporção de contas que se revelaram más segundo uma definição fixa (por exemplo 90 ou mais dias de atraso) dentro de uma janela fixa (por exemplo 12 meses). É a medida básica de risco de um segmento, de uma faixa de score ou da população aprovada em um ponto de corte.",
         SECTIONS=[
             ("Definir o que é mau", ul(["<strong>Evento:</strong> por exemplo 60 ou 90 dias de atraso ou mais, uma baixa a prejuízo ou uma reestruturação.", "<strong>Janela:</strong> por quanto tempo cada conta é observada, por exemplo 12 meses desde a concessão.", "<strong>Indeterminados:</strong> as contas que não são claramente boas nem más costumam ficar fora do desenvolvimento do modelo.", "Mantenha a mesma definição ao comparar modelos, períodos ou fornecedores."])),

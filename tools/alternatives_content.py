@@ -49,8 +49,8 @@ RIVAL = {
 
 UI = {
     "en": dict(
-        title="{n} alternatives for predictive analytics and credit risk (2026)", h1="{n} alternatives",
-        desc="Looking for a {n} alternative? Compare the main types of alternatives and see how Thorcast.AI takes a predictive model from raw data to a business decision, with AI agents and alternative data built in.",
+        title="{n} Alternatives & Competitors (2026)", h1="{n} alternatives",
+        desc="Looking for a {n} alternative? Compare competitors and alternatives, and how Thorcast.AI goes from raw data to a business decision with AI agents.",
         tag="ALTERNATIVES", meta="Thorcast.AI · Updated November 2026", crumb="{n} alternatives",
         why_h="Why teams look for a {n} alternative", types_h="Types of alternatives",
         types=[("Other enterprise AI and ML platforms", "Broad platforms for many AI projects across industries, such as {others}."),
@@ -71,8 +71,8 @@ UI = {
         vs="Full comparison: Thorcast.AI vs {n}", src="Sources ({n}, checked November 2026): ",
         tm=". Vendor capabilities change; check their site for the latest. {tm}"),
     "es": dict(
-        title="Alternativas a {n} para analítica predictiva y riesgo de crédito (2026)", h1="Alternativas a {n}",
-        desc="¿Buscas una alternativa a {n}? Compara los tipos de alternativas y mira cómo Thorcast.AI lleva un modelo predictivo desde los datos crudos hasta una decisión de negocio, con agentes de IA y datos alternativos incluidos.",
+        title="Alternativas a {n} y competidores (2026)", h1="Alternativas a {n}",
+        desc="¿Buscas una alternativa a {n}? Compara competidores y alternativas, y cómo Thorcast.AI va de datos crudos a una decisión de negocio con agentes de IA.",
         tag="ALTERNATIVAS", meta="Thorcast.AI · Actualizado en noviembre de 2026", crumb="Alternativas a {n}",
         why_h="Por qué los equipos buscan una alternativa a {n}", types_h="Tipos de alternativas",
         types=[("Otras plataformas empresariales de IA y ML", "Plataformas amplias para muchos proyectos de IA en distintas industrias, como {others}."),
@@ -93,8 +93,8 @@ UI = {
         vs="Comparativa completa: Thorcast.AI vs {n}", src="Fuentes ({n}, revisadas en noviembre de 2026): ",
         tm=". Las capacidades de cada proveedor cambian; revisa su sitio para la versión más reciente. {tm}"),
     "pt": dict(
-        title="Alternativas ao {n} para análise preditiva e risco de crédito (2026)", h1="Alternativas ao {n}",
-        desc="Procurando uma alternativa ao {n}? Compare os tipos de alternativas e veja como a Thorcast.AI leva um modelo preditivo dos dados brutos até uma decisão de negócio, com agentes de IA e dados alternativos incluídos.",
+        title="Alternativas ao {n} e concorrentes (2026)", h1="Alternativas ao {n}",
+        desc="Procurando uma alternativa ao {n}? Compare concorrentes e alternativas, e como a Thorcast.AI vai de dados brutos a uma decisão de negócio com agentes de IA.",
         tag="ALTERNATIVAS", meta="Thorcast.AI · Atualizado em novembro de 2026", crumb="Alternativas ao {n}",
         why_h="Por que as equipes buscam uma alternativa ao {n}", types_h="Tipos de alternativas",
         types=[("Outras plataformas corporativas de IA e ML", "Plataformas amplas para muitos projetos de IA em vários setores, como {others}."),
