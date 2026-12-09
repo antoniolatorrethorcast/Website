@@ -134,7 +134,7 @@ CUTOFF = dict(
         ("analise-inferencia-de-rejeitados.html", "Análise de inferência de rejeitados: guia passo a passo"),
         ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring"),
         ("credit-scoring-com-ia.html", "Credit scoring com IA e dados alternativos"),
-        ("blog-12.html", "Reject inference in credit scoring (em inglês)"),
+        ("blog-12-pt.html", "Inferência de rejeitados no credit scoring"),
         ("tutorials-pt.html", "Tutoriais em vídeo"),
     ],
 )
@@ -155,7 +155,7 @@ REJECT = dict(
          "<strong>inferência de rejeitados</strong> (reject inference) estima como os proponentes recusados teriam se "
          "comportado, para que o modelo novo não aprenda só com quem a política anterior deixou passar. Este guia é a parte "
          "prática: como fazer a análise, passo a passo, com um exemplo. Os métodos e armadilhas estão no nosso artigo "
-         "<a href=\"blog-12.html\">Reject inference in credit scoring</a> (em inglês).</p>"
+         "<a href=\"blog-12-pt.html\">Inferência de rejeitados no credit scoring</a>.</p>"
          "<p>As cifras do exemplo são <strong>ilustrativas</strong>, escolhidas para mostrar o método.</p>"),
         ("Passo 1: monte a amostra de todos os proponentes",
          "<p>Você precisa de todas as propostas do período, não só dos créditos:</p><ul>"
@@ -251,7 +251,7 @@ REJECT = dict(
         ("otimizacao-ponto-de-corte-credito.html", "Otimização do ponto de corte no crédito"),
         ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring"),
         ("credit-scoring-com-ia.html", "Credit scoring com IA e dados alternativos"),
-        ("blog-12.html", "Reject inference in credit scoring (em inglês)"),
+        ("blog-12-pt.html", "Inferência de rejeitados no credit scoring"),
         ("tutorials-pt.html", "Tutoriais em vídeo"),
     ],
 )
