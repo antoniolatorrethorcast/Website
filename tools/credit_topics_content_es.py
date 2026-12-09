@@ -134,7 +134,7 @@ CUTOFF = dict(
         ("modelo-de-cobranza-propension-a-pagar.html", "Modelo de cobranza: propensión a pagar y a quién contactar primero"),
         ("analisis-inferencia-de-rechazados.html", "Análisis de inferencia de rechazados: guía paso a paso"),
         ("blog-12-es.html", "Inferencia de rechazados (reject inference) en credit scoring"),
-        ("blog-03.html", "Beyond the score: why the cutoff decision is where the money is (en inglés)"),
+        ("blog-03-es.html", "Gini y KS no bastan: la decisión del punto de corte"),
         ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio"),
         ("scoring-crediticio-ia.html", "Scoring crediticio con IA y datos alternativos"),
         ("tutorials-es.html", "Tutoriales en video"),
