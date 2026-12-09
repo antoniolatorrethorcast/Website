@@ -18,8 +18,8 @@ dict(
              ("https://www.dataiku.com/product/get-started/", "get started")],
     rows=ROWS,
     en=dict(
-        title="Thorcast.AI vs Dataiku: comparison for predictive models (2026)", h1="Thorcast.AI vs Dataiku",
-        desc="An honest comparison of Thorcast.AI and Dataiku: AI agents, data preparation, AutoML, credit scoring, built-in data, decision layers, deployment and when to choose each.",
+        title="Thorcast.AI vs Dataiku: Features Compared (2026)", h1="Thorcast.AI vs Dataiku",
+        desc="Thorcast.AI vs Dataiku, feature by feature: AI agents, data preparation, AutoML, credit scoring, built-in data, decision layers and deployment.",
         intro="""<p><strong>Dataiku</strong> is a broad enterprise platform for data, machine learning, generative AI and agents, built around collaboration and governance for many teams and many use cases. <strong>Thorcast.AI</strong> is narrower: a predictive analytics platform for banks, insurers, telcos and retailers, where AI agents take a model from raw data to a business decision, with alternative data built in.</p>
 <p>Both cover data preparation, AutoML and explainability. The main differences are breadth versus focus, who does the work, where extra data comes from and how far the platform goes from the score to the decision.</p>""",
         them=dict(what="Enterprise platform for data, machine learning, generative AI and agents, with orchestration and governance across teams.",
@@ -38,8 +38,8 @@ dict(
                      "You want to start with a free edition or a 14-day trial and connect to many existing data platforms."],
     ),
     es=dict(
-        title="Thorcast.AI vs Dataiku: comparativa para modelos predictivos (2026)", h1="Thorcast.AI vs Dataiku",
-        desc="Una comparativa honesta entre Thorcast.AI y Dataiku: agentes de IA, preparación de datos, AutoML, scoring crediticio, datos incluidos, capas de decisión, despliegue y cuándo elegir cada uno.",
+        title="Thorcast.AI vs Dataiku: comparativa de funciones (2026)", h1="Thorcast.AI vs Dataiku",
+        desc="Thorcast.AI vs Dataiku, función por función: agentes de IA, preparación de datos, AutoML, scoring crediticio, datos incluidos y despliegue.",
         intro="""<p><strong>Dataiku</strong> es una plataforma empresarial amplia para datos, machine learning, IA generativa y agentes, pensada para la colaboración y el gobierno entre muchos equipos y casos de uso. <strong>Thorcast.AI</strong> es más específica: una plataforma de analítica predictiva para bancos, aseguradoras, telcos y retail, donde agentes de IA llevan un modelo desde los datos crudos hasta una decisión de negocio, con datos alternativos incluidos.</p>
 <p>Ambas cubren preparación de datos, AutoML y explicabilidad. Las diferencias principales están en amplitud frente a foco, en quién hace el trabajo, en de dónde vienen los datos adicionales y en cuánto avanza la plataforma desde el score hasta la decisión.</p>""",
         them=dict(what="Plataforma empresarial para datos, machine learning, IA generativa y agentes, con orquestación y gobierno entre equipos.",
@@ -58,8 +58,8 @@ dict(
                      "Quieres partir con una edición gratuita o una prueba de 14 días y conectarte a muchas plataformas de datos existentes."],
     ),
     pt=dict(
-        title="Thorcast.AI vs Dataiku: comparação para modelos preditivos (2026)", h1="Thorcast.AI vs Dataiku",
-        desc="Uma comparação honesta entre Thorcast.AI e Dataiku: agentes de IA, preparação de dados, AutoML, credit scoring, dados incluídos, camadas de decisão, implantação e quando escolher cada um.",
+        title="Thorcast.AI vs Dataiku: comparação de recursos (2026)", h1="Thorcast.AI vs Dataiku",
+        desc="Thorcast.AI vs Dataiku, recurso por recurso: agentes de IA, preparação de dados, AutoML, credit scoring, dados incluídos e implantação.",
         intro="""<p><strong>Dataiku</strong> é uma plataforma corporativa ampla para dados, machine learning, IA generativa e agentes, pensada para a colaboração e a governança entre muitas equipes e casos de uso. <strong>Thorcast.AI</strong> é mais específica: uma plataforma de análise preditiva para bancos, seguradoras, telcos e varejo, onde agentes de IA levam um modelo dos dados brutos até uma decisão de negócio, com dados alternativos incluídos.</p>
 <p>Ambas cobrem preparação de dados, AutoML e explicabilidade. As principais diferenças estão em amplitude versus foco, em quem faz o trabalho, na origem dos dados adicionais e em quanto a plataforma avança do score até a decisão.</p>""",
         them=dict(what="Plataforma corporativa para dados, machine learning, IA generativa e agentes, com orquestração e governança entre equipes.",
