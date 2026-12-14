@@ -210,9 +210,9 @@ PAGES = [
             cta="see in the tutorials how data is enriched with area signals and how they enter the model.",
         ),
         pt=dict(
-            title="Inteligência geográfica com IA para decidir onde crescer — Thorcast.AI",
-            desc="Inteligência geográfica com IA: perfis de área no nível de quarteirão, pontos de interesse e zonas por tempo de deslocamento para geomarketing, expansão, redes e risco territorial.",
-            tag="CASO DE USO · INTELIGÊNCIA GEOGRÁFICA", h1="Inteligência geográfica: decida onde crescer e quais regiões custam mais", crumb="Inteligência geográfica",
+            title="Inteligência de localização com IA: decida onde crescer",
+            desc="Inteligência de localização com IA: perfis de área no nível de quarteirão, pontos de interesse e zonas por tempo de deslocamento para geomarketing, expansão, redes e risco territorial.",
+            tag="CASO DE USO · INTELIGÊNCIA GEOGRÁFICA", h1="Inteligência de localização (geográfica): decida onde crescer e quais regiões custam mais", crumb="Inteligência geográfica",
             intro="<p>Muitas decisões dependem de <strong>onde</strong>: em quais regiões abrir, onde lançar uma campanha, onde reforçar a rede, quais bairros custam mais do que se cobra. A inteligência geográfica transforma um endereço ou uma localização em informação sobre o seu entorno, e a leva ao modelo e à decisão.</p>"
                   "<p>Com o Geo Intelligence, a Thorcast entrega perfis de área no nível de quarteirão, pontos de interesse e zonas por tempo de deslocamento ao redor de qualquer local, em um mapa privado, e os transforma em variáveis prontas para unir à sua tabela de treinamento.</p>",
             solve=["<strong>Geomarketing e captação territorial:</strong> campanhas onde mora o seu cliente-alvo.",
