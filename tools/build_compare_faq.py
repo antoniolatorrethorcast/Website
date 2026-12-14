@@ -1,5 +1,9 @@
 """FAQ (EN/ES) and comparison pages, built from the scoring-crediticio-ia.html template. Run from the repo root: python3 tools/build_compare_faq.py
 Edit the text in tools/faq_content.py and tools/compare_content.py. Product claims must already be published on thorcast.ai."""
+try:
+    from title_overrides import TITLES as _TITLE_OVERRIDES  # short <title> (≤60 chars)
+except ImportError:
+    _TITLE_OVERRIDES = {}
 import html, json, re, sys
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 from faq_content import FAQ_EN, FAQ_ES, FAQ_PT
@@ -16,7 +20,7 @@ EXTRA_CSS = ('<style>.cmp-table{width:100%;border-collapse:collapse;margin:8px 0
              '.cmp-table td:first-child{color:var(--text-white);font-weight:600;width:24%}'
              '.cmp-wrap{overflow-x:auto}'
              '.faq-item{border-top:1px solid var(--border-dark);padding:22px 0;scroll-margin-top:90px}'
-             '.faq-item h2{font-size:19px;margin:0 0 10px}'
+             '.faq-item h2,.faq-item h3{font-size:19px;margin:0 0 10px}'
              '.article-body .faq-item p{margin:0}'
              '.src{font-size:12px!important;color:var(--text-gray)!important}</style>')
 
@@ -34,7 +38,9 @@ def page(fname, lang, title, desc, tag, h1, meta, body, cta_html, ld_main, crumb
     url = BASE + fname
     s = tpl
     s = one(r'<html lang="[^"]+">', f'<html lang="{"pt-BR" if lang == "pt" else lang}">', s)
-    s = one(r"<title>.*?</title>", f"<title>{html.escape(title, quote=False)}</title>", s)
+    _t = re.sub(r"\s*—\s*Thorcast\.AI$", "", title) if len(title) > 60 else title  # Google cuts ~60 chars: keep the keyword, drop the brand
+    _t = _TITLE_OVERRIDES.get(fname, _t)
+    s = one(r"<title>.*?</title>", f"<title>{html.escape(_t, quote=False)}</title>", s)
     for pat, val in [(r'<meta name="description" content="[^"]*"/>', f'<meta name="description" content="{html.escape(desc)}"/>'),
                      (r'<link rel="canonical" href="[^"]*"/>', f'<link rel="canonical" href="{url}"/>'),
                      (r'<meta property="og:title" content="[^"]*"/>', f'<meta property="og:title" content="{html.escape(title)}"/>'),
@@ -206,7 +212,7 @@ for lang, G in _GUIDES.items():
           f"<h2>{G.BEFORE_H}</h2><ul>" + "".join(f"<li><strong>{_e(n)}.</strong> {_e(t)}</li>" for n, t in G.BEFORE) + "</ul>",
           f"<h2>{G.TYPES_H}</h2>", G.TYPES_P]
     for name, what, p_, c_, w_ in G.TYPES:
-        _g.append(f'<div class="faq-item"><h2>{_e(name)}</h2><p>{what}</p><ul><li><strong>{pro}</strong> {_e(p_)}</li>'
+        _g.append(f'<div class="faq-item"><h3>{_e(name)}</h3><p>{what}</p><ul><li><strong>{pro}</strong> {_e(p_)}</li>'
                   f'<li><strong>{con}</strong> {_e(c_)}</li><li><strong>{when}</strong> {w_}</li></ul></div>')
     _g.append(f"<h2>{G.USE_H}</h2><ul>" + "".join(f"<li><strong>{_e(n)}.</strong> {t}</li>" for n, t in G.USES) + "</ul>")
     _rows = "".join(f"<tr><td>{_e(c)}</td><td>{_e(q)}</td><td>{_e(f)}</td></tr>" for c, q, f in G.CRIT)
@@ -216,7 +222,7 @@ for lang, G in _GUIDES.items():
     _g.append(f"<h2>{G.DEC_H}</h2>{G.DEC}")
     _g.append(f"<h2>{G.FLAGS_H}</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in G.FLAGS) + "</ul>")
     _g.append(f"<h2>{G.FIT_H}</h2>{G.FIT_P}<ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>")  # only positive framing (Antonio, 2026-11-30)
-    _g.append(f"<h2>{G.FAQ_H}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G.FAQ))
+    _g.append(f"<h2>{G.FAQ_H}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in G.FAQ))
     _g.append(f"<h2>{G.MORE_H}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G.MORE) + "</ul>")
     _list_ld = {"@type": "ItemList", "name": G.COMPARE_H, "inLanguage": _LANG_ATTR[lang], "numberOfItems": len(G.COMPARE),
                 "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": r[0], "description": f"{r[1]}. {r[2]}."} for i, r in enumerate(G.COMPARE)]}
@@ -227,16 +233,18 @@ for lang, G in _GUIDES.items():
 _CHURN = {"es": churn_guide_content, "en": churn_guide_content_en, "pt": churn_guide_content_pt}
 for lang, C in _CHURN.items():
     _c = [C.INTRO, f"<h2>{C.DEF_H}</h2>{C.DEF_P}"]
-    _c += [f'<div class="faq-item"><h2>{_e(n)}</h2><p>{_e(t)}</p></div>' for n, t in C.DEFS]
+    _c += [f'<div class="faq-item"><h3>{_e(n)}</h3><p>{_e(t)}</p></div>' for n, t in C.DEFS]
     _c.append(f"<h2>{C.DATA_H}</h2><ul>" + "".join(f"<li>{x}</li>" for x in C.DATA) + "</ul>")
     _c.append(f"<h2>{C.MEASURE_H}</h2>{C.MEASURE}<ul>" + "".join(f"<li><strong>{_e(n)}.</strong> {_e(t)}</li>" for n, t in C.CASES) + "</ul>")
     _c.append(f"<h2>{C.VALUE_H}</h2><ul>" + "".join(f"<li>{x}</li>" for x in C.VALUE) + "</ul>")
     _c.append(f"<h2>{C.DEC_H}</h2>{C.DEC}")
     _c.append(f"<h2>{C.MISTAKES_H}</h2><ul>" + "".join(f"<li>{_e(x)}</li>" for x in C.MISTAKES) + "</ul>")
     _c.append(f"<h2>{C.FIT_H}</h2><ul>" + "".join(f"<li>{x}</li>" for x in C.FIT) + "</ul>")
-    _c.append(f"<h2>{C.FAQ_H}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in C.FAQ))
+    _c.append(f"<h2>{C.FAQ_H}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in C.FAQ))
     _c.append(f"<h2>{C.MORE_H}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in C.MORE) + "</ul>")
-    page(C.FILE, lang, C.TITLE, C.DESC, C.TAG, C.H1, C.META, "\n".join(_c), cta(lang), _article_ld(C, lang), C.CRUMB, alternates=_alts(_CHURN))
+    _cfaq = {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in C.FAQ]}
+    page(C.FILE, lang, C.TITLE, C.DESC, C.TAG, C.H1, C.META, "\n".join(_c), cta(lang), [_article_ld(C, lang), _cfaq], C.CRUMB, alternates=_alts(_CHURN))
 
 # ---------- Credit topics (EN / ES / PT): credit cutoff optimization, reject inference analysis
 import credit_topics_content_en, credit_topics_content_es, credit_topics_content_pt
@@ -453,7 +461,7 @@ for _key in ("CUTOFF", "REJECT", "COLLECT", "CHURNWHAT", "DELINQ", "CHURNSW", "C
                       f'aria-label="{_e(_v["name"])}" style="width:100%;border-radius:14px;border:1px solid var(--border-dark);background:#000"></video>'
                       f'<figcaption class="src" style="margin-top:8px;font-size:13px;line-height:1.5;color:var(--text-gray)">{_e(_v["cap"])}</figcaption></figure>')
         _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
-                  + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G.FAQ))
+                  + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in G.FAQ))
         _b.append(f"<h2>{ {'en': 'Keep reading', 'es': 'Sigue leyendo', 'pt': 'Continue lendo'}[lang] }</h2><ul>"
                   + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in list(G.MORE) + _gl_more(_key, lang)) + "</ul>")
         _faq_ld = {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
@@ -475,7 +483,7 @@ for lang in _GL_LANGS:
         _b = [f'<div class="article-footer-cta" style="margin:0 0 28px;font-style:normal"><strong>{_GL_DEF[lang]}:</strong> {_e(G["SHORT"])}</div>']
         _b += [f"<h2>{_e(h)}</h2>{x}" for h, x in G["SECTIONS"]]
         _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
-                  + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G["FAQ"]))
+                  + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in G["FAQ"]))
         _b.append(f"<h2>{ {'en': 'Related terms and guides', 'es': 'Términos y guías relacionados', 'pt': 'Termos e guias relacionados'}[lang] }</h2><ul>"
                   + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G["MORE"]) + "</ul>")
         _term_ld = {"@type": "DefinedTerm", "@id": BASE + G["FILE"] + "#term", "name": G["TERM"], "description": G["SHORT"], "url": BASE + G["FILE"],
@@ -511,11 +519,11 @@ for _c in [c for c in COMPARE if c["name"] in _ALT.FILES]:
         _src = U["src"].format(n=_n) + " · ".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for u, t in _c["sources"]) + U["tm"].format(tm=_c["tm"][lang])
         _more = ([(cfile(_c["base"], lang), U["vs"].format(n=_n))] + [(_ALT.FILES[o["name"]][lang], U["h1"].format(n=o["name"])) for o in _others] + _ALT.GUIDES[lang])
         _b = [f"<p>{_e(R['why'])}</p>",
-              f"<h2>{_e(U['types_h'])}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(h)}</h2><p>{t.format(others=_oth_txt) if "{others}" in t else _e(t)}</p></div>' for h, t in U["types"]),
+              f"<h2>{_e(U['types_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(h)}</h3><p>{t.format(others=_oth_txt) if "{others}" in t else _e(t)}</p></div>' for h, t in U["types"]),
               f"<h2>{_e(U['us_h'].format(n=_n))}</h2><p>{_e(R['answer'])}</p><ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>",
               f"<h2>{_e(U['glance_h'].format(n=_n))}</h2>" + _tbl + f'<p class="src">{_src}</p>',
               f"<h2>{_e(U['eval_h'])}</h2><ol>" + "".join(f"<li>{_e(x)}</li>" for x in U["eval"]) + "</ol>",
-              f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in _faq),
+              f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq),
               f"<h2>{_e(U['more_h'])}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _more) + "</ul>"]
         _b[0] = f'<p style="font-size:18px">{_e(R["why"])}</p>'
         _f = _files[lang]

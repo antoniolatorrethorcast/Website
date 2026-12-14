@@ -2,6 +2,10 @@
 python3 tools/build_solution_pages.py   (needs ffprobe for the video durations)
 Text lives in tools/solution_content.py. Each page is built from its Spanish page, so layout,
 styles, nav and footer stay identical; this script also adds hreflang links to the Spanish pages."""
+try:
+    from title_overrides import TITLES as _TITLE_OVERRIDES  # short <title> (≤60 chars)
+except ImportError:
+    _TITLE_OVERRIDES = {}
 import html, json, re, subprocess, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from solution_content import PAGES, SHARED, LANGS
@@ -40,7 +44,9 @@ for p in PAGES:
         L, S, f = p[lang], SHARED[lang], p["files"][lang]
         url = BASE + f
         s = one(r'<html lang="[^"]+">', f'<html lang="{LANG_ATTR[lang]}">', es_src)
-        s = one(r"<title>.*?</title>", f"<title>{e(L['title'], quote=False)}</title>", s)
+        _t = re.sub(r"\s*[—–-]\s*Thorcast\.AI$", "", L["title"]) if len(L["title"]) > 60 else L["title"]  # Google cuts ~60 chars
+        _t = _TITLE_OVERRIDES.get(f, _t)
+        s = one(r"<title>.*?</title>", f"<title>{e(_t, quote=False)}</title>", s)
         for pat, val in [(r'<meta name="description" content="[^"]*"/>', f'<meta name="description" content="{e(L["desc"])}"/>'),
                          (r'<link rel="canonical" href="[^"]*"/>', f'<link rel="canonical" href="{url}"/>'),
                          (r'<meta property="og:title" content="[^"]*"/>', f'<meta property="og:title" content="{e(L["title"])}"/>'),
