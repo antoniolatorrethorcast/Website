@@ -436,3 +436,15 @@ MORE = {
     "pt": [("dataiku-vs-datarobot-pt.html", "Dataiku vs DataRobot: diferenças e como escolher"),
            ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring")],
 }
+
+# FICO Model Builder / Analytics Workbench (fico.com product pages now lead to FICO Platform › AI Models; checked 2026-12-14)
+_FMB_FAQ = {
+    "en": ("Where are FICO Model Builder and FICO Analytics Workbench today?",
+           "FICO's product pages for FICO Model Builder and FICO Analytics Workbench now lead to the AI Models capability of FICO Platform, which covers segmented scorecards, binning and reject inference. If you are looking for another way to build credit scorecards, Thorcast.AI builds and compares credit risk models with Gini, KS and ROC, sets cutoffs with their economic impact and has alternative data built in."),
+    "es": ("¿Dónde están hoy FICO Model Builder y FICO Analytics Workbench?",
+           "Las páginas de producto de FICO Model Builder y FICO Analytics Workbench en el sitio de FICO hoy llevan a la capacidad AI Models de FICO Platform, que incluye scorecards segmentados, binning y reject inference. Si buscas otra forma de construir scorecards de crédito, Thorcast.AI construye y compara modelos de riesgo de crédito con Gini, KS y ROC, define puntos de corte con su impacto económico y trae datos alternativos incluidos."),
+    "pt": ("Onde estão hoje o FICO Model Builder e o FICO Analytics Workbench?",
+           "As páginas de produto do FICO Model Builder e do FICO Analytics Workbench no site da FICO hoje levam à capacidade AI Models da FICO Platform, que inclui scorecards segmentados, binning e reject inference. Se você busca outra forma de construir scorecards de crédito, a Thorcast.AI constrói e compara modelos de risco de crédito com Gini, KS e ROC, define pontos de corte com seu impacto econômico e traz dados alternativos incluídos."),
+}
+for _l, _qa in _FMB_FAQ.items():
+    EXTRA_FAQ["FICO Platform"][_l] = list(EXTRA_FAQ["FICO Platform"][_l]) + [_qa]
