@@ -5,13 +5,13 @@ Thorcast facts = what thorcast.ai already publishes. No prices here."""
 FILE = "how-to-choose-credit-scoring-software.html"
 DATE = "2026-11-24"
 
-TITLE = "How to choose credit scoring software: 2026 guide — Thorcast.AI"
-DESC = ("A practical guide to choosing credit scoring software: the five types of tools, ten evaluation criteria, "
-        "how to run a fair proof of concept and the red flags to watch for.")
-H1 = "How to choose credit scoring software: a practical 2026 guide"
+TITLE = "Credit Scoring Software: How to Choose the Right One (2026) — Thorcast.AI"
+DESC = ("Credit scoring software compared: Python, SAS, FICO, Provenir, DataRobot and AI-agent platforms, "
+        "ten evaluation criteria, a fair proof of concept and red flags.")
+H1 = "Credit scoring software: how to choose the right one (2026 guide)"
 TAG = "GUIDE"
-META = "Thorcast.AI · Updated November 24, 2026 · 10 min read"
-CRUMB = "How to choose credit scoring software"
+META = "Thorcast.AI · Updated December 14, 2026 · 12 min read"
+CRUMB = "Credit scoring software"
 LABELS = ("Strength:", "Limit:", "A good fit if", ("Criterion", "What to ask", "Red flag"))
 ABOUT = "Credit scoring software"
 
@@ -162,4 +162,40 @@ MORE = [
     ("how-to-predict-customer-churn-banking-insurance-telco.html", "How to predict customer churn in banking, insurance and telco"),
     ("who-is-it-for.html", "Who Thorcast.AI is for"),
     ("tutorials.html", "Video tutorials"),
+]
+
+MODIFIED = "2026-12-14"
+
+# Comparison table at the top (2026-12-14): the search "credit scoring software" is a comparison intent.
+COMPARE_H = "Credit scoring software compared at a glance"
+COMPARE_P = ("<p>Credit scoring software falls into five families. The table sums them up; the sections below explain each one, "
+             "and every row links to a detailed comparison.</p>")
+COMPARE_HEADS = ("Type", "Examples", "Best for", "Who runs it", "Third-party data", "Compare")
+COMPARE = [
+    ("In-house development", "Python or R (scikit-learn, LightGBM, XGBoost, OptBinning)", "Teams that want full control and have time to build the platform",
+     "Data scientists", "You bring your own", '—'),
+    ("Statistical suite", "SAS Viya and SAS Risk Modeling", "Classic scorecards under established model governance",
+     "Modelers trained in the suite", "You bring your own", '<a href="thorcast-vs-sas.html">Thorcast vs SAS</a>'),
+    ("AutoML / enterprise ML", "DataRobot, H2O.ai, Dataiku", "Data science teams running many AI projects",
+     "Data scientists", "You bring your own", '<a href="thorcast-vs-datarobot.html">vs DataRobot</a><br><a href="thorcast-vs-h2o.html">vs H2O.ai</a><br><a href="thorcast-vs-dataiku.html">vs Dataiku</a>'),
+    ("Bureau score and decision engine", "FICO Platform, Provenir", "Running credit policy in real time, or starting with little history",
+     "Credit policy and IT teams", "Connectors to bureaus and data partners", '<a href="thorcast-vs-fico.html">vs FICO</a><br><a href="thorcast-vs-provenir.html">vs Provenir</a>'),
+    ("Predictive analytics with AI agents and built-in data", "Thorcast.AI", "Risk teams that need better models in hours, with or without data scientists",
+     "Risk analysts and data scientists", "3,000+ alternative data points built in", '<a href="ai-credit-scoring.html">AI credit scoring</a>'),
+]
+
+USE_H = "Which credit scoring software fits your case"
+USES = [
+    ("A bank with a large risk team and established governance",
+     "Keep the suite or AutoML platform your validators know, and add a platform with AI agents as a challenger to shorten each model cycle. "
+     'Prove it with a <a href="how-to-run-a-champion-challenger-test.html">champion-challenger test</a>.'),
+    ("A fintech or lender without a data science team",
+     "Look for software that prepares the data, trains and explains the model for you, with third-party data built in. A generic bureau score is a fast start, but it does not learn from your portfolio."),
+    ("Customers with little or no credit history",
+     'You need data beyond the bureau. See <a href="alternative-data-credit-scoring.html">alternative data credit scoring</a> and '
+     '<a href="thin-file-credit-scoring.html">thin-file credit scoring</a>.'),
+    ("Real-time credit policy",
+     "A decision engine runs the policy; the model that feeds it can come from any of the other families. Check that the two connect by API or batch."),
+    ("Collections",
+     'The same software should cover the propensity to pay, not only origination. See the <a href="collections-model-propensity-to-pay.html">collections model guide</a>.'),
 ]

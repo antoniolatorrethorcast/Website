@@ -149,7 +149,10 @@ for c in COMPARE:
         if X:
             parts.append(f'<h2>{html.escape(X["faq_h"])}</h2>' + "".join(
                 f'<div class="faq-item"><h3>{html.escape(q)}</h3><p>{html.escape(a)}</p></div>' for q, a in X["faq"]))
-        parts.append(f'<h2>{ui["more"]}</h2><ul>{others}<li><a href="{FAQ[lang]}">{ui["faq"]}</a></li></ul>')
+        _sw = {"en": ("how-to-choose-credit-scoring-software.html", "Credit scoring software compared: how to choose"),
+               "es": ("como-elegir-software-scoring-crediticio.html", "Software de scoring crediticio comparado: cómo elegir"),
+               "pt": ("como-escolher-software-de-credit-scoring.html", "Software de credit scoring comparado: como escolher")}[lang]
+        parts.append(f'<h2>{ui["more"]}</h2><ul>{others}<li><a href="{_sw[0]}">{_sw[1]}</a></li><li><a href="{FAQ[lang]}">{ui["faq"]}</a></li></ul>')
         body = "\n".join(parts)
         f = cfile(c["base"], lang)
         ld = {"@type": "WebPage", "name": L["h1"], "description": L["desc"], "url": BASE + f, "inLanguage": "pt-BR" if lang == "pt" else lang,
@@ -197,11 +200,15 @@ def _article_ld(M, lang):
 _GUIDES = {"es": guide_content, "en": guide_content_en, "pt": guide_content_pt}
 for lang, G in _GUIDES.items():
     pro, con, when, heads = G.LABELS
-    _g = [G.INTRO, f"<h2>{G.BEFORE_H}</h2><ul>" + "".join(f"<li><strong>{_e(n)}.</strong> {_e(t)}</li>" for n, t in G.BEFORE) + "</ul>",
+    _cmp = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in (f"<strong>{_e(r[0])}</strong>",) + tuple(_e(x) for x in r[1:5]) + (r[5],)) + "</tr>" for r in G.COMPARE)
+    _g = [G.INTRO, f"<h2>{G.COMPARE_H}</h2>{G.COMPARE_P}" + '<div class="cmp-wrap"><table class="cmp-table"><thead><tr>'
+          + "".join(f"<th>{h}</th>" for h in G.COMPARE_HEADS) + f"</tr></thead><tbody>{_cmp}</tbody></table></div>",
+          f"<h2>{G.BEFORE_H}</h2><ul>" + "".join(f"<li><strong>{_e(n)}.</strong> {_e(t)}</li>" for n, t in G.BEFORE) + "</ul>",
           f"<h2>{G.TYPES_H}</h2>", G.TYPES_P]
     for name, what, p_, c_, w_ in G.TYPES:
         _g.append(f'<div class="faq-item"><h2>{_e(name)}</h2><p>{what}</p><ul><li><strong>{pro}</strong> {_e(p_)}</li>'
                   f'<li><strong>{con}</strong> {_e(c_)}</li><li><strong>{when}</strong> {w_}</li></ul></div>')
+    _g.append(f"<h2>{G.USE_H}</h2><ul>" + "".join(f"<li><strong>{_e(n)}.</strong> {t}</li>" for n, t in G.USES) + "</ul>")
     _rows = "".join(f"<tr><td>{_e(c)}</td><td>{_e(q)}</td><td>{_e(f)}</td></tr>" for c, q, f in G.CRIT)
     _g.append(f'<h2>{G.CRIT_H}</h2><div class="cmp-wrap"><table class="cmp-table"><thead><tr>' + "".join(f"<th>{h}</th>" for h in heads)
               + f"</tr></thead><tbody>{_rows}</tbody></table></div>")
@@ -211,7 +218,11 @@ for lang, G in _GUIDES.items():
     _g.append(f"<h2>{G.FIT_H}</h2>{G.FIT_P}<ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>")  # only positive framing (Antonio, 2026-11-30)
     _g.append(f"<h2>{G.FAQ_H}</h2>" + "".join(f'<div class="faq-item"><h2>{_e(q)}</h2><p>{_e(a)}</p></div>' for q, a in G.FAQ))
     _g.append(f"<h2>{G.MORE_H}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G.MORE) + "</ul>")
-    page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_g), cta(lang), _article_ld(G, lang), G.CRUMB, alternates=_alts(_GUIDES))
+    _list_ld = {"@type": "ItemList", "name": G.COMPARE_H, "inLanguage": _LANG_ATTR[lang], "numberOfItems": len(G.COMPARE),
+                "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": r[0], "description": f"{r[1]}. {r[2]}."} for i, r in enumerate(G.COMPARE)]}
+    _gfaq_ld = {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G.FAQ]}
+    page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_g), cta(lang), [_article_ld(G, lang), _list_ld, _gfaq_ld], G.CRUMB, alternates=_alts(_GUIDES))
 
 _CHURN = {"es": churn_guide_content, "en": churn_guide_content_en, "pt": churn_guide_content_pt}
 for lang, C in _CHURN.items():
@@ -470,10 +481,10 @@ for lang in _GL_LANGS:
         _term_ld = {"@type": "DefinedTerm", "@id": BASE + G["FILE"] + "#term", "name": G["TERM"], "description": G["SHORT"], "url": BASE + G["FILE"],
                     "inLanguage": _LANG_ATTR[lang], "inDefinedTermSet": {"@type": "DefinedTermSet", "@id": _set_id, "name": _ix["H1"], "url": BASE + _ix["FILE"]}}
         _art = {"@type": "Article", "headline": G["TITLE"], "description": G["DESC"], "url": BASE + G["FILE"], "inLanguage": _LANG_ATTR[lang],
-                "datePublished": _GL.DATE, "dateModified": _GL.DATE, "author": ORG, "publisher": ORG, "image": OG, "about": {"@id": BASE + G["FILE"] + "#term"}}
+                "datePublished": _GL.DATE, "dateModified": G.get("MODIFIED", _GL.DATE), "author": ORG, "publisher": ORG, "image": OG, "about": {"@id": BASE + G["FILE"] + "#term"}}
         _faq_ld = {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G["FAQ"]]}
-        page(G["FILE"], lang, G["TITLE"] + " — Thorcast.AI", G["DESC"], _ix["TAG"], G["TERM"], _ix["META"], "\n".join(_b), cta(lang),
+        page(G["FILE"], lang, G["TITLE"] + " — Thorcast.AI", G["DESC"], _ix["TAG"], G.get("H1", G["TERM"]), _ix["META"], "\n".join(_b), cta(lang),
              [_term_ld, _art, _faq_ld], G["TERM"], alternates=[(_LANG_ATTR[l], T_[l]["FILE"]) for l in _GL_LANGS] + [("x-default", T_["en"]["FILE"])])
     _items = "".join(f'<div class="faq-item"><h2><a href="{T_[lang]["FILE"]}" style="color:inherit">{_e(T_[lang]["TERM"])}</a></h2>'
                      f'<p>{_e(T_[lang]["SHORT"])}</p><p><a href="{T_[lang]["FILE"]}" style="color:var(--accent-blue);font-weight:700">{_ix["OPEN"]}</a></p></div>'
