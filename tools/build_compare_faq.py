@@ -129,6 +129,9 @@ for lang, fname, items, title, desc, h1, tag, crumb, other in [
 # ---------- comparisons (EN / ES / PT)
 from alternatives_content import FILES as _ALT_FILES
 _ALT_H1 = {"en": "{n} alternatives", "es": "Alternativas a {n}", "pt": "Alternativas ao {n}"}
+_FMB = {"en": ("thorcast-vs-fico-model-builder.html", "FICO Model Builder and Analytics Workbench vs Thorcast.AI: scorecard modeling"),
+        "es": ("thorcast-vs-fico-model-builder-es.html", "FICO Model Builder y Analytics Workbench vs Thorcast.AI: modelado de scorecards"),
+        "pt": ("thorcast-vs-fico-model-builder-pt.html", "FICO Model Builder e Analytics Workbench vs Thorcast.AI: modelagem de scorecards")}
 for c in COMPARE:
     alts = [("en", cfile(c["base"], "en")), ("es", cfile(c["base"], "es")), ("pt-BR", cfile(c["base"], "pt")), ("x-default", cfile(c["base"], "en"))]
     for lang in LANGS:
@@ -142,6 +145,8 @@ for c in COMPARE:
         others = "".join(f'<li><a href="{cfile(o["base"], lang)}">{html.escape(o[lang]["h1"])}</a></li>' for o in COMPARE if o is not c)
         if c["name"] in _ALT_FILES:  # link to the "Alternatives to <rival>" page
             others = f'<li><a href="{_ALT_FILES[c["name"]][lang]}">{html.escape(_ALT_H1[lang].format(n=c["name"]))}</a></li>' + others
+        if c["name"] == "FICO Platform":  # scorecard-modeling comparison (2026-12-14)
+            others = f'<li><a href="{_FMB[lang][0]}">{html.escape(_FMB[lang][1])}</a></li>' + others
         # Extra feature-by-feature sections and FAQ (tools/compare_extra_content.py, 2026-12-09)
         X = _CX.EXTRA.get(c["name"], {}).get(lang)
         parts = [L["intro"]]
@@ -568,6 +573,8 @@ for _c in [c for c in COMPARE if c["name"] in _ALT.FILES]:
             _b[_fi] = f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq)
             _mi = len(_b) - 1
             _b[_mi] = _b[_mi].replace("</ul>", "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _A3.MORE[lang]) + "</ul>")
+            if _n == "FICO Platform":
+                _b[_mi] = _b[_mi].replace("</ul>", f'<li><a href="{_FMB[lang][0]}">{_e(_FMB[lang][1])}</a></li></ul>')
         _f = _files[lang]
         _ld = [{"@type": "Article", "headline": U["h1"].format(n=_n), "description": U["desc"].format(n=_n), "url": BASE + _f, "inLanguage": _LANG_ATTR[lang],
                 "datePublished": _ALT.DATE, "dateModified": _ALT.DATE, "author": ORG, "publisher": ORG, "image": OG,
