@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dataiku vs DataRobot: diferencias y cómo elegir (2026)</title>
+<meta name="description" content="Dataiku vs DataRobot: qué es cada plataforma, preparación de datos, AutoML, agentes, explicabilidad, despliegue y cómo elegir entre ambas."/>
+<link rel="canonical" href="https://thorcast.ai/dataiku-vs-datarobot-es.html"/>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png"/>
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="Thorcast.AI"/>
+<meta property="og:title" content="Dataiku vs DataRobot: diferencias y cómo elegir (2026)"/>
+<meta property="og:description" content="Dataiku vs DataRobot: qué es cada plataforma, preparación de datos, AutoML, agentes, explicabilidad, despliegue y cómo elegir entre ambas."/>
+<meta property="og:url" content="https://thorcast.ai/dataiku-vs-datarobot-es.html"/>
+<meta property="og:image" content="https://thorcast.ai/assets/images/og-image.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:locale" content="es_LA"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Dataiku vs DataRobot: diferencias y cómo elegir (2026)"/>
+<meta name="twitter:description" content="Dataiku vs DataRobot: qué es cada plataforma, preparación de datos, AutoML, agentes, explicabilidad, despliegue y cómo elegir entre ambas."/>
+<meta name="twitter:image" content="https://thorcast.ai/assets/images/og-image.png"/>
+<style>@media (max-width: 768px){.footer-top{flex-wrap:wrap}.ft-links{flex-wrap:wrap;gap:10px 18px}}</style>
+<style>.article-body ul{margin:0 0 24px;padding-left:22px}.article-body li{font-size:16px;color:#b0b8c8;line-height:1.8;margin:0 0 10px}.article-body a{color:var(--accent-blue)}.uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:8px 0 40px}.uc-card{background:var(--bg-card);border:1px solid var(--border-dark);padding:0 0 16px}.uc-card video{width:100%;display:block;aspect-ratio:16/9;background:#000}.uc-card h3{font-size:16px;font-weight:800;color:var(--text-white);margin:14px 16px 6px;line-height:1.3}.article-body .uc-card p{font-size:14px;margin:0 16px;line-height:1.6}.sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0 40px}.sig{background:var(--bg-card);border:1px solid var(--border-dark);padding:18px}.sig b{display:block;color:var(--text-white);font-size:15px;margin-bottom:6px}.article-body .sig p{font-size:14px;margin:0;line-height:1.6}</style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --accent-blue:      #3ab0f0;
+  --accent-yellow:    #f5a623;
+  --bg-dark:          #0d0f14;
+  --bg-card:          #1e2129;
+  --bg-card-alt:      #1c2030;
+  --bg-card-metric:   #1e2230;
+  --bg-impact:        #1a2035;
+  --nav-bg:           #0a0c10;
+  --ticker-bg:        #111318;
+  --text-white:       #ffffff;
+  --text-light-gray:  #b0b8c4;
+  --text-gray:        #8b9098;
+  --text-body:        #8090a0;
+  --border-dark:      #2a2f3a;
+  --footer-bottom:    #040508;
+  --font:             'Nunito', 'Avenir Next', 'Avenir', sans-serif;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg-dark);
+  color: var(--text-white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav {
+  width: 100%;
+  height: 60px;
+  background: var(--nav-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(42,47,58,0.5);
+}
+.nav-logo {
+  width: 264px;
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.nav-links a {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-light-gray);
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text-white); }
+.nav-cta {
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-cta:hover { background: #2da0e0; transform: translateY(-1px); }
+
+/* ============================================================
+   SECTION 01 – HERO
+   ============================================================ */
+#hero {
+  background: var(--bg-dark);
+  width: 100%;
+}
+.hero-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+  padding: 80px 80px 0 80px;
+  min-height: 760px;
+}
+.hero-left {
+  width: 580px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+.mjo-sphere-hero {
+  position: absolute;
+  top: 208px;
+  left: 50px;
+  width: 112px;
+  height: 112px;
+  border-radius: 56px;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
+.mjo-sphere-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+.hero-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 580px;
+  align-items: center;
+  text-align: center;
+}
+.hero-badge {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--accent-yellow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.headline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  line-height: 0.92;
+  margin-bottom: 4px;
+  align-items: center;
+  text-align: center;
+  margin-left: 22px;
+}
+.h1b-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  line-height: 0.92;
+}
+.mjo-inline {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+  background: #000;
+  margin-right: -8px;
+  margin-left: -32px;
+  flex-shrink: 0;
+  display: inline-block;
+  position: relative;
+  z-index: 1;
+}
+.headline-wrap .h1a {
+  font-size: 59px;
+  font-weight: 900;
+  color: var(--text-white);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.headline-wrap .h1b {
+  font-size: 59px;
+  font-weight: 900;
+  color: var(--accent-blue);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.headline-wrap .h1c {
+  font-size: 59px;
+  font-weight: 900;
+  background: linear-gradient(180deg, #4a4f5c 0%, #8a8f9c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 12px 0 8px;
+  text-align: left;
+}
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 4px;
+}
+.demo-btn {
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 14px 28px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, transform 0.15s;
+}
+.demo-btn:hover { background: #2da0e0; transform: translateY(-1px); }
+.see-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.see-link:hover { opacity: 0.8; }
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 464px;
+  padding-top: 32px;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-num {
+  font-size: 29px;
+  font-weight: 800;
+  color: var(--text-white);
+}
+.stat-num.yellow { color: var(--accent-yellow); }
+.stat-lbl {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  max-width: 120px;
+}
+.hero-right {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-bottom: 0;
+  align-self: stretch;
+  padding-top: 0;
+}
+.saas-screenshot {
+  width: 660px;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  border: 1px solid var(--border-dark);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+
+/* ============================================================
+   TICKER
+   ============================================================ */
+.ticker {
+  width: 100%;
+  height: 40px;
+  background: var(--ticker-bg);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-top: 40px;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+}
+.ticker-track {
+  display: flex;
+  gap: 32px;
+  white-space: nowrap;
+  animation: ticker-scroll 30s linear infinite;
+  padding-left: 40px;
+}
+.ticker-track span {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SECTION BADGE (shared)
+   ============================================================ */
+.section-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.badge-line {
+  width: 28px;
+  height: 2px;
+  background: var(--text-gray);
+  flex-shrink: 0;
+}
+.badge-txt {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SECTION 02 – STORY
+   ============================================================ */
+#story {
+  background: var(--bg-dark);
+  overflow: visible;
+}
+.story-section {
+  padding: 120px 80px;
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+}
+.story-left-anchor {
+  width: 420px;
+  flex-shrink: 0;
+}
+.story-left {
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: flex-start;
+}
+.story-h1a {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.0;
+  margin-top: 8px;
+}
+.story-h1b {
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.0;
+}
+.story-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 796px;
+}
+.story-right p {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.7;
+}
+.impact-box {
+  padding: 16px 20px;
+  background: var(--bg-impact);
+  border-left: 2px solid var(--accent-yellow);
+}
+.impact-box p {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   SECTION 03 – SOLUTIONS
+   ============================================================ */
+#solutions {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+}
+.solutions-hero {
+  padding: 60px 80px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  justify-content: center;
+}
+.sec02-h1a {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.05;
+}
+.sec02-h1b {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.05;
+}
+.sec02-sub {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.6;
+  max-width: 420px;
+  margin-top: 4px;
+}
+.solutions-grid {
+  padding: 0 0 60px;
+}
+.grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.solution-card {
+  background: var(--bg-card-alt);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  border: 1px solid var(--border-dark);
+  transition: border-color 0.2s;
+}
+.solution-card:hover { border-color: rgba(58,176,240,0.3); }
+.card-tag {
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.card-tag.yellow { color: var(--accent-yellow); }
+.card-title-row {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.card-title-white {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-white);
+}
+.card-title-blue {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-blue);
+}
+.card-title-yellow {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+.card-body {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+.card-stats {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+.card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.card-stat-num {
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-white);
+}
+.card-stat-num.yellow { color: var(--accent-yellow); }
+.card-stat-label {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-body);
+  max-width: 120px;
+}
+.card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.pill {
+  padding: 5px 12px;
+  font-size: 9px;
+  font-weight: 400;
+  border-radius: 0;
+}
+.pill-blue {
+  color: var(--accent-blue);
+  border: 1px solid rgba(58,176,240,0.3);
+}
+.pill-yellow {
+  color: var(--accent-yellow);
+  border: 1px solid rgba(245,166,35,0.3);
+}
+
+/* ============================================================
+   SECTION 04 – USE CASES
+   ============================================================ */
+#use-cases {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+}
+.uc-hero {
+  padding: 60px 80px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+}
+.uc-h1a {
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.0;
+}
+.uc-h1b {
+  font-size: 60px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.0;
+}
+.uc-h1c {
+  font-size: 60px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #4a4f5c 0%, #8a8f9c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.0;
+}
+.uc-sub {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.6;
+  max-width: 500px;
+  margin-top: 8px;
+}
+.tabs-row {
+  padding: 0 80px;
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-bottom: 1px solid var(--border-dark);
+  gap: 0;
+}
+.tab-btn {
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-light-gray);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: var(--font);
+  letter-spacing: 0.01em;
+  transition: all 0.2s;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.tab-btn.active {
+  background: var(--accent-blue);
+  color: var(--text-white);
+}
+.tab-btn:not(.active):hover { color: var(--text-white); }
+.uc-content {
+  padding: 40px 80px;
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+.uc-left {
+  width: 700px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.uc-industry {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-gray);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.uc-title {
+  font-size: 35px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.15;
+  white-space: pre-line;
+}
+.uc-desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.65;
+}
+.bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.bullet-item {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--text-white);
+  line-height: 1.5;
+}
+.impact-box-yellow {
+  padding: 16px 20px;
+  background: var(--bg-impact);
+  border-left: 2px solid var(--accent-yellow);
+}
+.impact-box-yellow p {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--accent-yellow);
+  line-height: 1.6;
+}
+.metrics-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.metric-card {
+  background: var(--bg-card-metric);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.metric-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.metric-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.1;
+}
+.metric-value.large { font-size: 35px; }
+.metric-value.medium { font-size: 20px; }
+.metric-bar {
+  width: 100%;
+  height: 3px;
+  margin-top: 2px;
+}
+.metric-bar.blue { background: var(--accent-blue); }
+.metric-bar.yellow { background: var(--accent-yellow); }
+
+/* ============================================================
+   SECTION 05 – HOW IT WORKS
+   ============================================================ */
+#how-it-works {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+  min-height: 800px;
+}
+.hiw-section {
+  padding: 120px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.hiw-badge {
+  padding-top: 0;
+}
+.hiw-title {
+  text-align: center;
+  width: 900px;
+  margin-top: 8px;
+}
+.hiw-h1 {
+  font-size: 65px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.05;
+}
+.hiw-blue {
+  font-size: 65px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.05;
+}
+.hiw-h2 {
+  font-size: 65px;
+  font-weight: 800;
+  background: linear-gradient(180deg, #4a4f5c 0%, #8a8f9c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.05;
+}
+.steps-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  margin-top: 20px;
+}
+.step-icons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  width: 100%;
+}
+.step-icon-frame {
+  width: 72px;
+  height: 72px;
+  border-radius: 36px;
+  overflow: hidden;
+  border: 2px solid var(--accent-blue);
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(58,176,240,0.3);
+}
+.step-icon-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.step-icon-mjo {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--accent-yellow);
+  flex-shrink: 0;
+  box-shadow: 0 0 24px rgba(245,166,35,0.4);
+  background: #000;
+}
+.step-icon-mjo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+.conn-line {
+  flex: 1;
+  height: 2px;
+  background: var(--accent-blue);
+  margin: 0 4px;
+}
+.step-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 19px;
+  width: 100%;
+}
+.step-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.step-num {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-gray);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.step-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.35;
+  white-space: pre-line;
+}
+.step-desc {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   SECTION 06 – MJO
+   ============================================================ */
+#mjo-section {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+  min-height: 876px;
+}
+.mjo-inner {
+  padding: 60px 80px;
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+.mjo-left {
+  width: 560px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: center;
+}
+.mjo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mjo-img-frame {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+}
+.mjo-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+.mjo-name {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-white);
+  margin-top: 8px;
+}
+.mjo-sub-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mjo-desc {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.7;
+}
+.mjo-feats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.feat-row {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+.feat-icon {
+  color: var(--accent-blue);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.feat-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.feat-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-white);
+}
+.feat-desc {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.55;
+  max-width: 400px;
+}
+
+/* CHAT UI */
+.chat-ui {
+  width: 672px;
+  height: 736px;
+  background: #1a1d2e;
+  border-radius: 16px;
+  border: 1px solid #2a3040;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.chat-header {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: 632px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #22c55e;
+  overflow: hidden;
+  background: #000;
+  flex-shrink: 0;
+}
+.chat-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+.chat-info {
+  display: flex;
+  flex-direction: column;
+}
+.chat-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-white);
+}
+.chat-status {
+  font-size: 10px;
+  font-weight: 400;
+  color: #22c55e;
+}
+.chat-divider {
+  position: absolute;
+  top: 62px;
+  left: 20px;
+  width: 632px;
+  height: 1px;
+  background: #2a3040;
+}
+.chat-body {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 20px;
+  overflow: hidden;
+}
+/* user bubble */
+.jp-bubble {
+  background: #3ab0f0;
+  border-radius: 16px 16px 4px 16px;
+  padding: 10px 14px;
+  margin-left: auto;
+  width: fit-content;
+  max-width: 340px;
+  font-size: 11px;
+  color: #fff;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.jp-bubble.first { background: #5bc0f5; }
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.msg-row.user {
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.jp-av {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2980d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.mjo-av {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #000;
+  flex-shrink: 0;
+}
+.mjo-av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+.mjo-bubble {
+  background: #232840;
+  border-radius: 16px 16px 16px 4px;
+  border: 1px solid #2e344a;
+  padding: 12px 14px;
+  max-width: 600px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.mjo-bubble .main-txt { color: #d0d8e8; margin-bottom: 6px; }
+.mjo-bubble .detail-txt { color: #a0b0c8; line-height: 1.4; }
+.mjo-bubble .conf-txt { color: #7888a0; margin-top: 6px; }
+
+/* ============================================================
+   SECTION 02 – STORY (already defined above)
+   ============================================================ */
+
+/* ============================================================
+   SECTION 07 – BLOG
+   ============================================================ */
+#blog {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+}
+.blog-header {
+  padding: 120px 80px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.blog-title-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.blog-h1a {
+  font-size: 65px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.0;
+}
+.blog-h1b {
+  font-size: 65px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.0;
+}
+.view-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-light-gray);
+  cursor: pointer;
+  transition: color 0.2s;
+  padding-bottom: 6px;
+}
+.view-all:hover { color: var(--text-white); }
+.blog-cards {
+  padding: 20px 80px 120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+}
+.blog-card {
+  background: var(--bg-card-alt);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border-dark);
+  transition: border-color 0.2s;
+  height: 256px;
+}
+.blog-card:hover { border-color: rgba(58,176,240,0.3); }
+.bc-tag {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--text-gray);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.bc-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-white);
+  line-height: 1.35;
+}
+.bc-desc {
+  font-size: 10px;
+  font-weight: 400;
+  color: #b0b8c8;
+  line-height: 1.65;
+  flex: 1;
+}
+.bc-meta {
+  font-size: 9px;
+  font-weight: 400;
+  color: var(--accent-yellow);
+}
+
+/* ============================================================
+   SECTION 08 – CTA + FOOTER
+   ============================================================ */
+#cta-footer {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+}
+.cta-section {
+  padding: 120px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  justify-content: center;
+}
+.cta-watermark {
+  font-size: 96px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  background: linear-gradient(90deg, #1e2530 0%, #3a404e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.35;
+  user-select: none;
+  margin-top: 24px;
+}
+.cta-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.cta-badge {
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-gray);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cta-h1 {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--text-white);
+  line-height: 1.05;
+  max-width: 700px;
+}
+.cta-h2 {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--accent-blue);
+  line-height: 1.05;
+  max-width: 700px;
+}
+.cta-sub {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  line-height: 1.65;
+  max-width: 600px;
+  margin-top: 4px;
+}
+.cta-btns {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 8px;
+}
+.cta-btn-primary {
+  background: var(--accent-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 14px 28px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  font-family: var(--font);
+  transition: background 0.2s, transform 0.15s;
+  border: none;
+}
+.cta-btn-primary:hover { background: #2da0e0; transform: translateY(-1px); }
+.cta-btn-outline {
+  background: transparent;
+  color: var(--accent-blue);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 14px 28px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  font-family: var(--font);
+  border: 1px solid var(--accent-blue);
+  transition: background 0.2s, color 0.2s;
+}
+.cta-btn-outline:hover { background: rgba(58,176,240,0.1); }
+
+/* FOOTER */
+.footer {
+  background: var(--bg-dark);
+  border-top: 1px solid var(--border-dark);
+  height: 160px;
+}
+.footer-top {
+  height: 120px;
+  padding: 32px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ft-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.ft-links a {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+  transition: color 0.2s;
+}
+.ft-links a:hover { color: var(--text-white); }
+.ft-contact {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+}
+.footer-bottom {
+  height: 40px;
+  background: var(--footer-bottom);
+  padding: 0 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.footer-bottom span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-light-gray);
+}
+
+/* ============================================================
+   TAB PANEL VISIBILITY
+   ============================================================ */
+.tab-panel { display: none; }
+.tab-panel.active { display: flex; }
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.nav-links a[href$="#tutorials"] { text-transform: uppercase; }
+</style>
+<style>
+#article-hero { background: var(--bg-dark); padding: 80px 80px 60px; border-bottom: 1px solid var(--border-dark); }
+.article-back { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--text-light-gray); letter-spacing: 0.05em; margin-bottom: 40px; transition: color 0.2s; text-decoration: none; }
+.article-back:hover { color: var(--text-white); }
+.article-tag { font-size: 9px; font-weight: 700; color: var(--text-gray); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
+.article-title { font-size: 52px; font-weight: 800; color: var(--text-white); line-height: 1.1; max-width: 860px; margin-bottom: 24px; }
+.article-meta { font-size: 11px; color: var(--accent-yellow); font-weight: 400; }
+#article-body { max-width: 820px; margin: 0 auto; padding: 80px 80px 120px; }
+.article-body h2 { font-size: 26px; font-weight: 800; color: var(--text-white); line-height: 1.2; margin: 56px 0 20px; }
+.article-body p { font-size: 16px; color: #b0b8c8; line-height: 1.8; margin-bottom: 24px; }
+.article-body strong { color: var(--text-white); font-weight: 700; }
+.article-footer-cta { background: var(--bg-card); border: 1px solid var(--border-dark); padding: 40px; margin-top: 80px; font-size: 14px; color: var(--text-light-gray); line-height: 1.7; font-style: italic; }
+.article-footer-cta strong { color: var(--accent-blue); font-style: normal; font-weight: 700; }
+.paper-downloads { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 34px 0 48px; }
+.paper-download { display: flex; flex-direction: column; gap: 10px; padding: 26px; background: var(--bg-card); border: 1px solid var(--border-dark); transition: border-color 0.2s, transform 0.2s; }
+.paper-download:hover { border-color: var(--accent-blue); transform: translateY(-2px); }
+.paper-download-lang { color: var(--accent-yellow); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; }
+.paper-download-title { color: var(--text-white); font-size: 18px; font-weight: 800; line-height: 1.3; }
+.paper-download-meta { color: var(--text-gray); font-size: 12px; }
+.paper-download-link { color: var(--accent-blue); font-size: 13px; font-weight: 800; margin-top: 8px; }
+@media (max-width: 700px) { .paper-downloads { grid-template-columns: 1fr; } .nav { padding: 0 20px; } .nav-logo { width: 140px; } .nav-links { gap: 0; } .nav-links a { display: none; } .nav-cta { padding: 9px 12px; font-size: 10px; } }
+@media (max-width: 900px) { #article-hero { padding: 60px 32px 40px; } .article-title { font-size: 36px; } #article-body { padding: 60px 32px 80px; } }
+</style>
+<style>@media (min-width:1201px){.nav-links .nav-yt{margin-left:-12px}}@media (min-width:1201px) and (max-width:1440px){.nav-links{gap:18px}}@media (min-width:993px) and (max-width:1200px){.nav-links .nav-yt{display:none!important}}</style>
+<style>.cmp-table{width:100%;border-collapse:collapse;margin:8px 0 40px;font-size:14px}.cmp-table th,.cmp-table td{border:1px solid var(--border-dark);padding:12px 14px;text-align:left;vertical-align:top;color:#b0b8c8;line-height:1.6}.cmp-table th{color:var(--text-white);background:var(--bg-card);font-weight:700}.cmp-table td:first-child{color:var(--text-white);font-weight:600;width:24%}.cmp-wrap{overflow-x:auto}.faq-item{border-top:1px solid var(--border-dark);padding:22px 0;scroll-margin-top:90px}.faq-item h2,.faq-item h3{font-size:19px;margin:0 0 10px}.article-body .faq-item p{margin:0}.src{font-size:12px!important;color:var(--text-gray)!important}</style><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Dataiku vs DataRobot: diferencias y cómo elegir", "description": "Dataiku vs DataRobot: qué es cada plataforma, preparación de datos, AutoML, agentes, explicabilidad, despliegue y cómo elegir entre ambas.", "url": "https://thorcast.ai/dataiku-vs-datarobot-es.html", "inLanguage": "es", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": {"@type": "Organization", "@id": "https://thorcast.ai/#organization", "name": "Thorcast.AI", "url": "https://thorcast.ai/", "logo": "https://thorcast.ai/assets/images/thorcast-logo.webp", "email": "info@thorcast.ai"}, "publisher": {"@type": "Organization", "@id": "https://thorcast.ai/#organization", "name": "Thorcast.AI", "url": "https://thorcast.ai/", "logo": "https://thorcast.ai/assets/images/thorcast-logo.webp", "email": "info@thorcast.ai"}, "image": "https://thorcast.ai/assets/images/og-image.png", "about": {"@type": "Thing", "name": "Dataiku vs DataRobot"}}, {"@type": "FAQPage", "inLanguage": "es", "mainEntity": [{"@type": "Question", "name": "¿Cuál es la principal diferencia entre Dataiku y DataRobot?", "acceptedAnswer": {"@type": "Answer", "text": "Dataiku se centra en un espacio colaborativo y gobernado para preparación de datos, machine learning, IA generativa y agentes entre muchos equipos, con recetas visuales y código. DataRobot se centra en un AutoML maduro y en una plataforma para construir, operar y gobernar agentes de IA y modelos predictivos. Ambas se despliegan en la nube o en tus instalaciones."}}, {"@type": "Question", "name": "DataRobot vs Dataiku: ¿cuál es mejor para AutoML?", "acceptedAnswer": {"@type": "Answer", "text": "Ambas ofrecen AutoML con comparación de modelos. DataRobot es conocida por su AutoML maduro, con rankings, muchas familias de algoritmos y restricciones monótonas en algunos modelos. Dataiku combina AutoML con ML visual para predicción, clustering, series de tiempo, ML causal y visión por computador. Pruébalas con los mismos datos y métricas."}}, {"@type": "Question", "name": "¿Cuál es más fácil para usuarios de negocio, Dataiku o DataRobot?", "acceptedAnswer": {"@type": "Answer", "text": "Dataiku está pensada para que expertos de negocio, equipos de datos y TI trabajen juntos, con recetas visuales y una interfaz en lenguaje natural llamada Cobuild. DataRobot está pensada principalmente para organizaciones con equipos de data science. Para compararlas, haz una prueba con las personas que la van a usar."}}, {"@type": "Question", "name": "¿Dataiku o DataRobot incluyen datos de terceros?", "acceptedAnswer": {"@type": "Answer", "text": "En su documentación no encontramos datos de terceros o alternativos incluidos en ninguno de los dos productos. Dataiku se conecta a tus fuentes con decenas de conectores y suma geocodificación; Feature Discovery de DataRobot construye variables a partir de tus propios datasets relacionados."}}, {"@type": "Question", "name": "¿Dataiku y DataRobot pueden funcionar on-premise?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Dataiku funciona como Dataiku Cloud, en tu propio tenant de AWS, Azure o GCP, o como instalación Linux en tus instalaciones, incluso sin conexión a internet. DataRobot funciona como SaaS multi-tenant o single-tenant, en una VPC autogestionada u on-premise, incluso sin conexión."}}, {"@type": "Question", "name": "¿Sirven Dataiku y DataRobot para scoring crediticio?", "acceptedAnswer": {"@type": "Answer", "text": "Ambas pueden construir modelos de crédito. Dataiku publica una Credit Scoring Solution con binning WoE, filtro por IV y scorecard logístico que requiere un plugin; no encontramos inferencia de rechazados ni estrategia de punto de corte en ella. DataRobot ofrece plantillas de documentación orientadas a SR 11-7. Los equipos enfocados solo en riesgo de crédito también pueden evaluar herramientas especializadas como Thorcast.AI."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Thorcast.AI", "item": "https://thorcast.ai/"}, {"@type": "ListItem", "position": 2, "name": "Dataiku vs DataRobot", "item": "https://thorcast.ai/dataiku-vs-datarobot-es.html"}]}]}</script>
+<link rel="alternate" hreflang="en" href="https://thorcast.ai/dataiku-vs-datarobot.html"/>
+<link rel="alternate" hreflang="es" href="https://thorcast.ai/dataiku-vs-datarobot-es.html"/>
+<link rel="alternate" hreflang="pt-BR" href="https://thorcast.ai/dataiku-vs-datarobot-pt.html"/>
+<link rel="alternate" hreflang="x-default" href="https://thorcast.ai/dataiku-vs-datarobot.html"/>
+</head>
+<body>
+<nav class="nav">
+<img alt="Thorcast.AI" class="nav-logo" src="assets/images/thorcast-logo.webp"/>
+<div class="nav-links">
+<a href="index.html#in-action">IN ACTION</a>
+<a href="index.html#solutions">SOLUTIONS</a>
+<a href="index.html#tutorials">HOW IT WORKS</a>
+<a href="index.html#agents">AGENTS</a>
+<a href="index.html#blog">BLOG</a>
+<a class="nav-li" href="https://www.linkedin.com/company/thorcast-ai/" target="_blank" rel="noopener noreferrer" aria-label="Thorcast.AI on LinkedIn" title="Thorcast.AI on LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;padding:0 4px;line-height:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="nav-li nav-yt" href="https://www.youtube.com/@thorcastai" target="_blank" rel="noopener noreferrer" aria-label="Thorcast.AI on YouTube" title="Thorcast.AI on YouTube" style="display:inline-flex;align-items:center;justify-content:center;padding:0 4px;line-height:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+<button class="nav-cta" onclick="document.getElementById('cta-footer').scrollIntoView({behavior:'smooth'})">CONTACT US</button>
+</div>
+</nav>
+<section id="article-hero">
+<a class="article-back" href="es.html">← Volver al inicio</a>
+<div class="article-tag">COMPARATIVA</div>
+<h1 class="article-title">Dataiku vs DataRobot: diferencias y cómo elegir</h1>
+<div class="article-meta">Thorcast.AI · Actualizada el 14 de diciembre de 2026 · 8 min de lectura</div>
+</section>
+<section id="article-body">
+<div class="article-body">
+<div class="article-footer-cta" style="margin:0 0 28px;font-style:normal"><strong>En breve:</strong> Dataiku y DataRobot son plataformas empresariales de IA que funcionan en la nube o en tus instalaciones. Dataiku gira en torno a la preparación de datos colaborativa y el gobierno para muchos equipos, con recetas visuales y código. DataRobot gira en torno a un AutoML maduro y, hoy, a una plataforma para construir, operar y gobernar agentes de IA. Según su documentación, ninguna de las dos incluye datos de terceros.</div>
+<p>Si estás comparando <strong>Dataiku vs DataRobot</strong> (o buscaste <strong>DataRobot vs Dataiku</strong>), seguramente estás eligiendo una plataforma empresarial de machine learning e IA generativa. Las dos tienen trayectoria, cubren el ciclo de vida del modelo desde los datos hasta el despliegue y ofrecen explicabilidad y gobierno. Se diferencian en su origen, en para quién están pensadas y en cómo se empieza.</p><p>Esta página las pone lado a lado usando solo lo que cada proveedor publica en su sitio y su documentación, revisados en noviembre de 2026. <strong>Esta página la escribió Thorcast.AI.</strong> Hacemos una plataforma de analítica predictiva para bancos, aseguradoras, telcos y retail, así que al final explicamos brevemente dónde encajamos en riesgo de crédito. La comparación en sí es neutral: sin puntajes, sin precios y sin afirmaciones que vayan más allá del material de los proveedores.</p>
+<h2>Dataiku vs DataRobot: ficha rápida</h2><div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th><th>Dataiku</th><th>DataRobot</th></tr></thead><tbody><tr><td>Qué es</td><td>Plataforma empresarial para datos, machine learning, IA generativa y agentes, con orquestación y gobierno entre equipos.</td><td>Plataforma empresarial para construir, operar y gobernar agentes de IA y modelos predictivos en muchas industrias.</td></tr><tr><td>Agentes de IA</td><td>Agentes visuales y de código, un Agent Hub, gestión de agentes, la interfaz en lenguaje natural Cobuild y un LLM Mesh entre proveedores de modelos.</td><td>Agent Workforce Platform y un constructor de agentes para crear los tuyos; AutoML y un entorno de IA generativa.</td></tr><tr><td>Preparación de datos</td><td>Recetas visuales (más de 100 transformadores) o Python, R y SQL, con asistentes de IA generativa que convierten pedidos en pasos de preparación.</td><td>Feature Discovery une y agrega tus propios datasets relacionados para crear variables.</td></tr><tr><td>AutoML</td><td>AutoML y ML visual para predicción, clustering, series de tiempo, ML causal y visión por computador, con comparación de modelos.</td><td>AutoML maduro con rankings de modelos, restricciones monótonas en algunos modelos y muchas familias de algoritmos.</td></tr><tr><td>Datos de terceros incluidos</td><td>No encontramos datos de terceros o alternativos incluidos; los datos vienen de tus fuentes mediante decenas de conectores, más geocodificación.</td><td>No encontramos enriquecimiento nativo con datos de terceros; tú aportas tus datos.</td></tr><tr><td>Explicabilidad y documentación</td><td>Explicaciones Shapley e ICE, análisis what-if, reportes de equidad, un generador de documentación de modelos y flujos de gobierno.</td><td>Prediction Explanations (SHAP, XEMP) y plantillas de documentación de cumplimiento orientadas a SR 11-7, exportables a .docx.</td></tr><tr><td>Del score a la decisión</td><td>Optimización genérica del umbral de clasificación y análisis what-if; no encontramos herramientas de política de crédito ni de impacto económico.</td><td>Despliegue, monitoreo y gobierno de modelos y agentes.</td></tr><tr><td>Despliegue</td><td>Dataiku Cloud (SaaS), tu propio tenant de AWS, Azure o GCP, o una instalación Linux en tus instalaciones, incluso sin conexión a internet.</td><td>SaaS multi-tenant o single-tenant, VPC autogestionada u on-premise, incluso sin conexión a internet.</td></tr><tr><td>Cómo empezar</td><td>Prueba en la nube de 14 días y una edición gratuita instalable; precios no publicados.</td><td>Prueba gratuita de 30 días; precios no publicados.</td></tr><tr><td>Para quién conviene</td><td>Grandes empresas con expertos de negocio, equipos de datos y TI trabajando en muchos casos de IA en distintas industrias.</td><td>Grandes empresas con equipos de data science que quieren una sola plataforma para muchos proyectos de IA y agentes.</td></tr></tbody></table></div><p class="src">Fuentes (sitios y documentación de cada proveedor, revisados en noviembre de 2026). Dataiku: <a href="https://www.dataiku.com/product/" target="_blank" rel="noopener noreferrer">product</a> · <a href="https://www.dataiku.com/product/data-preparation/" target="_blank" rel="noopener noreferrer">data preparation</a> · <a href="https://www.dataiku.com/product/machine-learning/" target="_blank" rel="noopener noreferrer">machine learning</a> · <a href="https://knowledge.dataiku.com/latest/solutions/financial-services/solution-credit-scoring.html" target="_blank" rel="noopener noreferrer">credit scoring solution</a> · <a href="https://doc.dataiku.com/dss/latest/machine-learning/supervised/explanations.html" target="_blank" rel="noopener noreferrer">explanations</a> · <a href="https://doc.dataiku.com/dss/latest/installation/index.html" target="_blank" rel="noopener noreferrer">installation</a> · <a href="https://www.dataiku.com/product/get-started/" target="_blank" rel="noopener noreferrer">get started</a>. DataRobot: <a href="https://www.datarobot.com/" target="_blank" rel="noopener noreferrer">datarobot.com</a> · <a href="https://www.datarobot.com/platform/deployment-self-managed/" target="_blank" rel="noopener noreferrer">self-managed deployment</a> · <a href="https://www.datarobot.com/trial/" target="_blank" rel="noopener noreferrer">trial</a> · <a href="https://docs.datarobot.com/en/modeling/analyze-models/understand/pred-explain/predex-overview.html" target="_blank" rel="noopener noreferrer">prediction explanations</a> · <a href="https://docs.datarobot.com/en/modeling/analyze-models/compliance/compliance.html" target="_blank" rel="noopener noreferrer">compliance documentation</a> · <a href="https://docs.datarobot.com/en/data/transform-data/feature-discovery/index.html" target="_blank" rel="noopener noreferrer">Feature Discovery</a>. Dataiku es una marca registrada de su titular. DataRobot es una marca registrada de su titular.</p>
+<h2>Qué es Dataiku</h2><p>Plataforma empresarial para datos, machine learning, IA generativa y agentes, con orquestación y gobierno entre equipos. Su punto de partida es el proyecto compartido: expertos de negocio, equipos de datos y TI trabajan en el mismo lugar, con recetas visuales para quienes prefieren no programar y Python, R o SQL para quienes sí lo hacen.</p><p>En preparación de datos, Dataiku ofrece más de 100 transformadores en sus recetas visuales, con asistentes de IA generativa que convierten un pedido en pasos de preparación. En modelado cubre predicción, clustering, series de tiempo, ML causal y visión por computador, con comparación de modelos. En IA generativa suma agentes visuales y de código, un Agent Hub, gestión de agentes, la interfaz en lenguaje natural Cobuild y un LLM Mesh que funciona entre distintos proveedores de modelos.</p><p>Para crédito, Dataiku publica una Credit Scoring Solution empaquetada con binning WoE, filtro por IV, scorecard logístico y chequeos de equidad; requiere un plugin. Puedes partir con una prueba en la nube de 14 días o con una edición gratuita instalable.</p>
+<h2>Qué es DataRobot</h2><p>Plataforma empresarial para construir, operar y gobernar agentes de IA y modelos predictivos en muchas industrias. DataRobot se hizo conocida por su AutoML, que sigue siendo el centro del producto: rankings de modelos, muchas familias de algoritmos y restricciones monótonas en algunos modelos.</p><p>Hoy DataRobot también se posiciona en torno a los agentes de IA, con su Agent Workforce Platform, un constructor de agentes para crear los tuyos y un entorno de IA generativa. En preparación de datos, Feature Discovery une y agrega tus propios datasets relacionados para crear variables. En explicabilidad ofrece Prediction Explanations (SHAP y XEMP) y plantillas de documentación de cumplimiento orientadas a SR 11-7, exportables a .docx.</p><p>DataRobot se puede desplegar como SaaS multi-tenant o single-tenant, en una VPC autogestionada u on-premise, incluso en entornos sin conexión a internet. Ofrece una prueba gratuita de 30 días.</p>
+<h2>Fortalezas y puntos a considerar</h2><h3>Dataiku: fortalezas</h3><ul><li>Un solo espacio gobernado para datos, machine learning, IA generativa y agentes, compartido por usuarios de negocio y técnicos.</li><li>Recetas visuales y código lado a lado, con asistentes de IA generativa para preparar datos.</li><li>Amplio alcance de modelado: predicción, clustering, series de tiempo, ML causal y visión por computador.</li><li>Explicaciones Shapley e ICE, análisis what-if, reportes de equidad y un generador de documentación de modelos.</li><li>Despliegue flexible (SaaS, tu propio tenant en la nube o Linux en tus instalaciones, incluso sin conexión) y una edición gratuita para empezar.</li></ul><h3>Dataiku: puntos a considerar</h3><ul><li>No encontramos datos de terceros o alternativos incluidos; los datos vienen de tus fuentes mediante sus conectores, más geocodificación.</li><li>La Credit Scoring Solution requiere un plugin, y no encontramos en ella inferencia de rechazados ni estrategia de punto de corte.</li><li>El apoyo a la decisión es la optimización genérica del umbral de clasificación y el análisis what-if; no encontramos herramientas de política de crédito ni de impacto económico.</li><li>Está pensada principalmente para grandes empresas con muchos casos de IA entre equipos; los precios no son públicos.</li></ul><h3>DataRobot: fortalezas</h3><ul><li>AutoML maduro con rankings de modelos, muchas familias de algoritmos y restricciones monótonas en algunos modelos.</li><li>Una plataforma y un constructor de agentes para equipos que quieren crear y gobernar sus propios agentes de IA.</li><li>Feature Discovery para construir variables a partir de tablas relacionadas que ya tienes.</li><li>Prediction Explanations (SHAP, XEMP) y plantillas de documentación orientadas a SR 11-7, exportables a .docx.</li><li>Despliegue desde SaaS hasta VPC autogestionada y on-premise sin conexión, más una prueba gratuita de 30 días.</li></ul><h3>DataRobot: puntos a considerar</h3><ul><li>No encontramos enriquecimiento nativo con datos de terceros; tú aportas tus datos.</li><li>Su capa de decisión es el despliegue, monitoreo y gobierno de modelos y agentes, así que las reglas y políticas de negocio quedan en tus propios procesos.</li><li>Está pensada principalmente para grandes empresas con equipos de data science y muchos proyectos de IA y agentes; los precios no son públicos.</li></ul>
+<h2>Elige Dataiku si…</h2><ul><li>Quieres una sola plataforma gobernada para datos, machine learning, IA generativa y agentes, para muchos equipos y casos de uso.</li><li>Necesitas gobierno empresarial a escala: inventario de IA, aprobaciones, linaje y monitoreo, con un LLM Mesh entre proveedores.</li><li>Quieres partir con una edición gratuita o una prueba de 14 días y conectarte a muchas plataformas de datos existentes.</li></ul>
+<h2>Elige DataRobot si…</h2><ul><li>Necesitas una sola plataforma empresarial para muchos tipos de IA, incluido construir y gobernar tus propios agentes.</li><li>Tienes un equipo de data science con experiencia y pipelines de datos existentes, y quieres probarla por tu cuenta 30 días.</li><li>Necesitas despliegue SaaS, en VPC o sin conexión de un gran proveedor, para muchas unidades de negocio.</li></ul>
+<h2>Dónde encaja Thorcast.AI en riesgo de crédito</h2><p>Dataiku y DataRobot son plataformas horizontales: sirven a muchas industrias y a muchos tipos de IA. Thorcast.AI es más acotada. Es una plataforma de analítica predictiva para bancos, aseguradoras, telcos y retail, donde agentes de IA llevan un modelo desde los datos crudos hasta una decisión de negocio:</p><ul><li><strong>NORA</strong> prepara los datos, y <strong>MJÖ</strong> construye y compara los modelos, los explica en lenguaje simple y redacta reportes listos para auditoría.</li><li>La <strong>Data Enrichment Network</strong> condensa más de 3.000 datos en 261 señales (Core Signals, Deep Signals, Geo Intelligence y Credit Bureau). En 68 modelos de 12 países, los datos alternativos subieron el Gini en una mediana de 35 % según la experiencia de nuestro equipo fundador (<a href="preguntas-frecuentes.html#gini-uplift">cómo lo medimos</a>).</li><li><strong>Champion–Challenger</strong> con impacto económico y <strong>capas de decisión</strong> convierten un score en una política de crédito.</li><li>La preparación de datos, el entrenamiento y el scoring pueden correr en tu propia infraestructura, así que los datos sensibles pueden quedarse ahí. Una prueba de concepto toma alrededor de una hora.</li></ul><p>Para ver el detalle función por función, revisa <a href="thorcast-vs-dataiku-es.html">Thorcast.AI vs Dataiku</a> y <a href="thorcast-vs-datarobot-es.html">Thorcast.AI vs DataRobot</a>.</p>
+<h2>Cómo decidir: una evaluación en 5 pasos</h2><ol><li><strong>Anota los casos de uso de los próximos 12 a 24 meses.</strong> Muchos proyectos de IA en distintas áreas apuntan a una plataforma horizontal; una o dos decisiones de alto valor, como la aprobación de crédito o la fuga de clientes, apuntan a una herramienta enfocada.</li><li><strong>Define quién hará el trabajo.</strong> Lista a los data scientists, analistas y expertos de negocio que construirán y mantendrán los modelos, y revisa si la interfaz de cada plataforma (visual, código, agentes) les calza.</li><li><strong>Haz la misma prueba con los mismos datos.</strong> Usa un mismo dataset histórico, el mismo objetivo, la misma partición temporal y las mismas métricas (por ejemplo Gini, KS o lift). Ambos ofrecen pruebas: 14 días en Dataiku Cloud y 30 días en DataRobot.</li><li><strong>Contrasta la documentación y el despliegue con tus normas.</strong> Pide a tu equipo de riesgo de modelos o de cumplimiento que revise las explicaciones y los documentos generados, y confirma la opción de despliegue (SaaS, tu nube, on-premise, sin conexión) que exige seguridad.</li><li><strong>Mide la decisión, no solo el modelo.</strong> Estima cuánto vale el mejor modelo en aprobaciones, pérdidas o clientes retenidos, y cómo el score se convierte en una regla en producción. Luego pide una cotización por escrito a cada proveedor, ya que ninguno publica precios.</li></ol>
+<h2>Preguntas frecuentes</h2><div class="faq-item"><h3>¿Cuál es la principal diferencia entre Dataiku y DataRobot?</h3><p>Dataiku se centra en un espacio colaborativo y gobernado para preparación de datos, machine learning, IA generativa y agentes entre muchos equipos, con recetas visuales y código. DataRobot se centra en un AutoML maduro y en una plataforma para construir, operar y gobernar agentes de IA y modelos predictivos. Ambas se despliegan en la nube o en tus instalaciones.</p></div><div class="faq-item"><h3>DataRobot vs Dataiku: ¿cuál es mejor para AutoML?</h3><p>Ambas ofrecen AutoML con comparación de modelos. DataRobot es conocida por su AutoML maduro, con rankings, muchas familias de algoritmos y restricciones monótonas en algunos modelos. Dataiku combina AutoML con ML visual para predicción, clustering, series de tiempo, ML causal y visión por computador. Pruébalas con los mismos datos y métricas.</p></div><div class="faq-item"><h3>¿Cuál es más fácil para usuarios de negocio, Dataiku o DataRobot?</h3><p>Dataiku está pensada para que expertos de negocio, equipos de datos y TI trabajen juntos, con recetas visuales y una interfaz en lenguaje natural llamada Cobuild. DataRobot está pensada principalmente para organizaciones con equipos de data science. Para compararlas, haz una prueba con las personas que la van a usar.</p></div><div class="faq-item"><h3>¿Dataiku o DataRobot incluyen datos de terceros?</h3><p>En su documentación no encontramos datos de terceros o alternativos incluidos en ninguno de los dos productos. Dataiku se conecta a tus fuentes con decenas de conectores y suma geocodificación; Feature Discovery de DataRobot construye variables a partir de tus propios datasets relacionados.</p></div><div class="faq-item"><h3>¿Dataiku y DataRobot pueden funcionar on-premise?</h3><p>Sí. Dataiku funciona como Dataiku Cloud, en tu propio tenant de AWS, Azure o GCP, o como instalación Linux en tus instalaciones, incluso sin conexión a internet. DataRobot funciona como SaaS multi-tenant o single-tenant, en una VPC autogestionada u on-premise, incluso sin conexión.</p></div><div class="faq-item"><h3>¿Sirven Dataiku y DataRobot para scoring crediticio?</h3><p>Ambas pueden construir modelos de crédito. Dataiku publica una Credit Scoring Solution con binning WoE, filtro por IV y scorecard logístico que requiere un plugin; no encontramos inferencia de rechazados ni estrategia de punto de corte en ella. DataRobot ofrece plantillas de documentación orientadas a SR 11-7. Los equipos enfocados solo en riesgo de crédito también pueden evaluar herramientas especializadas como Thorcast.AI.</p></div>
+<h2>Sigue leyendo</h2><ul><li><a href="thorcast-vs-dataiku-es.html">Thorcast.AI vs Dataiku</a></li><li><a href="thorcast-vs-datarobot-es.html">Thorcast.AI vs DataRobot</a></li><li><a href="alternativas-a-dataiku.html">Alternativas a Dataiku</a></li><li><a href="alternativas-a-datarobot.html">Alternativas a DataRobot</a></li><li><a href="como-elegir-software-scoring-crediticio.html">Cómo elegir software de scoring crediticio</a></li><li><a href="plataforma-automl.html">Plataforma de AutoML para banca y seguros</a></li><li><a href="software-decision-de-credito.html">Software de decisión de crédito</a></li></ul>
+</div>
+<div class="article-footer-cta"><strong>Pruébalo con tus datos</strong> — una prueba de concepto toma alrededor de una hora: enriquecemos una muestra, entrenamos un modelo desafiante y lo comparamos con tu score actual. <a href="tutorials-es.html" style="color: var(--accent-blue); font-style: normal; font-weight: 700;">Ver los tutoriales →</a> · <a href="mailto:info@thorcast.ai" style="color: var(--accent-blue); font-style: normal; font-weight: 700;">info@thorcast.ai</a></div>
+</section>
+<section id="cta-footer">
+<div class="cta-section">
+<div class="cta-content reveal">
+<span class="cta-badge">GET STARTED</span>
+<p class="cta-h1">Ready to predict</p>
+<p class="cta-h2">with confidence?</p>
+<p class="cta-sub">See how Thorcast.AI performs on your data. No migration, no risk – just better predictions from day one.</p>
+<div class="cta-btns">
+<button class="cta-btn-primary">Request a Demo</button>
+<button class="cta-btn-outline">Talk to Sales</button>
+</div>
+</div>
+<span class="cta-watermark">THORCAST.AI</span>
+</div>
+<footer class="footer">
+<div class="footer-top">
+<div class="ft-links">
+<a href="index.html#in-action">In Action</a>
+<a href="index.html#solutions">Solutions</a>
+<a href="index.html#tutorials">How it Works</a>
+<a href="index.html#agents">Agents</a>
+<a href="index.html#blog">Blog</a>
+<a href="tutorials.html">Tutorials</a>
+<a href="about.html">Our Story</a>
+<a href="#">Privacy Policy</a>
+<a href="#">Accessibility</a>
+<a href="#">Terms</a>
+</div>
+<span class="ft-contact"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="61080f070e2115090e13020012154f0008">[email&#160;protected]</a></span>
+</div>
+<div class="footer-bottom">
+<span>© 2026 THORCAST.AI – All rights reserved.</span>
+</div>
+</footer>
+</section>
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0f28342bcdba43e29fcfae8653cf7dcc"}'></script><!-- End Cloudflare Web Analytics -->
+<script>window.addEventListener('load',function(){var h=location.hash,e=h&&document.getElementById(h.slice(1));if(e)setTimeout(function(){e.scrollIntoView({behavior:'auto'});},150);});</script>
+</body>
+</html>

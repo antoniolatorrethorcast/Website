@@ -231,6 +231,12 @@ for lang, G in _GUIDES.items():
     page(G.FILE, lang, G.TITLE, G.DESC, G.TAG, G.H1, G.META, "\n".join(_g), cta(lang), [_article_ld(G, lang), _list_ld, _gfaq_ld], G.CRUMB, alternates=_alts(_GUIDES))
 
 _CHURN = {"es": churn_guide_content, "en": churn_guide_content_en, "pt": churn_guide_content_pt}
+_CHURN_INS = {"en": ("churn-management-insurance.html", "Churn management in insurance: measure, predict and retain"),
+              "es": ("gestion-de-churn-en-seguros.html", "Gestión del churn en seguros: medir, predecir y retener"),
+              "pt": ("gestao-de-churn-em-seguros.html", "Gestão de churn em seguros: medir, prever e reter")}  # SEO phase 3
+for _l, _m in _CHURN.items():
+    if _CHURN_INS[_l] not in _m.MORE:
+        _m.MORE = list(_m.MORE) + [_CHURN_INS[_l]]
 for lang, C in _CHURN.items():
     _c = [C.INTRO, f"<h2>{C.DEF_H}</h2>{C.DEF_P}"]
     _c += [f'<div class="faq-item"><h3>{_e(n)}</h3><p>{_e(t)}</p></div>' for n, t in C.DEFS]
@@ -432,6 +438,9 @@ def _ri_video_ld(lang):
 import glossary_content as _GLC
 import seo_phase2 as _SEO2
 _SEO2.apply_all(_GLC, _TOPICS)  # phase-2 SEO expansions (2026-12-14)
+for _l, _m in _TOPICS.items():  # SEO phase 3: link churn-in-insurance from churn prediction software
+    if hasattr(_m, "CHURNSW") and _CHURN_INS[_l] not in _m.CHURNSW["MORE"]:
+        _m.CHURNSW["MORE"] = list(_m.CHURNSW["MORE"]) + [_CHURN_INS[_l]]
 _GL_BACK = {"DELINQ": [_GLC.VINTAGE, _GLC.ROLL, _GLC.RISKMODEL, _GLC.CHARGEOFF, _GLC.BADRATE], "CUTOFF": [_GLC.CHAMP, _GLC.KS, _GLC.SCORECARD, _GLC.CONFUSION, _GLC.BADRATE], "REJECT": [_GLC.CHAMP, _GLC.ALTDATA, _GLC.CALIB, _GLC.SWAPSET], "CREDITDEC": [_GLC.CHAMP, _GLC.PSI, _GLC.RISKMODEL, _GLC.PD, _GLC.SHAP], "AUTOML": [_GLC.WOE, _GLC.PSI, _GLC.GINI, _GLC.LEAKAGE, _GLC.SHAP, _GLC.DRIFT, _GLC.OVERFIT], "COLLECT": [_GLC.CHAMP, _GLC.ROLL, _GLC.LGD, _GLC.PROPENSITY, _GLC.CHARGEOFF], "CHAMPGUIDE": [_GLC.GINI, _GLC.CONFUSION, _GLC.DRIFT, _GLC.SWAPSET], "THINFILE": [_GLC.GINI, _GLC.SHAP], "CHURNWHAT": [_GLC.LIFT, _GLC.CLTV], "CHURNSW": [_GLC.LIFT, _GLC.LEAKAGE, _GLC.DRIFT, _GLC.CLTV, _GLC.PROPENSITY], "OPSTELCO": [], "CROSSSELL": [], "PRICING": [_GLC.CALIB, _GLC.LEAKAGE, _GLC.OVERFIT, _GLC.SHAP], "GROUPLIFE": [_GLC.ALTDATA, _GLC.LEAKAGE, _GLC.SHAP, _GLC.CALIB], "LEADS": [_GLC.PROPENSITY, _GLC.LIFT, _GLC.GINI, _GLC.LEAKAGE], "LONGEVITY": [_GLC.CALIB, _GLC.DRIFT, _GLC.OVERFIT, _GLC.SHAP], "QUOTA": [_GLC.LIFT, _GLC.PROPENSITY, _GLC.GINI, _GLC.CONFUSION], "CLTVACQ": [_GLC.CLTV, _GLC.PROPENSITY, _GLC.LIFT, _GLC.LEAKAGE], "AGENTSCREDIT": [_GLC.LEAKAGE, _GLC.CHAMP, _GLC.GINI, _GLC.OVERFIT], "AGENTGOV": [_GLC.PSI, _GLC.DRIFT, _GLC.CHAMP, _GLC.LEAKAGE]}
 
 
@@ -506,6 +515,12 @@ for lang in _GL_LANGS:
 
 # ---------- "Alternatives to <rival>" (EN / ES / PT)
 import alternatives_content as _ALT
+try:  # SEO phase 3 (2026-12-14): richer alternatives pages + FICO / Provenir alternatives
+    from seo_phase3 import alt_content as _A3
+    _ALT.FILES.update(_A3.NEW_FILES)
+    _ALT.RIVAL.update(_A3.NEW_RIVAL)
+except ImportError:
+    _A3 = None
 _OR = {"en": " or ", "es": " o ", "pt": " ou "}
 for _c in [c for c in COMPARE if c["name"] in _ALT.FILES]:
     _n, _files = _c["name"], _ALT.FILES[_c["name"]]
@@ -528,11 +543,64 @@ for _c in [c for c in COMPARE if c["name"] in _ALT.FILES]:
               f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq),
               f"<h2>{_e(U['more_h'])}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _more) + "</ul>"]
         _b[0] = f'<p style="font-size:18px">{_e(R["why"])}</p>'
+        if _A3:
+            _P = _A3.PROFILES
+            _names = [x for x in _A3.ORDER if x != _n]
+            _vs = {o["name"]: cfile(o["base"], lang) for o in COMPARE}
+            _prof = "".join(
+                f'<div class="faq-item"><h3>{_e(x)}</h3><p>{_e(_P[x][lang]["what"])}</p><ul>'
+                f'<li><strong>{_A3.UI[lang]["best"]}</strong> {_e(_P[x][lang]["best_for"])}</li>'
+                f'<li><strong>{_A3.UI[lang]["strengths"]}</strong> {_e(_P[x][lang]["strengths"])}</li>'
+                f'<li><strong>{_A3.UI[lang]["consider"]}</strong> {_e(_P[x][lang]["consider"])}</li></ul>'
+                + (f'<p><a href="{_vs[x]}">{_A3.UI[lang]["vs_link"].format(n=_e(x))}</a></p>' if x in _vs else "") + "</div>"
+                for x in _names)
+            _t3 = (f'<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th>' + "".join(f"<th>{h}</th>" for h in _A3.TABLE_COLS[lang]) + "</tr></thead><tbody>"
+                   + "".join(f"<tr><td><strong>{_e(x)}</strong></td>" + "".join(f"<td>{_e(v)}</td>" for v in _A3.TABLE[x][lang]) + "</tr>" for x in [_n] + _names)
+                   + "</tbody></table></div>")
+            _top = _A3.TOP[_n][lang]
+            _b.insert(1, f"<h2>{_e(_A3.UI[lang]['top_h'])}</h2><ul>" + "".join(f"<li><strong>{_e(k)}:</strong> {_e(v)}</li>" for k, v in _top) + "</ul>")
+            _b.insert(3, f"<h2>{_e(_A3.UI[lang]['list_h'].format(n=_n))}</h2>" + _prof)
+            _b.insert(4, f"<h2>{_e(_A3.UI[lang]['table_h'].format(n=_n))}</h2>" + _t3 + f'<p class="src">{_A3.UI[lang]["table_note"]}</p>')
+            _i = next(i for i, x in enumerate(_b) if x.startswith(f"<h2>{_e(U['eval_h'])}</h2>"))
+            _b.insert(_i, f"<h2>{_e(_A3.UI[lang]['how_h'])}</h2>" + _A3.UI[lang]["how"])
+            _faq = _faq + list(_A3.EXTRA_FAQ[_n][lang])
+            _fi = next(i for i, x in enumerate(_b) if x.startswith(f"<h2>{_e(U['faq_h'])}</h2>"))
+            _b[_fi] = f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq)
+            _mi = len(_b) - 1
+            _b[_mi] = _b[_mi].replace("</ul>", "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _A3.MORE[lang]) + "</ul>")
         _f = _files[lang]
         _ld = [{"@type": "Article", "headline": U["h1"].format(n=_n), "description": U["desc"].format(n=_n), "url": BASE + _f, "inLanguage": _LANG_ATTR[lang],
                 "datePublished": _ALT.DATE, "dateModified": _ALT.DATE, "author": ORG, "publisher": ORG, "image": OG,
                 "about": [{"@type": "SoftwareApplication", "name": "Thorcast.AI", "applicationCategory": "BusinessApplication", "url": BASE},
                           {"@type": "SoftwareApplication", "name": _n, "applicationCategory": "BusinessApplication", "url": _c["url"]}]},
                {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]}]
-        page(_f, lang, U["title"].format(n=_n), U["desc"].format(n=_n), U["tag"], U["h1"].format(n=_n), U["meta"], "\n".join(_b), cta(lang), _ld,
+        if _A3:
+            _ld[0]["dateModified"] = "2026-12-14"
+            _ld[1]["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]
+        _ttl = _A3.TITLES[_n][lang] if _A3 else U["title"].format(n=_n)
+        _meta = _A3.UI[lang]["meta"] if _A3 else U["meta"]
+        page(_f, lang, _ttl, U["desc"].format(n=_n), U["tag"], U["h1"].format(n=_n), _meta, "\n".join(_b), cta(lang), _ld,
              U["crumb"].format(n=_n), alternates=[(_LANG_ATTR[l], _files[l]) for l in LANGS] + [("x-default", _files["en"])])
+
+
+# ---------- SEO phase 3 (2026-12-14): new standalone pages (Dataiku vs DataRobot, churn in insurance)
+import importlib as _il, pkgutil as _pk, seo_phase3 as _S3
+for _m in sorted(m.name for m in _pk.iter_modules(_S3.__path__)):
+    _mod = _il.import_module(f"seo_phase3.{_m}")
+    if not hasattr(_mod, "PAGES"):
+        continue
+    _P3 = _mod.PAGES
+    _alts3 = [(_LANG_ATTR[l], _P3[l]["FILE"]) for l in ("en", "es", "pt")] + [("x-default", _P3["en"]["FILE"])]
+    for lang, G in _P3.items():
+        _b = [G.get("INTRO", "")] + [(f"<h2>{_e(h)}</h2>" if h else "") + x for h, x in G["SECTIONS"]]
+        if G.get("DEF"):
+            _b.insert(0, f'<div class="article-footer-cta" style="margin:0 0 28px;font-style:normal"><strong>{ {"en": "In short", "es": "En breve", "pt": "Em resumo"}[lang] }:</strong> {G["DEF"]}</div>')
+        _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
+                  + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in G["FAQ"]))
+        _b.append(f"<h2>{ {'en': 'Keep reading', 'es': 'Sigue leyendo', 'pt': 'Continue lendo'}[lang] }</h2><ul>"
+                  + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in G["MORE"]) + "</ul>")
+        _ld3 = [{"@type": "Article", "headline": G["H1"], "description": G["DESC"], "url": BASE + G["FILE"], "inLanguage": _LANG_ATTR[lang],
+                 "datePublished": "2026-12-14", "dateModified": "2026-12-14", "author": ORG, "publisher": ORG, "image": OG, "about": {"@type": "Thing", "name": G["ABOUT"]}},
+                {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in G["FAQ"]]}]
+        page(G["FILE"], lang, G["TITLE"], G["DESC"], G["TAG"], G["H1"], G["META"], "\n".join(_b), cta(lang), _ld3, G["CRUMB"], alternates=_alts3)
