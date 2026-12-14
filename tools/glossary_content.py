@@ -185,7 +185,7 @@ WOE = {
              ("Why do scorecards use WoE?", "Replacing each bin by its WoE makes the variable monotonic and linear in the log-odds, which suits logistic regression and makes each points allocation easy to explain to validators and regulators."),
              ("Is a higher IV always better?", "No. Above about 0.5 the variable may be leaking information about the outcome; check how and when it is captured before using it.")],
         MORE=[("population-stability-index.html", "Population Stability Index (PSI)"), ("vintage-analysis.html", "Vintage analysis"),
-              ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software"), ("automl-platform.html", "AutoML platform for banking, insurance and telco"), ("glossary.html", "Full glossary")]),
+              ("how-to-choose-credit-scoring-software.html", "Credit scoring software: how to choose"), ("automl-platform.html", "AutoML platform for banking, insurance and telco"), ("glossary.html", "Full glossary")]),
     "es": dict(
         FILE="peso-de-la-evidencia-woe.html", TERM="Peso de la evidencia (WoE) y valor de información (IV)",
         TITLE="Peso de la evidencia (WoE) y valor de información (IV): fórmula y ejemplo",
@@ -224,7 +224,7 @@ WOE = {
              ("¿Por qué los scorecards usan WoE?", "Reemplazar cada tramo por su WoE deja la variable monótona y lineal en el logaritmo de las chances, lo que calza con la regresión logística y hace fácil explicar los puntajes a validadores y reguladores."),
              ("¿Un IV más alto siempre es mejor?", "No. Sobre 0,5 aproximadamente la variable puede estar filtrando información del resultado; revisa cómo y cuándo se captura antes de usarla.")],
         MORE=[("indice-de-estabilidad-poblacional.html", "Índice de estabilidad poblacional (PSI)"), ("analisis-de-cosechas-vintage.html", "Análisis de cosechas (vintage)"),
-              ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio"), ("plataforma-automl.html", "Plataforma de AutoML para banca, seguros y telco"), ("glosario.html", "Glosario completo")]),
+              ("como-elegir-software-scoring-crediticio.html", "Software de scoring crediticio: cómo elegir"), ("plataforma-automl.html", "Plataforma de AutoML para banca, seguros y telco"), ("glosario.html", "Glosario completo")]),
     "pt": dict(
         FILE="peso-da-evidencia-woe.html", TERM="Peso da evidência (WoE) e valor de informação (IV)",
         TITLE="Peso da evidência (WoE) e valor de informação (IV): fórmula e exemplo",
@@ -263,7 +263,7 @@ WOE = {
              ("Por que os scorecards usam WoE?", "Substituir cada faixa pelo seu WoE deixa a variável monotônica e linear no log das chances, o que combina com a regressão logística e facilita explicar os pontos a validadores e reguladores."),
              ("Um IV maior é sempre melhor?", "Não. Acima de 0,5, aproximadamente, a variável pode estar vazando informação do resultado; verifique como e quando ela é capturada antes de usá-la.")],
         MORE=[("indice-de-estabilidade-populacional.html", "Índice de estabilidade populacional (PSI)"), ("analise-de-safras-vintage.html", "Análise de safras (vintage)"),
-              ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring"), ("plataforma-de-automl.html", "Plataforma de AutoML para bancos, seguros e telecom"), ("glossario.html", "Glossário completo")]),
+              ("como-escolher-software-de-credit-scoring.html", "Software de credit scoring: como escolher"), ("plataforma-de-automl.html", "Plataforma de AutoML para bancos, seguros e telecom"), ("glossario.html", "Glossário completo")]),
 }
 
 # ---------------------------------------------------------------- Vintage
@@ -1907,3 +1907,202 @@ BADRATE = {
 }
 
 TERMS = [PSI, WOE, VINTAGE, CHAMP, RISKMODEL, ALTDATA, GINI, KS, ROLL, PD, SCORECARD, LGD, LEAKAGE, LIFT, CALIB, CONFUSION, DRIFT, SHAP, EAD, CHARGEOFF, SWAPSET, OVERFIT, CLTV, PROPENSITY, BADRATE]
+
+
+# ---------------------------------------------------------------- 2026-12-14: alternative data page becomes a full guide
+# Search Console (3 months to 14/12): "alternative credit scoring" pos 33, "alternative data credit scoring" pos 37,
+# "alternative credit scoring api" pos 20. The 816-word glossary entry was too thin against long guides.
+def _altdata_expand():
+    def sec(lang, head):
+        return next(x for h, x in ALTDATA[lang]["SECTIONS"] if h == head)
+
+    # ---------- EN
+    E = ALTDATA["en"]
+    E.update(
+        TITLE="Alternative Credit Scoring: How Alternative Data Works (2026 Guide)",
+        H1="Alternative credit scoring: how alternative data works (2026 guide)",
+        DESC="Alternative credit scoring explained: how alternative data works, its sources, measured lift, regulation and consent, API and batch delivery, and use cases.",
+        MODIFIED="2026-12-14")
+    E["SECTIONS"] = [
+        ("How alternative credit scoring works, step by step",
+         ol(["<strong>Start from a key you already have.</strong> An email, a phone number, an address or a tax ID from the application or the customer file.",
+             "<strong>Enrich it.</strong> The key is matched to alternative data sources and turned into model-ready signals: contact quality, digital footprint, location, and transactions when the customer shares them.",
+             "<strong>Train or update the model.</strong> The new signals are combined with the bureau and your internal history in a credit risk model, usually a scorecard or a gradient-boosted model.",
+             "<strong>Measure the lift.</strong> The new model is compared with the current one on the same population before anything changes in production.",
+             "<strong>Decide.</strong> The score feeds a decision layer (a cutoff, or rules by segment) that turns risk into approve, review or decline.",
+             "<strong>Monitor.</strong> Signal stability and model performance are tracked, because alternative sources can change over time."])),
+        ("Common types of alternative data",
+         table(["Family", "Examples", "What it adds"],
+               [["Contact data quality", "Whether an email or phone is valid, its age and carrier", "Consistency and stability of the applicant's identity"],
+                ["Digital footprint", "Which types of platforms an email or phone is linked to", "Signals for people with little or no credit history"],
+                ["Location", "Area profile, points of interest and access around an address", "Context of where the person lives or the business operates"],
+                ["Telco and utility payments", "Mobile top-ups, phone, electricity or water bills paid on time", "Payment discipline outside the credit system"],
+                ["Open banking and cash flow", "Account balances, income and spending patterns, when the customer shares them", "Capacity to pay and income stability"],
+                ["Public and business records", "Company registration, tax status, court or property records where the law allows it", "Formality and stability, especially for small businesses"]])),
+        ("Alternative vs traditional credit scoring",
+         table(["", "Traditional credit scoring", "Alternative credit scoring"],
+               [["Main source", "Credit bureau history", "Bureau plus non-credit signals"],
+                ["Who it can score", "People and businesses with a credit history", "Also thin-file and new-to-credit applicants"],
+                ["Update speed", "As fast as lenders report to the bureau", "Some signals update in days"],
+                ["Explainability", "Well understood by validators", "Explainable when every signal has a clear meaning"],
+                ["Best use", "Customers the bureau knows well", "Complementing the bureau where it sees little or nothing"]])),
+        ("Why lenders use it", sec("en", "Why lenders use it")),
+        ("How much does alternative data improve a credit model?",
+         "<p>It depends on the portfolio and on how much history the bureau already has. Where the bureau is thin, the gain is usually largest. "
+         "As a reference, across 68 models in 12 countries, adding alternative data raised the Gini by a median of 35% "
+         '(the founding team’s experience; <a href="faq.html#gini-uplift">how it was measured</a>).</p>'
+         "<p>The only number that matters for a lender is its own: measure it on your data with a challenger model, as described below.</p>"),
+        ("How to measure its value", sec("en", "How to measure its value")),
+        ("Alternative credit scoring API and batch delivery",
+         "<p>In underwriting, alternative data enters at the moment of the decision. Lenders usually deliver it in one of two ways:</p>"
+         + ul(["<strong>Real time, through an API:</strong> the origination system sends the applicant's keys (email, phone, address) to an alternative credit scoring API and receives the signals or the score in seconds, inside the application flow.",
+               "<strong>In batches:</strong> a list of customers or prospects is enriched and scored at once, for pre-approved offers, limit increases, portfolio reviews or collections."])
+         + "<p>When you evaluate an alternative credit scoring API, ask for: response time, coverage in your country, which signals come back and their meaning, "
+           "how consent is recorded, and whether the same sources are used in training and in production. A model trained on one set of signals and fed another in production loses its lift.</p>"),
+        ("Use cases",
+         ul(['<strong>Thin-file origination:</strong> approve young adults, migrants and people who have always paid in cash. See the <a href="thin-file-credit-scoring.html">thin-file credit scoring guide</a>.',
+             "<strong>Pre-approved offers:</strong> score a prospect list before the campaign, not after.",
+             "<strong>Credit line management:</strong> decide limit increases with fresher signals than the last bureau report.",
+             '<strong>Collections:</strong> prioritize who to contact and which agreement to offer. See the <a href="collections-model-propensity-to-pay.html">collections model guide</a>.',
+             "<strong>Small business lending:</strong> combine business records, location and the owner's profile when financial statements are scarce.",
+             '<strong>Insurance underwriting:</strong> the same signals help price and select risks. See <a href="group-life-credit-life-underwriting.html">group life and credit life underwriting</a>.'])),
+        ("Regulation, consent and fairness",
+         "<p>Alternative data is regulated like any other credit data. In the United States, the Fair Credit Reporting Act applies when data is used to decide on credit, "
+         "and the Equal Credit Opportunity Act requires lenders to give the main reasons for an adverse decision. In Latin America and Europe, data protection laws "
+         "set how personal data is collected and which consent is required. Good practice everywhere:</p>"
+         + sec("en", "Good practice")),
+        ("How Thorcast.AI helps", sec("en", "How Thorcast.AI helps")),
+    ]
+    E["FAQ"] = [("How does alternative credit scoring work?", "It adds signals beyond the credit bureau, such as contact data quality, digital footprint, location or shared transactions, to a credit risk model. The model is trained on your own history, its lift is measured against the current score, and the result feeds the approval decision."),
+                ("What is an alternative credit scoring API?", "A service that receives an applicant's keys, such as an email, a phone or an address, and returns alternative data signals or a score in seconds, so the origination system can use them inside the application flow.")] + E["FAQ"] + [
+                ("Is alternative credit scoring legal?", "Yes, when the data is obtained lawfully, with the consent your market requires, and used under credit and data protection rules. Lenders must still be able to explain an adverse decision to the customer.")]
+    E["MORE"] = [("how-to-choose-credit-scoring-software.html", "Credit scoring software: how to choose"), ("blog-06.html", "Alternative data for credit scoring in Latin America")] + E["MORE"]
+
+    # ---------- ES
+    S = ALTDATA["es"]
+    S.update(
+        TITLE="Scoring crediticio con datos alternativos: guía 2026",
+        H1="Scoring crediticio con datos alternativos: cómo funciona (guía 2026)",
+        DESC="Scoring crediticio con datos alternativos: cómo funciona, fuentes, mejora medida, regulación y consentimiento, entrega por API o por lotes y casos de uso.",
+        MODIFIED="2026-12-14")
+    S["SECTIONS"] = [
+        ("Cómo funciona el scoring crediticio alternativo, paso a paso",
+         ol(["<strong>Parte de una llave que ya tienes.</strong> Un email, un teléfono, una dirección o un RUT de la solicitud o de la ficha del cliente.",
+             "<strong>Enriquécela.</strong> La llave se cruza con fuentes de datos alternativos y se convierte en señales listas para modelar: calidad del contacto, huella digital, ubicación y transacciones cuando el cliente las comparte.",
+             "<strong>Entrena o actualiza el modelo.</strong> Las señales nuevas se combinan con el buró y tu historial interno en un modelo de riesgo de crédito, normalmente un scorecard o un modelo de gradient boosting.",
+             "<strong>Mide la mejora.</strong> El modelo nuevo se compara con el actual sobre la misma población antes de cambiar nada en producción.",
+             "<strong>Decide.</strong> El score alimenta una capa de decisión (un punto de corte o reglas por segmento) que convierte el riesgo en aprobar, revisar o rechazar.",
+             "<strong>Monitorea.</strong> Se sigue la estabilidad de las señales y el desempeño del modelo, porque las fuentes alternativas pueden cambiar con el tiempo."])),
+        ("Tipos comunes de datos alternativos",
+         table(["Familia", "Ejemplos", "Qué aporta"],
+               [["Calidad del contacto", "Si un email o un teléfono es válido, su antigüedad y su operador", "Consistencia y estabilidad de la identidad del solicitante"],
+                ["Huella digital", "A qué tipos de plataformas está vinculado un email o un teléfono", "Señales para personas con poco o ningún historial crediticio"],
+                ["Ubicación", "Perfil del área, puntos de interés y accesos alrededor de una dirección", "Contexto de dónde vive la persona u opera el negocio"],
+                ["Pagos de telco y servicios", "Recargas, cuentas de teléfono, luz o agua pagadas a tiempo", "Disciplina de pago fuera del sistema de crédito"],
+                ["Open banking y flujo de caja", "Saldos, ingresos y patrones de gasto, cuando el cliente los comparte", "Capacidad de pago y estabilidad de ingresos"],
+                ["Registros públicos y de empresas", "Inscripción de la empresa, situación tributaria, registros judiciales o de propiedad donde la ley lo permite", "Formalidad y estabilidad, sobre todo en pymes"]])),
+        ("Scoring alternativo vs scoring tradicional",
+         table(["", "Scoring tradicional", "Scoring alternativo"],
+               [["Fuente principal", "Historial en el buró", "Buró más señales no crediticias"],
+                ["A quién puede evaluar", "Personas y empresas con historial crediticio", "También a clientes sin historial o nuevos al crédito"],
+                ["Velocidad de actualización", "Tan rápida como los prestamistas reportan al buró", "Algunas señales se actualizan en días"],
+                ["Explicabilidad", "Bien conocida por los validadores", "Explicable cuando cada señal tiene un significado claro"],
+                ["Mejor uso", "Clientes que el buró conoce bien", "Complementar al buró donde ve poco o nada"]])),
+        ("Por qué los usan los prestamistas", sec("es", "Por qué los usan los prestamistas")),
+        ("¿Cuánto mejora un modelo de crédito con datos alternativos?",
+         "<p>Depende de la cartera y de cuánto historial tiene ya el buró. Donde el buró ve poco, la mejora suele ser mayor. "
+         "Como referencia, en 68 modelos de 12 países, sumar datos alternativos subió el Gini en una mediana de 35 % "
+         '(experiencia del equipo fundador; <a href="preguntas-frecuentes.html#gini-uplift">cómo se midió</a>).</p>'
+         "<p>El único número que importa para un prestamista es el suyo: mídelo con tus datos y un modelo retador, como se explica abajo.</p>"),
+        ("Cómo medir su valor", sec("es", "Cómo medir su valor")),
+        ("API de scoring alternativo y entrega por lotes",
+         "<p>En la originación, los datos alternativos entran en el momento de la decisión. Los prestamistas suelen usarlos de una de dos formas:</p>"
+         + ul(["<strong>En tiempo real, por API:</strong> el sistema de originación envía las llaves del solicitante (email, teléfono, dirección) a una API de scoring alternativo y recibe las señales o el score en segundos, dentro del flujo de la solicitud.",
+               "<strong>Por lotes:</strong> una lista de clientes o prospectos se enriquece y se puntúa de una vez, para ofertas preaprobadas, aumentos de cupo, revisiones de cartera o cobranza."])
+         + "<p>Al evaluar una API de scoring alternativo, pregunta por: tiempo de respuesta, cobertura en tu país, qué señales devuelve y qué significa cada una, "
+           "cómo se registra el consentimiento y si se usan las mismas fuentes en el entrenamiento y en producción. Un modelo entrenado con unas señales y alimentado con otras en producción pierde su mejora.</p>"),
+        ("Casos de uso",
+         ul(['<strong>Originación sin historial:</strong> aprobar a jóvenes, migrantes y personas que siempre han pagado en efectivo. Revisa la <a href="scoring-clientes-sin-historial-crediticio.html">guía de scoring de clientes sin historial</a>.',
+             "<strong>Ofertas preaprobadas:</strong> puntuar la lista de prospectos antes de la campaña, no después.",
+             "<strong>Gestión de cupos:</strong> decidir aumentos de cupo con señales más recientes que el último reporte del buró.",
+             '<strong>Cobranza:</strong> priorizar a quién contactar y qué acuerdo ofrecer. Revisa la <a href="modelo-de-cobranza-propension-a-pagar.html">guía de modelos de cobranza</a>.',
+             "<strong>Crédito a pymes:</strong> combinar registros de la empresa, ubicación y perfil del dueño cuando hay pocos estados financieros.",
+             "<strong>Suscripción de seguros:</strong> las mismas señales ayudan a tarificar y seleccionar riesgos."])),
+        ("Regulación, consentimiento y equidad",
+         "<p>Los datos alternativos se regulan como cualquier otro dato de crédito. Las leyes de protección de datos de cada país definen cómo se recolectan los datos personales "
+         "y qué consentimiento se necesita, y las normas de crédito exigen poder explicar al cliente los motivos principales de una decisión negativa. Buenas prácticas en cualquier mercado:</p>"
+         + sec("es", "Buenas prácticas")),
+        ("Cómo ayuda Thorcast.AI", sec("es", "Cómo ayuda Thorcast.AI")),
+    ]
+    S["FAQ"] = [("¿Cómo funciona el scoring crediticio alternativo?", "Suma a un modelo de riesgo de crédito señales que van más allá del buró, como la calidad del contacto, la huella digital, la ubicación o las transacciones compartidas. El modelo se entrena con tu propio historial, su mejora se mide contra el score actual y el resultado alimenta la decisión de aprobación."),
+                ("¿Qué es una API de scoring alternativo?", "Un servicio que recibe las llaves de un solicitante, como un email, un teléfono o una dirección, y devuelve en segundos señales de datos alternativos o un score, para que el sistema de originación las use dentro del flujo de la solicitud.")] + S["FAQ"] + [
+                ("¿Es legal el scoring crediticio con datos alternativos?", "Sí, cuando los datos se obtienen de forma lícita, con el consentimiento que exige tu mercado, y se usan dentro de las normas de crédito y de protección de datos. El prestamista igual debe poder explicar al cliente una decisión negativa.")]
+    S["MORE"] = [("como-elegir-software-scoring-crediticio.html", "Software de scoring crediticio: cómo elegir"), ("blog-06-es.html", "Datos alternativos para scoring crediticio en América Latina")] + S["MORE"]
+
+    # ---------- PT
+    P = ALTDATA["pt"]
+    P.update(
+        TITLE="Credit scoring com dados alternativos: guia 2026",
+        H1="Credit scoring com dados alternativos: como funciona (guia 2026)",
+        DESC="Credit scoring com dados alternativos: como funciona, fontes, ganho medido, regulação e consentimento, entrega por API ou em lote e casos de uso.",
+        MODIFIED="2026-12-14")
+    P["SECTIONS"] = [
+        ("Como funciona o credit scoring alternativo, passo a passo",
+         ol(["<strong>Comece por uma chave que você já tem.</strong> Um email, um telefone, um endereço ou um CPF/CNPJ da proposta ou do cadastro do cliente.",
+             "<strong>Enriqueça.</strong> A chave é cruzada com fontes de dados alternativos e vira sinais prontos para modelagem: qualidade do contato, pegada digital, localização e transações quando o cliente as compartilha.",
+             "<strong>Treine ou atualize o modelo.</strong> Os novos sinais são combinados com o bureau e o seu histórico interno em um modelo de risco de crédito, normalmente um scorecard ou um modelo de gradient boosting.",
+             "<strong>Meça o ganho.</strong> O novo modelo é comparado com o atual na mesma população antes de qualquer mudança em produção.",
+             "<strong>Decida.</strong> O score alimenta uma camada de decisão (um ponto de corte ou regras por segmento) que transforma risco em aprovar, revisar ou recusar.",
+             "<strong>Monitore.</strong> A estabilidade dos sinais e o desempenho do modelo são acompanhados, porque as fontes alternativas podem mudar com o tempo."])),
+        ("Tipos comuns de dados alternativos",
+         table(["Família", "Exemplos", "O que acrescenta"],
+               [["Qualidade do contato", "Se um email ou telefone é válido, sua idade e operadora", "Consistência e estabilidade da identidade do proponente"],
+                ["Pegada digital", "A que tipos de plataformas um email ou telefone está vinculado", "Sinais para pessoas com pouco ou nenhum histórico de crédito"],
+                ["Localização", "Perfil da região, pontos de interesse e acessos em torno de um endereço", "Contexto de onde a pessoa mora ou o negócio opera"],
+                ["Pagamentos de telecom e serviços", "Recargas, contas de telefone, luz ou água pagas em dia", "Disciplina de pagamento fora do sistema de crédito"],
+                ["Open finance e fluxo de caixa", "Saldos, renda e padrões de gasto, quando o cliente os compartilha", "Capacidade de pagamento e estabilidade da renda"],
+                ["Registros públicos e de empresas", "Cadastro da empresa, situação fiscal, registros judiciais ou de imóveis onde a lei permite", "Formalidade e estabilidade, sobretudo em PMEs"]])),
+        ("Credit scoring alternativo vs tradicional",
+         table(["", "Credit scoring tradicional", "Credit scoring alternativo"],
+               [["Fonte principal", "Histórico no bureau", "Bureau mais sinais não creditícios"],
+                ["Quem consegue avaliar", "Pessoas e empresas com histórico de crédito", "Também clientes sem histórico ou novos no crédito"],
+                ["Velocidade de atualização", "Tão rápida quanto os credores informam ao bureau", "Alguns sinais se atualizam em dias"],
+                ["Explicabilidade", "Bem conhecida pelos validadores", "Explicável quando cada sinal tem um significado claro"],
+                ["Melhor uso", "Clientes que o bureau conhece bem", "Complementar o bureau onde ele vê pouco ou nada"]])),
+        ("Por que os credores usam", sec("pt", "Por que os credores usam")),
+        ("Quanto os dados alternativos melhoram um modelo de crédito?",
+         "<p>Depende da carteira e de quanto histórico o bureau já tem. Onde o bureau vê pouco, o ganho costuma ser maior. "
+         "Como referência, em 68 modelos de 12 países, somar dados alternativos elevou o Gini em uma mediana de 35% "
+         '(experiência do time fundador; <a href="perguntas-frequentes.html#gini-uplift">como foi medido</a>).</p>'
+         "<p>O único número que importa para um credor é o dele: meça com os seus dados e um modelo desafiante, como explicado abaixo.</p>"),
+        ("Como medir o valor", sec("pt", "Como medir o valor")),
+        ("API de credit scoring alternativo e entrega em lote",
+         "<p>Na concessão, os dados alternativos entram no momento da decisão. Os credores costumam usá-los de uma de duas formas:</p>"
+         + ul(["<strong>Em tempo real, por API:</strong> o sistema de concessão envia as chaves do proponente (email, telefone, endereço) a uma API de credit scoring alternativo e recebe os sinais ou o score em segundos, dentro do fluxo da proposta.",
+               "<strong>Em lote:</strong> uma lista de clientes ou prospects é enriquecida e pontuada de uma vez, para ofertas pré-aprovadas, aumentos de limite, revisões de carteira ou cobrança."])
+         + "<p>Ao avaliar uma API de credit scoring alternativo, pergunte: tempo de resposta, cobertura no seu país, quais sinais retornam e o significado de cada um, "
+           "como o consentimento é registrado e se as mesmas fontes são usadas no treino e em produção. Um modelo treinado com uns sinais e alimentado com outros em produção perde o ganho.</p>"),
+        ("Casos de uso",
+         ul(['<strong>Concessão sem histórico:</strong> aprovar jovens, migrantes e pessoas que sempre pagaram em dinheiro. Veja o <a href="score-de-credito-clientes-sem-historico.html">guia de score para clientes sem histórico</a>.',
+             "<strong>Ofertas pré-aprovadas:</strong> pontuar a lista de prospects antes da campanha, não depois.",
+             "<strong>Gestão de limites:</strong> decidir aumentos de limite com sinais mais recentes que o último relatório do bureau.",
+             '<strong>Cobrança:</strong> priorizar quem contatar e qual acordo oferecer. Veja o <a href="modelo-de-cobranca-propensao-a-pagar.html">guia de modelos de cobrança</a>.',
+             "<strong>Crédito para PMEs:</strong> combinar registros da empresa, localização e perfil do dono quando há poucas demonstrações financeiras.",
+             "<strong>Subscrição de seguros:</strong> os mesmos sinais ajudam a precificar e selecionar riscos."])),
+        ("Regulação, consentimento e equidade",
+         "<p>Os dados alternativos são regulados como qualquer outro dado de crédito. No Brasil, a LGPD define como os dados pessoais são coletados e tratados, "
+         "e as regras de crédito exigem que o credor consiga explicar ao cliente os principais motivos de uma recusa. Boas práticas em qualquer mercado:</p>"
+         + sec("pt", "Boas práticas")),
+        ("Como a Thorcast.AI ajuda", sec("pt", "Como a Thorcast.AI ajuda")),
+    ]
+    P["FAQ"] = [("Como funciona o credit scoring alternativo?", "Ele soma a um modelo de risco de crédito sinais além do bureau, como qualidade do contato, pegada digital, localização ou transações compartilhadas. O modelo é treinado com o seu próprio histórico, o ganho é medido contra o score atual e o resultado alimenta a decisão de aprovação."),
+                ("O que é uma API de credit scoring alternativo?", "Um serviço que recebe as chaves de um proponente, como email, telefone ou endereço, e devolve em segundos sinais de dados alternativos ou um score, para que o sistema de concessão os use dentro do fluxo da proposta.")] + P["FAQ"] + [
+                ("O credit scoring com dados alternativos é legal?", "Sim, quando os dados são obtidos de forma lícita, com o consentimento que o seu mercado exige, e usados dentro das regras de crédito e de proteção de dados. O credor ainda precisa conseguir explicar ao cliente uma recusa.")]
+    P["MORE"] = [("como-escolher-software-de-credit-scoring.html", "Software de credit scoring: como escolher"), ("blog-06-pt.html", "Dados alternativos para credit scoring na América Latina")] + P["MORE"]
+
+
+def ol(items):
+    return "<ol>" + "".join(f"<li>{x}</li>" for x in items) + "</ol>"
+
+
+_altdata_expand()

@@ -5,13 +5,13 @@ Fatos da Thorcast = o que thorcast.ai já publica. Sem preços aqui."""
 FILE = "como-escolher-software-de-credit-scoring.html"
 DATE = "2026-11-24"
 
-TITLE = "Como escolher software de credit scoring: guia 2026 — Thorcast.AI"
-DESC = ("Guia prático para escolher software de credit scoring: os cinco tipos de ferramentas, dez critérios de avaliação, "
-        "como fazer uma prova de conceito justa e os sinais de alerta.")
-H1 = "Como escolher software de credit scoring: guia prático 2026"
+TITLE = "Software de credit scoring: como escolher o certo (2026) — Thorcast.AI"
+DESC = ("Software de credit scoring comparado: Python, SAS, FICO, Provenir, DataRobot e plataformas com agentes de IA, "
+        "dez critérios, uma prova de conceito justa e sinais de alerta.")
+H1 = "Software de credit scoring: como escolher o certo (guia 2026)"
 TAG = "GUIA"
-META = "Thorcast.AI · Atualizado em 24 de novembro de 2026 · 10 min de leitura"
-CRUMB = "Como escolher software de credit scoring"
+META = "Thorcast.AI · Atualizado em 14 de dezembro de 2026 · 12 min de leitura"
+CRUMB = "Software de credit scoring"
 LABELS = ("Vantagem:", "Limite:", "Faz sentido se", ("Critério", "O que perguntar", "Sinal de alerta"))
 ABOUT = "Software de credit scoring"
 
@@ -161,4 +161,39 @@ MORE = [
     ("como-prever-churn-bancos-seguros-telecom.html", "Como prever o churn de clientes em bancos, seguros e telecom"),
     ("para-quem-e.html", "Para quem é a Thorcast.AI"),
     ("tutorials-pt.html", "Tutoriais em vídeo"),
+]
+
+MODIFIED = "2026-12-14"
+
+COMPARE_H = "Software de credit scoring: comparação rápida"
+COMPARE_P = ("<p>O software de credit scoring se divide em cinco famílias. A tabela resume cada uma; as seções abaixo explicam os detalhes "
+             "e cada linha leva a uma comparação completa.</p>")
+COMPARE_HEADS = ("Tipo", "Exemplos", "Ideal para", "Quem usa", "Dados externos", "Comparar")
+COMPARE = [
+    ("Desenvolvimento próprio", "Python ou R (scikit-learn, LightGBM, XGBoost, OptBinning)", "Times que querem controle total e têm tempo para construir a plataforma",
+     "Cientistas de dados", "Você traz os seus", '—'),
+    ("Suíte estatística", "SAS Viya e SAS Risk Modeling", "Scorecards clássicos com governança de modelos já estabelecida",
+     "Modeladores treinados na suíte", "Você traz os seus", '<a href="thorcast-vs-sas-pt.html">Thorcast vs SAS</a>'),
+    ("AutoML / ML corporativo", "DataRobot, H2O.ai, Dataiku", "Times de ciência de dados com muitos projetos de IA",
+     "Cientistas de dados", "Você traz os seus", '<a href="thorcast-vs-datarobot-pt.html">vs DataRobot</a><br><a href="thorcast-vs-h2o-pt.html">vs H2O.ai</a><br><a href="thorcast-vs-dataiku-pt.html">vs Dataiku</a>'),
+    ("Score de bureau e motor de decisão", "FICO Platform, Provenir", "Executar a política de crédito em tempo real, ou começar com pouco histórico",
+     "Times de política de crédito e TI", "Conectores a bureaus e parceiros de dados", '<a href="thorcast-vs-fico-pt.html">vs FICO</a><br><a href="thorcast-vs-provenir-pt.html">vs Provenir</a>'),
+    ("Analytics preditivo com agentes de IA e dados incluídos", "Thorcast.AI", "Times de risco que precisam de modelos melhores em horas, com ou sem cientistas de dados",
+     "Analistas de risco e cientistas de dados", "Mais de 3.000 data points alternativos incluídos", '<a href="credit-scoring-com-ia.html">Credit scoring com IA</a>'),
+]
+
+USE_H = "Qual software de credit scoring faz sentido no seu caso"
+USES = [
+    ("Um banco com um time de risco grande e governança estabelecida",
+     "Mantenha a suíte ou a plataforma de AutoML que seus validadores conhecem e adicione uma plataforma com agentes de IA como desafiante para encurtar cada ciclo de modelo. "
+     'Comprove com um <a href="como-fazer-um-teste-champion-challenger.html">teste champion-challenger</a>.'),
+    ("Uma fintech ou financeira sem time de ciência de dados",
+     "Procure um software que prepare os dados, treine e explique o modelo por você, com dados externos incluídos. Um score genérico de bureau é um começo rápido, mas não aprende com a sua carteira."),
+    ("Clientes com pouco ou nenhum histórico de crédito",
+     'Você precisa de dados além do bureau. Veja <a href="dados-alternativos-credit-scoring.html">credit scoring com dados alternativos</a> e '
+     '<a href="score-de-credito-clientes-sem-historico.html">score de crédito para clientes sem histórico</a>.'),
+    ("Política de crédito em tempo real",
+     "Um motor de decisão executa a política; o modelo que o alimenta pode vir de qualquer uma das outras famílias. Confirme que os dois se conectam por API ou em lote."),
+    ("Cobrança",
+     'O mesmo software deveria cobrir a propensão a pagar, não só a concessão. Veja o <a href="modelo-de-cobranca-propensao-a-pagar.html">guia de modelos de cobrança</a>.'),
 ]
