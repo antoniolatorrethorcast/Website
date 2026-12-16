@@ -488,6 +488,7 @@ for _key in ("CUTOFF", "REJECT", "COLLECT", "CHURNWHAT", "DELINQ", "CHURNSW", "C
 
 # ---------- Glossary (EN / ES / PT): index + one page per term, DefinedTerm / DefinedTermSet schema
 import glossary_content as _GL
+import seo_calcs as _SC
 _GL_LANGS = ("en", "es", "pt")
 _GL_DEF = {"en": "Definition", "es": "Definición", "pt": "Definição"}
 for lang in _GL_LANGS:
@@ -498,6 +499,10 @@ for lang in _GL_LANGS:
         G = T_[lang]
         _b = [f'<div class="article-footer-cta" style="margin:0 0 28px;font-style:normal"><strong>{_GL_DEF[lang]}:</strong> {_e(G["SHORT"])}</div>']
         _b += [f"<h2>{_e(h)}</h2>{x}" for h, x in G["SECTIONS"]]
+        if G.get("CALC") == "badrate":  # interactive calculators (tools/seo_calcs.py, 2026-12-16)
+            _b.insert(4, _SC.badrate_calc(lang))  # after "Calculation by score band"
+        elif G.get("CALC") == "ks":
+            _b.insert(3, _SC.ks_calc(lang))  # after the worked example
         _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
                   + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in G["FAQ"]))
         _b.append(f"<h2>{ {'en': 'Related terms and guides', 'es': 'Términos y guías relacionados', 'pt': 'Termos e guias relacionados'}[lang] }</h2><ul>"
