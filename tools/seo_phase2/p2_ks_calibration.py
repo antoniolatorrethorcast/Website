@@ -75,7 +75,7 @@ def _decile_rows(lang):
         cg += g
         pb = _r1(100 * cb / total_b)
         pg = _r1(100 * cg / total_g)
-        ks = pb - pg
+        ks = _r1(100 * cb / total_b - 100 * cg / total_g)  # from unrounded shares (matches the calculator)
         kss.append(ks)
         rows.append([str(i), _num(g, lang), _num(b, lang), _num(_r1(b / 10), lang, True),
                      _num(pb, lang, True), _num(pg, lang, True), ks])
