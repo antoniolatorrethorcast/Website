@@ -9,6 +9,7 @@ except ImportError:
 import html, json, re, subprocess, sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from solution_content import PAGES, SHARED, LANGS
+import yt_lite as _yt  # click-to-load YouTube player, see tools/yt_lite.py
 
 BASE = "https://thorcast.ai/"
 ORG = {"@type": "Organization", "@id": BASE + "#organization", "name": "Thorcast.AI", "url": BASE,
@@ -92,6 +93,6 @@ for p in PAGES:
             f'<div class="article-footer-cta"><strong>{S["cta_lead"]}</strong> — {L["cta"]} <a href="{S["tutorials"]}" {LINK}>{S["cta_link"]}</a>'
             f' · <a href="mailto:info@thorcast.ai" {LINK}>info@thorcast.ai</a></div>'])
         s = one(r'<section id="article-body">.*?</section>', '<section id="article-body">\n' + body + "\n</section>", s)
-        open(f, "w", encoding="utf-8").write(s)
+        open(f, "w", encoding="utf-8").write(_yt.apply(s))
         print("wrote", f, len(L["title"]), len(L["desc"]))
-    open(p["es"], "w", encoding="utf-8").write(with_alternates(es_src, p))
+    open(p["es"], "w", encoding="utf-8").write(_yt.apply(with_alternates(es_src, p)))

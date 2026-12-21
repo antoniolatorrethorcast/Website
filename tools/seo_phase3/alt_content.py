@@ -430,11 +430,14 @@ UI = {
 # ---------- Extra "Keep reading" links on every alternatives page
 MORE = {
     "en": [("dataiku-vs-datarobot.html", "Dataiku vs DataRobot: differences and how to choose"),
-           ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software")],
+           ("how-to-choose-credit-scoring-software.html", "How to choose credit scoring software"),
+           ("hire-senior-data-scientist-or-thorcast.html", "Hire a senior data scientist or use Thorcast.AI?")],
     "es": [("dataiku-vs-datarobot-es.html", "Dataiku vs DataRobot: diferencias y cómo elegir"),
-           ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio")],
+           ("como-elegir-software-scoring-crediticio.html", "Cómo elegir software de scoring crediticio"),
+           ("contratar-data-scientist-senior-o-thorcast.html", "¿Contratar un data scientist senior o usar Thorcast.AI?")],
     "pt": [("dataiku-vs-datarobot-pt.html", "Dataiku vs DataRobot: diferenças e como escolher"),
-           ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring")],
+           ("como-escolher-software-de-credit-scoring.html", "Como escolher software de credit scoring"),
+           ("contratar-cientista-de-dados-senior-ou-thorcast.html", "Contratar um cientista de dados sênior ou usar a Thorcast.AI?")],
 }
 
 # FICO Model Builder / Analytics Workbench (fico.com product pages now lead to FICO Platform › AI Models; checked 2026-12-14)

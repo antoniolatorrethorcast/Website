@@ -159,6 +159,7 @@ MORE = [
     ("thorcast-vs-sas-es.html", "Thorcast.AI vs SAS Viya"),
     ("como-predecir-churn-banca-seguros-telco.html", "Cómo predecir la fuga de clientes en banca, seguros y telco"),
     ("para-quien-es.html", "Para quién es Thorcast.AI"),
+    ("contratar-data-scientist-senior-o-thorcast.html", "¿Contratar un data scientist senior o usar Thorcast.AI?"),
     ("tutorials-es.html", "Tutoriales en video"),
 ]
 
