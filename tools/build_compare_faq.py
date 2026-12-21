@@ -25,6 +25,7 @@ EXTRA_CSS = ('<style>.cmp-table{width:100%;border-collapse:collapse;margin:8px 0
              '.src{font-size:12px!important;color:var(--text-gray)!important}</style>')
 
 import yt_lite as _yt  # click-to-load YouTube player, see tools/yt_lite.py
+import page_videos as _pv
 
 tpl = open("scoring-crediticio-ia.html", encoding="utf-8").read()
 tpl = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*"/>\n', "", tpl)  # the template's own language links
@@ -40,6 +41,7 @@ def one(pattern, repl, s):
 
 def page(fname, lang, title, desc, tag, h1, meta, body, cta_html, ld_main, crumb, alternates=None):
     url = BASE + fname
+    body, ld_main = _pv.add(fname, lang, body, ld_main)  # YouTube video on top-traffic pages, see tools/page_videos.py
     s = tpl
     s = one(r'<html lang="[^"]+">', f'<html lang="{"pt-BR" if lang == "pt" else lang}">', s)
     _t = re.sub(r"\s*—\s*Thorcast\.AI$", "", title) if len(title) > 60 else title  # Google cuts ~60 chars: keep the keyword, drop the brand
