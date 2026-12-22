@@ -118,3 +118,63 @@ def ks_calc(lang):
             "o('br',p(b/(g+b)*100));o('cb',p(cb*100));o('cg',p(cg*100));o('ks',f(k,1))});"
             "s('ks',f(best,1));s('ksx',AT.replace('{n}',bi));s('gini',f(2*auc-1,3));s('ginix','');s('auc',f(auc,3));s('aucx','')}"
             "r.addEventListener('input',run);run()})();</script>")
+
+
+# ---------------------------------------------------------------- CLTV (2026-12-22)
+CLTV = {
+    "en": dict(h="CLTV calculator",
+               intro="Enter the annual margin per customer, the annual retention rate and the discount rate. Leave the horizon blank for an open-ended "
+                     "relationship, or set a number of years. It starts with the example above. Everything is computed in your browser; nothing is sent.",
+               f=["Annual margin per customer", "Annual retention rate (%)", "Annual discount rate (%)", "Horizon in years (blank = no limit)"],
+               s=["Expected lifetime", "CLTV (undiscounted)", "CLTV (discounted)"], yrs="years",
+               cols=["Year", "Customers still active", "Expected margin", "Discounted margin", "Cumulative CLTV (discounted)"],
+               note="CLTV here is customer lifetime value. In mortgages, CLTV also stands for combined loan-to-value, a different measure. "
+                    "Formula: margin received at the start of each year while the customer stays; CLTV = margin × (1 + d) ÷ (1 + d − retention) without a horizon. "
+                    "The table shows the first 10 years, or the horizon if it is shorter. Use margin, not revenue."),
+    "es": dict(h="Calculadora de CLTV",
+               intro="Ingresa el margen anual por cliente, la tasa de retención anual y la tasa de descuento. Deja el horizonte vacío para una relación sin "
+                     "plazo, o fija un número de años. Parte con el ejemplo anterior. Todo se calcula en tu navegador; no se envía nada.",
+               f=["Margen anual por cliente", "Tasa de retención anual (%)", "Tasa de descuento anual (%)", "Horizonte en años (vacío = sin límite)"],
+               s=["Vida esperada", "CLTV (sin descontar)", "CLTV (descontado)"], yrs="años",
+               cols=["Año", "Clientes que siguen", "Margen esperado", "Margen descontado", "CLTV acumulado (descontado)"],
+               note="Aquí CLTV es el valor de vida del cliente (customer lifetime value). En hipotecas, CLTV también significa combined loan-to-value, "
+                    "otra medida. Fórmula: el margen llega al inicio de cada año mientras el cliente sigue; sin horizonte, CLTV = margen × (1 + d) ÷ (1 + d − retención). "
+                    "La tabla muestra los primeros 10 años, o el horizonte si es menor. Usa margen, no ingreso."),
+    "pt": dict(h="Calculadora de CLTV",
+               intro="Informe a margem anual por cliente, a taxa de retenção anual e a taxa de desconto. Deixe o horizonte vazio para um relacionamento "
+                     "sem prazo, ou defina um número de anos. Começa com o exemplo acima. Tudo é calculado no seu navegador; nada é enviado.",
+               f=["Margem anual por cliente", "Taxa de retenção anual (%)", "Taxa de desconto anual (%)", "Horizonte em anos (vazio = sem limite)"],
+               s=["Vida esperada", "CLTV (sem desconto)", "CLTV (descontado)"], yrs="anos",
+               cols=["Ano", "Clientes que continuam", "Margem esperada", "Margem descontada", "CLTV acumulado (descontado)"],
+               note="Aqui CLTV é o valor do tempo de vida do cliente (customer lifetime value). Em financiamento imobiliário, CLTV também significa "
+                    "combined loan-to-value, outra medida. Fórmula: a margem chega no início de cada ano enquanto o cliente fica; sem horizonte, "
+                    "CLTV = margem × (1 + d) ÷ (1 + d − retenção). A tabela mostra os primeiros 10 anos, ou o horizonte se for menor. Use margem, não receita."),
+}
+
+
+def cltv_calc(lang):
+    C = CLTV[lang]
+    vals = (240, 80, 10, "")
+    fields = "".join(f'<label style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:#b0b8c8">{_E(lbl)}'
+                     f'<input type="number" min="0" step="any" value="{val}" data-k="{k}" style="{_INP}"></label>'
+                     for lbl, val, k in zip(C["f"], vals, ("m", "r", "d", "h")))
+    summ = ('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:0 0 16px">'
+            + "".join(f'<div style="border:1px solid var(--border-dark);border-radius:10px;padding:12px 14px"><div style="font-size:13px;color:#b0b8c8">{_E(lbl)}</div>'
+                      f'<div data-s="{k}" style="font-size:24px;font-weight:700;color:var(--text-white)"></div></div>'
+                      for k, lbl in zip(("life", "u", "dc"), C["s"])) + "</div>")
+    head = "".join(f"<th>{_E(c)}</th>" for c in C["cols"])
+    return (f'<h2 id="calculator">{_E(C["h"])}</h2><p>{_E(C["intro"])}</p><div id="cltv-calc" style="{_BOX}">'
+            f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:0 0 18px">{fields}</div>' + summ +
+            f'<div class="cmp-wrap"><table class="cmp-table" style="margin-bottom:12px"><thead><tr>{head}</tr></thead><tbody data-t></tbody></table></div>'
+            f'<p class="src" style="margin:10px 0 0">{_E(C["note"])}</p></div>'
+            "<script>(function(){var r=document.getElementById('cltv-calc');if(!r)return;"
+            f"var L='{_LOC[lang]}',P='{'%' if lang != 'es' else ' %'}',Y={json.dumps(C['yrs'], ensure_ascii=False)};" + _JS_COMMON +
+            "function q(k){return r.querySelector('[data-k='+k+']')}function s(k,x){r.querySelector('[data-s='+k+']').textContent=x}"
+            "function run(){var m=v(q('m')),rt=v(q('r')),d=v(q('d')),hv=q('h').value.trim(),h=hv===''?null:Math.floor(v(q('h'))||0),tb=r.querySelector('[data-t]');"
+            "tb.innerHTML='';if(m===null||rt===null||d===null||rt>=100||(h!==null&&h<1)){s('life','—');s('u','—');s('dc','—');return}"
+            "var R=rt/100,D=d/100,k=R/(1+D),u,dc,life;"
+            "if(h===null){life=1/(1-R);u=m/(1-R);dc=m/(1-k)}else{life=(1-Math.pow(R,h))/(1-R);u=m*life;dc=m*(1-Math.pow(k,h))/(1-k)}"
+            "s('life',f(life,1)+' '+Y);s('u',f(u));s('dc',f(dc));"
+            "var n=h===null?10:Math.min(h,10),cum=0,html='';for(var t=1;t<=n;t++){var sv=Math.pow(R,t-1),em=m*sv,ds=em/Math.pow(1+D,t-1);cum+=ds;"
+            "html+='<tr><td>'+t+'</td><td>'+p(sv*100)+'</td><td>'+f(em)+'</td><td>'+f(ds)+'</td><td>'+f(cum)+'</td></tr>'}tb.innerHTML=html}"
+            "r.addEventListener('input',run);run()})();</script>")
