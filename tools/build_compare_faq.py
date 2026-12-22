@@ -509,6 +509,8 @@ for lang in _GL_LANGS:
             _b.insert(4, _SC.badrate_calc(lang))  # after "Calculation by score band"
         elif G.get("CALC") == "ks":
             _b.insert(3, _SC.ks_calc(lang))  # after the worked example
+        elif G.get("CALC") == "cltv":
+            _b.insert(2, _SC.cltv_calc(lang))  # after "A simple formula" (2026-12-22)
         _b.append(f"<h2>{ {'en': 'Frequently asked questions', 'es': 'Preguntas frecuentes', 'pt': 'Perguntas frequentes'}[lang] }</h2>"
                   + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in G["FAQ"]))
         _b.append(f"<h2>{ {'en': 'Related terms and guides', 'es': 'Términos y guías relacionados', 'pt': 'Termos e guias relacionados'}[lang] }</h2><ul>"
