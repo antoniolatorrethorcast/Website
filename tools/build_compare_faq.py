@@ -9,6 +9,7 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 from faq_content import FAQ_EN, FAQ_ES, FAQ_PT
 from compare_content import COMPARE, LANGS, UI, WHY, ENRICH_WHY, T, LABELS, FAQ, fname as cfile
 import compare_extra_content as _CX
+import alternatives_hub as _HUB  # one alternatives page per language; old per-rival URLs redirect to its sections
 
 BASE = "https://thorcast.ai/"
 OG = BASE + "assets/images/og-image.png"
@@ -66,6 +67,8 @@ def page(fname, lang, title, desc, tag, h1, meta, body, cta_html, ld_main, crumb
         head_add += "".join(f'\n<link rel="alternate" hreflang="{h}" href="{BASE + f}"/>' for h, f in alternates)
     s = s.replace("</head>", head_add + "\n</head>", 1)
     s = s.replace("</body>", "<script>window.addEventListener('load',function(){var h=location.hash,e=h&&document.getElementById(h.slice(1));if(e)setTimeout(function(){e.scrollIntoView({behavior:'auto'});},150);});</script>\n</body>", 1)
+    if fname in _HUB.FILES.values():  # redirects land here: jump straight to the section
+        s = s.replace("scrollIntoView({behavior:'auto'})", "scrollIntoView({behavior:'instant'})")
     back = {"en": "← Back to home", "es": "← Volver al inicio", "pt": "← Voltar ao início"}[lang]
     home = {"en": "index.html", "es": "es.html", "pt": "pt.html"}[lang]
     s = one(r'<a class="article-back" href="[^"]*">[^<]*</a>', f'<a class="article-back" href="{home}">{back}</a>', s)
@@ -133,7 +136,7 @@ for lang, fname, items, title, desc, h1, tag, crumb, other in [
          alternates=[("en", "faq.html"), ("es", "preguntas-frecuentes.html"), ("pt-BR", "perguntas-frequentes.html"), ("x-default", "faq.html")])
 
 # ---------- comparisons (EN / ES / PT)
-from alternatives_content import FILES as _ALT_FILES
+_ALT_FILES = {n: {l: _HUB.link(n, l) for l in LANGS} for n in _HUB.ORDER}
 _ALT_H1 = {"en": "{n} alternatives", "es": "Alternativas a {n}", "pt": "Alternativas ao {n}"}
 _FMB = {"en": ("thorcast-vs-fico-model-builder.html", "FICO Model Builder and Analytics Workbench vs Thorcast.AI: scorecard modeling"),
         "es": ("thorcast-vs-fico-model-builder-es.html", "FICO Model Builder y Analytics Workbench vs Thorcast.AI: modelado de scorecards"),
@@ -171,6 +174,8 @@ for c in COMPARE:
                "pt": ("como-escolher-software-de-credit-scoring.html", "Software de credit scoring comparado: como escolher")}[lang]
         parts.append(f'<h2>{ui["more"]}</h2><ul>{others}<li><a href="{_sw[0]}">{_sw[1]}</a></li><li><a href="{FAQ[lang]}">{ui["faq"]}</a></li></ul>')
         body = "\n".join(parts)
+        if lang == "pt" and c["name"] in _HUB.PT_FEM:
+            body = body.replace("lternativas ao " + c["name"], "lternativas à " + c["name"])
         f = cfile(c["base"], lang)
         ld = {"@type": "WebPage", "name": L["h1"], "description": L["desc"], "url": BASE + f, "inLanguage": "pt-BR" if lang == "pt" else lang,
               "dateModified": c.get("date", "2026-11-23"), "publisher": ORG,
@@ -531,76 +536,52 @@ for lang in _GL_LANGS:
                                                      "description": T_[lang]["SHORT"], "url": BASE + T_[lang]["FILE"]} for T_ in _GL.TERMS]}
     page(_ix["FILE"], lang, _ix["TITLE"], _ix["DESC"], _ix["TAG"], _ix["H1"], _ix["META"], _ix["INTRO"] + _items, cta(lang), _set_ld, _ix["CRUMB"], alternates=_alts_ix)
 
-# ---------- "Alternatives to <rival>" (EN / ES / PT)
+# ---------- alternatives: one page per language (EN / ES / PT)
 import alternatives_content as _ALT
-try:  # SEO phase 3 (2026-12-14): richer alternatives pages + FICO / Provenir alternatives
-    from seo_phase3 import alt_content as _A3
-    _ALT.FILES.update(_A3.NEW_FILES)
-    _ALT.RIVAL.update(_A3.NEW_RIVAL)
-except ImportError:
-    _A3 = None
-_OR = {"en": " or ", "es": " o ", "pt": " ou "}
-for _c in [c for c in COMPARE if c["name"] in _ALT.FILES]:
-    _n, _files = _c["name"], _ALT.FILES[_c["name"]]
-    _others = [o for o in COMPARE if o["name"] in _ALT.FILES and o is not _c]
-    for lang in LANGS:
-        U, R, L = _ALT.UI[lang], _ALT.RIVAL[_n][lang], _c[lang]
-        _oth = [f'<a href="{cfile(o["base"], lang)}">{_e(o["name"])}</a>' for o in _others]
-        _oth_txt = ", ".join(_oth[:-1]) + _OR[lang] + _oth[-1]
-        _rows = [k for k in _c["rows"] if k not in ("agents", "fit")]  # no TERRA mention; fit is covered by the text
-        _tbl = (f'<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th><th>Thorcast.AI</th><th>{_e(_n)}</th></tr></thead><tbody>'
-                + "".join(f"<tr><td>{_e(LABELS[lang][k])}</td><td>{T[lang][k]}</td><td>{L['them'][k]}</td></tr>" for k in _rows) + "</tbody></table></div>")
-        _faq = [(q.format(n=_n), a.format(n=_n, answer=R["answer"])) for q, a in U["faq"]]
-        _src = U["src"].format(n=_n) + " · ".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for u, t in _c["sources"]) + U["tm"].format(tm=_c["tm"][lang])
-        _more = ([(cfile(_c["base"], lang), U["vs"].format(n=_n))] + [(_ALT.FILES[o["name"]][lang], U["h1"].format(n=o["name"])) for o in _others] + _ALT.GUIDES[lang])
-        _b = [f"<p>{_e(R['why'])}</p>",
-              f"<h2>{_e(U['types_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(h)}</h3><p>{t.format(others=_oth_txt) if "{others}" in t else _e(t)}</p></div>' for h, t in U["types"]),
-              f"<h2>{_e(U['us_h'].format(n=_n))}</h2><p>{_e(R['answer'])}</p><ul>" + "".join(f"<li>{x}</li>" for x in WHY[lang]) + "</ul>",
-              f"<h2>{_e(U['glance_h'].format(n=_n))}</h2>" + _tbl + f'<p class="src">{_src}</p>',
-              f"<h2>{_e(U['eval_h'])}</h2><ol>" + "".join(f"<li>{_e(x)}</li>" for x in U["eval"]) + "</ol>",
-              f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq),
-              f"<h2>{_e(U['more_h'])}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _more) + "</ul>"]
-        _b[0] = f'<p style="font-size:18px">{_e(R["why"])}</p>'
-        if _A3:
-            _P = _A3.PROFILES
-            _names = [x for x in _A3.ORDER if x != _n]
-            _vs = {o["name"]: cfile(o["base"], lang) for o in COMPARE}
-            _prof = "".join(
-                f'<div class="faq-item"><h3>{_e(x)}</h3><p>{_e(_P[x][lang]["what"])}</p><ul>'
-                f'<li><strong>{_A3.UI[lang]["best"]}</strong> {_e(_P[x][lang]["best_for"])}</li>'
-                f'<li><strong>{_A3.UI[lang]["strengths"]}</strong> {_e(_P[x][lang]["strengths"])}</li>'
-                f'<li><strong>{_A3.UI[lang]["consider"]}</strong> {_e(_P[x][lang]["consider"])}</li></ul>'
-                + (f'<p><a href="{_vs[x]}">{_A3.UI[lang]["vs_link"].format(n=_e(x))}</a></p>' if x in _vs else "") + "</div>"
-                for x in _names)
-            _t3 = (f'<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th>' + "".join(f"<th>{h}</th>" for h in _A3.TABLE_COLS[lang]) + "</tr></thead><tbody>"
-                   + "".join(f"<tr><td><strong>{_e(x)}</strong></td>" + "".join(f"<td>{_e(v)}</td>" for v in _A3.TABLE[x][lang]) + "</tr>" for x in [_n] + _names)
-                   + "</tbody></table></div>")
-            _top = _A3.TOP[_n][lang]
-            _b.insert(1, f"<h2>{_e(_A3.UI[lang]['top_h'])}</h2><ul>" + "".join(f"<li><strong>{_e(k)}:</strong> {_e(v)}</li>" for k, v in _top) + "</ul>")
-            _b.insert(3, f"<h2>{_e(_A3.UI[lang]['list_h'].format(n=_n))}</h2>" + _prof)
-            _b.insert(4, f"<h2>{_e(_A3.UI[lang]['table_h'].format(n=_n))}</h2>" + _t3 + f'<p class="src">{_A3.UI[lang]["table_note"]}</p>')
-            _i = next(i for i, x in enumerate(_b) if x.startswith(f"<h2>{_e(U['eval_h'])}</h2>"))
-            _b.insert(_i, f"<h2>{_e(_A3.UI[lang]['how_h'])}</h2>" + _A3.UI[lang]["how"])
-            _faq = _faq + list(_A3.EXTRA_FAQ[_n][lang])
-            _fi = next(i for i, x in enumerate(_b) if x.startswith(f"<h2>{_e(U['faq_h'])}</h2>"))
-            _b[_fi] = f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq)
-            _mi = len(_b) - 1
-            _b[_mi] = _b[_mi].replace("</ul>", "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _A3.MORE[lang]) + "</ul>")
-            if _n == "FICO Platform":
-                _b[_mi] = _b[_mi].replace("</ul>", f'<li><a href="{_FMB[lang][0]}">{_e(_FMB[lang][1])}</a></li></ul>')
-        _f = _files[lang]
-        _ld = [{"@type": "Article", "headline": U["h1"].format(n=_n), "description": U["desc"].format(n=_n), "url": BASE + _f, "inLanguage": _LANG_ATTR[lang],
-                "datePublished": _ALT.DATE, "dateModified": _ALT.DATE, "author": ORG, "publisher": ORG, "image": OG,
-                "about": [{"@type": "SoftwareApplication", "name": "Thorcast.AI", "applicationCategory": "BusinessApplication", "url": BASE},
-                          {"@type": "SoftwareApplication", "name": _n, "applicationCategory": "BusinessApplication", "url": _c["url"]}]},
-               {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]}]
-        if _A3:
-            _ld[0]["dateModified"] = "2026-12-14"
-            _ld[1]["mainEntity"] = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]
-        _ttl = _A3.TITLES[_n][lang] if _A3 else U["title"].format(n=_n)
-        _meta = _A3.UI[lang]["meta"] if _A3 else U["meta"]
-        page(_f, lang, _ttl, U["desc"].format(n=_n), U["tag"], U["h1"].format(n=_n), _meta, "\n".join(_b), cta(lang), _ld,
-             U["crumb"].format(n=_n), alternates=[(_LANG_ATTR[l], _files[l]) for l in LANGS] + [("x-default", _files["en"])])
+from seo_phase3 import alt_content as _A3
+_ALT.FILES.update(_A3.NEW_FILES)
+_ALT.RIVAL.update(_A3.NEW_RIVAL)
+_VS = {c["name"]: c for c in COMPARE}
+for lang in LANGS:
+    H, U, A3, P = _HUB.UI[lang], _ALT.UI[lang], _A3.UI[lang], _A3.PROFILES
+    _vs = {n: cfile(c["base"], lang) for n, c in _VS.items()}
+    _tbl = ('<div class="cmp-wrap"><table class="cmp-table"><thead><tr><th></th>' + "".join(f"<th>{h}</th>" for h in _A3.TABLE_COLS[lang]) + "</tr></thead><tbody>"
+            + "".join(f"<tr><td><strong>{_e(x)}</strong></td>" + "".join(f"<td>{_e(v)}</td>" for v in _A3.TABLE[x][lang]) + "</tr>" for x in _A3.ORDER) + "</tbody></table></div>")
+    _b = [f'<p style="font-size:18px">{_e(H["intro"])}</p>',
+          f'<p><strong>{H["jump"]}</strong> ' + " · ".join(f'<a href="#{_HUB.ANCHOR[n]}">{_e(n)}</a>' for n in _HUB.ORDER) + "</p>",
+          f"<h2>{_e(H['table_h'])}</h2>{_tbl}" + f'<p class="src">{A3["table_note"]}</p>']
+    # questions that only make sense for one rival stay in the FAQ once; the two generic ones (free, credit risk) are asked once for all
+    _faq = [(H["free_q"], _A3.EXTRA_FAQ["DataRobot"][lang][0][1]), (H["risk_q"], _A3.EXTRA_FAQ["DataRobot"][lang][1][1])]
+    for n in _HUB.ORDER:
+        R, c = _ALT.RIVAL[n][lang], _VS[n]
+        _src = H["src"] + " · ".join(f'<a href="{u}" target="_blank" rel="noopener noreferrer">{t}</a>' for u, t in c["sources"]) + ". " + c["tm"][lang]
+        _b.append(f'<h2 id="{_HUB.ANCHOR[n]}" style="scroll-margin-top:90px">{_e(_HUB.rival_h(n, lang))}</h2><p>{_e(R["why"])}</p><ul>'
+                  + "".join(f"<li><strong>{_e(k)}:</strong> {_e(v)}</li>" for k, v in _A3.TOP[n][lang])
+                  + f'</ul><p><strong>{H["us"]}</strong> {_e(R["answer"])}</p><p><a href="{_vs[n]}">{_e(H["full"].format(n=n))}</a></p><p class="src">{_src}</p>')
+        _start = 1 if n == "SAS Viya" else 2 if len(_A3.EXTRA_FAQ[n][lang]) > 2 else 1  # SAS: its second question is specific, not the generic one
+        for q, a in _A3.EXTRA_FAQ[n][lang][_start:]:
+            if q not in [x for x, _ in _faq]:
+                _faq.append((q, a))
+    _faq += list(U["faq"][1:])
+    _b.append(f"<h2>{_e(H['prof_h'])}</h2>" + "".join(
+        f'<div class="faq-item"><h3>{_e(x)}</h3><p>{_e(P[x][lang]["what"])}</p><ul><li><strong>{A3["best"]}</strong> {_e(P[x][lang]["best_for"])}</li>'
+        f'<li><strong>{A3["strengths"]}</strong> {_e(P[x][lang]["strengths"])}</li><li><strong>{A3["consider"]}</strong> {_e(P[x][lang]["consider"])}</li></ul>'
+        + (f'<p><a href="{_vs[x]}">{A3["vs_link"].format(n=_e(x))}</a></p>' if x in _vs and x not in _HUB.ORDER else "") + "</div>" for x in _A3.ORDER))
+    _b.append(f"<h2>{_e(A3['how_h'])}</h2>" + A3["how"])
+    _b.append(f"<h2>{_e(U['eval_h'])}</h2><ol>" + "".join(f"<li>{_e(x)}</li>" for x in U["eval"]) + "</ol>")
+    _b.append(f"<h2>{_e(U['faq_h'])}</h2>" + "".join(f'<div class="faq-item"><h3>{_e(q)}</h3><p>{_e(a)}</p></div>' for q, a in _faq))
+    _b.append(f"<h2>{_e(U['more_h'])}</h2><ul>" + "".join(f'<li><a href="{f}">{_e(t)}</a></li>' for f, t in _A3.MORE[lang] + _ALT.GUIDES[lang] + [_FMB[lang]]) + "</ul>")
+    _f = _HUB.FILES[lang]
+    _ld = [{"@type": "Article", "headline": H["h1"], "description": H["desc"], "url": BASE + _f, "inLanguage": _LANG_ATTR[lang],
+            "datePublished": _HUB.DATE, "dateModified": _HUB.DATE, "author": ORG, "publisher": ORG, "image": OG,
+            "about": [{"@type": "SoftwareApplication", "name": "Thorcast.AI", "applicationCategory": "BusinessApplication", "url": BASE}]
+            + [{"@type": "SoftwareApplication", "name": n, "applicationCategory": "BusinessApplication", "url": _VS[n]["url"]} for n in _HUB.ORDER]},
+           {"@type": "FAQPage", "inLanguage": _LANG_ATTR[lang], "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _faq]}]
+    page(_f, lang, H["title"], H["desc"], H["tag"], H["h1"], H["meta"], "\n".join(_b), cta(lang), _ld, H["crumb"],
+         alternates=[(_LANG_ATTR[l], _HUB.FILES[l]) for l in LANGS] + [("x-default", _HUB.FILES["en"])])
+    for n in _HUB.ORDER:  # old per-rival URLs
+        with open(_ALT.FILES[n][lang], "w", encoding="utf-8") as _fh:
+            _fh.write(_HUB.stub(n, lang, BASE))
 
 
 # ---------- SEO phase 3 (2026-12-14): new standalone pages (Dataiku vs DataRobot, churn in insurance)

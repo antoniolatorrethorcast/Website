@@ -29,7 +29,7 @@ def _vs(lang, base):
     return base + {"en": ".html", "es": "-es.html", "pt": "-pt.html"}[lang]
 
 
-_ALT = {"en": "fico-alternatives.html", "es": "alternativas-a-fico.html", "pt": "alternativas-ao-fico.html"}
+_ALT = {"en": "predictive-analytics-platform-alternatives.html#fico", "es": "alternativas-plataformas-analitica-predictiva.html#fico", "pt": "alternativas-plataformas-analise-preditiva.html#fico"}
 _SCORECARD = {"en": "credit-scorecard.html", "es": "que-es-un-scorecard-de-credito.html", "pt": "o-que-e-scorecard-de-credito.html"}
 _GUIDE = {"en": "how-to-choose-credit-scoring-software.html", "es": "como-elegir-software-scoring-crediticio.html", "pt": "como-escolher-software-de-credit-scoring.html"}
 _REJECT = {"en": "reject-inference-analysis.html", "es": "analisis-inferencia-de-rechazados.html", "pt": "analise-inferencia-de-rejeitados.html"}

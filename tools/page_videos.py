@@ -22,7 +22,7 @@ PAGES = {
     # English: the five pages with the most impressions, plus CLTV and cutoff optimization
     "how-to-choose-credit-scoring-software.html": "intro-en",
     "alternative-data-credit-scoring.html": "intro-en",
-    "dataiku-alternatives.html": "intro-en",
+    "predictive-analytics-platform-alternatives.html": "intro-en",
     "bad-rate.html": "intro-en",
     "thorcast-vs-datarobot.html": "intro-en",
     "customer-lifetime-value-cltv.html": "intro-en",
@@ -30,14 +30,14 @@ PAGES = {
     # Spanish versions of the same topics
     "como-elegir-software-scoring-crediticio.html": "how-es",
     "datos-alternativos-scoring-crediticio.html": "t3-es",
-    "alternativas-a-dataiku.html": "mjo-es",
+    "alternativas-plataformas-analitica-predictiva.html": "mjo-es",
     "tasa-de-malos-bad-rate.html": "b1-es",
     "thorcast-vs-datarobot-es.html": "mjo-es",
     "valor-de-vida-del-cliente-cltv.html": "c5-es",
     "optimizacion-punto-de-corte-credito.html": "b1-es",
     # Portuguese versions that exist
     "como-escolher-software-de-credit-scoring.html": "intro-pt",
-    "alternativas-ao-dataiku.html": "intro-pt",
+    "alternativas-plataformas-analise-preditiva.html": "intro-pt",
     "thorcast-vs-datarobot-pt.html": "intro-pt",
 }
 
