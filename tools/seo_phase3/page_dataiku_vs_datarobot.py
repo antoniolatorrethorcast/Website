@@ -46,9 +46,9 @@ def _vs(lang, base):
 
 
 _FAQ_GINI = {"en": "faq.html#gini-uplift", "es": "preguntas-frecuentes.html#gini-uplift", "pt": "perguntas-frequentes.html#gini-uplift"}
-_ALT = {"en": ("dataiku-alternatives.html", "datarobot-alternatives.html"),
-        "es": ("alternativas-a-dataiku.html", "alternativas-a-datarobot.html"),
-        "pt": ("alternativas-ao-dataiku.html", "alternativas-ao-datarobot.html")}
+_ALT = {"en": ("predictive-analytics-platform-alternatives.html#dataiku", "predictive-analytics-platform-alternatives.html#datarobot"),
+        "es": ("alternativas-plataformas-analitica-predictiva.html#dataiku", "alternativas-plataformas-analitica-predictiva.html#datarobot"),
+        "pt": ("alternativas-plataformas-analise-preditiva.html#dataiku", "alternativas-plataformas-analise-preditiva.html#datarobot")}
 _GUIDE = {"en": "how-to-choose-credit-scoring-software.html", "es": "como-elegir-software-scoring-crediticio.html", "pt": "como-escolher-software-de-credit-scoring.html"}
 _AUTOML = {"en": "automl-platform.html", "es": "plataforma-automl.html", "pt": "plataforma-de-automl.html"}
 _DECIDE = {"en": "credit-decisioning-software.html", "es": "software-decision-de-credito.html", "pt": "software-de-decisao-de-credito.html"}
