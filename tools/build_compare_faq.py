@@ -26,6 +26,7 @@ EXTRA_CSS = ('<style>.cmp-table{width:100%;border-collapse:collapse;margin:8px 0
              '.src{font-size:12px!important;color:var(--text-gray)!important}</style>')
 
 import yt_lite as _yt  # click-to-load YouTube player, see tools/yt_lite.py
+import footer_links as _footer
 import page_videos as _pv
 
 tpl = open("scoring-crediticio-ia.html", encoding="utf-8").read()
@@ -80,7 +81,7 @@ def page(fname, lang, title, desc, tag, h1, meta, body, cta_html, ld_main, crumb
     s = s.replace('src="assets/use-cases/', 'src="assets/use-cases/')  # no-op, template has no videos after body swap
     for bad in ("uc-grid\"><div", "Scoring crediticio con IA: más créditos"):
         assert bad not in s.split('<section id="article-body">')[1], (fname, bad)
-    open(fname, "w", encoding="utf-8").write(_yt.apply(s))
+    open(fname, "w", encoding="utf-8").write(_footer.apply(_yt.apply(s)))
     print("wrote", fname, len(title), len(desc))
 
 

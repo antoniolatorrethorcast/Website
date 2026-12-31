@@ -4306,6 +4306,8 @@ function closePrivacy() {
 
 if (privacyOpenBtn)  privacyOpenBtn.addEventListener('click', openPrivacy);
 if (privacyCloseBtn) privacyCloseBtn.addEventListener('click', closePrivacy);
+// Article footers link here with #privacy
+if (privacyOverlay && location.hash === '#privacy') openPrivacy();
 
 if (privacyOverlay) {
   privacyOverlay.addEventListener('click', function(e) {
