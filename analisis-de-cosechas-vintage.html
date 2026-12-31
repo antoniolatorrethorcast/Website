@@ -22,7 +22,6 @@
 <meta name="twitter:title" content="Análisis de cosechas (vintage) en riesgo de crédito: qué es y ejemplo — Thorcast.AI"/>
 <meta name="twitter:description" content="Qué es el análisis de cosechas o vintage, cómo construir la curva por meses desde el desembolso, cómo comparar cohortes de créditos y cómo ayuda a detectar a tiempo cambios en la calidad."/>
 <meta name="twitter:image" content="https://thorcast.ai/assets/images/og-image.png"/>
-<style>@media (max-width: 768px){.footer-top{flex-wrap:wrap}.ft-links{flex-wrap:wrap;gap:10px 18px}}</style>
 <style>.article-body ul{margin:0 0 24px;padding-left:22px}.article-body li{font-size:16px;color:#b0b8c8;line-height:1.8;margin:0 0 10px}.article-body a{color:var(--accent-blue)}.uc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:8px 0 40px}.uc-card{background:var(--bg-card);border:1px solid var(--border-dark);padding:0 0 16px}.uc-card video{width:100%;display:block;aspect-ratio:16/9;background:#000}.uc-card h3{font-size:16px;font-weight:800;color:var(--text-white);margin:14px 16px 6px;line-height:1.3}.article-body .uc-card p{font-size:14px;margin:0 16px;line-height:1.6}.sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0 40px}.sig{background:var(--bg-card);border:1px solid var(--border-dark);padding:18px}.sig b{display:block;color:var(--text-white);font-size:15px;margin-bottom:6px}.article-body .sig p{font-size:14px;margin:0;line-height:1.6}</style>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -1354,18 +1353,18 @@ a { text-decoration: none; color: inherit; }
 <link rel="alternate" hreflang="es" href="https://thorcast.ai/analisis-de-cosechas-vintage.html"/>
 <link rel="alternate" hreflang="pt-BR" href="https://thorcast.ai/analise-de-safras-vintage.html"/>
 <link rel="alternate" hreflang="x-default" href="https://thorcast.ai/vintage-analysis.html"/>
-</head>
+<style>.nav-links a,.nav-cta,.ft-links a{white-space:nowrap}@media (min-width:901px) and (max-width:1200px){.nav-links{gap:16px}}@media (min-width:701px) and (max-width:900px){.nav{padding:0 20px}.nav-links{gap:11px}.nav-links a{font-size:11px}.nav-links .nav-li{display:none!important}.nav-cta{padding:9px 12px;font-size:11px}}@media (max-width:900px){.footer,.footer-top{height:auto}.footer-top{flex-wrap:wrap;gap:16px 26px;padding:28px 32px}.ft-links{flex-wrap:wrap;gap:10px 18px}.footer-bottom{height:auto;min-height:40px;padding:10px 32px}}</style></head>
 <body>
 <nav class="nav">
 <img alt="Thorcast.AI" class="nav-logo" src="assets/images/thorcast-logo.webp"/>
 <div class="nav-links">
-<a href="index.html#in-action">IN ACTION</a>
-<a href="index.html#solutions">SOLUTIONS</a>
-<a href="index.html#tutorials">HOW IT WORKS</a>
-<a href="index.html#agents">AGENTS</a>
-<a href="index.html#blog">BLOG</a>
+<a href="es.html#in-action">EN ACCIÓN</a>
+<a href="es.html#solutions">SOLUCIONES</a>
+<a href="es.html#tutorials">CÓMO FUNCIONA</a>
+<a href="es.html#agents">AGENTES</a>
+<a href="es.html#blog">BLOG</a>
 <a class="nav-li" href="https://www.linkedin.com/company/thorcast-ai/" target="_blank" rel="noopener noreferrer" aria-label="Thorcast.AI on LinkedIn" title="Thorcast.AI on LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;padding:0 4px;line-height:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="nav-li nav-yt" href="https://www.youtube.com/@thorcastai" target="_blank" rel="noopener noreferrer" aria-label="Thorcast.AI on YouTube" title="Thorcast.AI on YouTube" style="display:inline-flex;align-items:center;justify-content:center;padding:0 4px;line-height:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
-<button class="nav-cta" onclick="document.getElementById('cta-footer').scrollIntoView({behavior:'smooth'})">CONTACT US</button>
+<button class="nav-cta" onclick="document.getElementById('cta-footer').scrollIntoView({behavior:'smooth'})">CONTÁCTANOS</button>
 </div>
 </nav>
 <section id="article-hero">
@@ -1390,13 +1389,13 @@ a { text-decoration: none; color: inherit; }
 <section id="cta-footer">
 <div class="cta-section">
 <div class="cta-content reveal">
-<span class="cta-badge">GET STARTED</span>
-<p class="cta-h1">Ready to predict</p>
-<p class="cta-h2">with confidence?</p>
-<p class="cta-sub">See how Thorcast.AI performs on your data. No migration, no risk – just better predictions from day one.</p>
+<span class="cta-badge">COMIENZA</span>
+<p class="cta-h1">¿Listo para predecir</p>
+<p class="cta-h2">con confianza?</p>
+<p class="cta-sub">Mira cómo Thorcast.AI funciona con tus datos. Sin migración, sin riesgo: solo mejores predicciones desde el primer día.</p>
 <div class="cta-btns">
-<button class="cta-btn-primary">Request a Demo</button>
-<button class="cta-btn-outline">Talk to Sales</button>
+<button class="cta-btn-primary">Solicita una demo</button>
+<button class="cta-btn-outline">Habla con ventas</button>
 </div>
 </div>
 <span class="cta-watermark">THORCAST.AI</span>
@@ -1404,19 +1403,19 @@ a { text-decoration: none; color: inherit; }
 <footer class="footer">
 <div class="footer-top">
 <div class="ft-links">
-<a href="index.html#in-action">In Action</a>
-<a href="index.html#solutions">Solutions</a>
-<a href="index.html#tutorials">How it Works</a>
-<a href="index.html#agents">Agents</a>
-<a href="index.html#blog">Blog</a>
-<a href="tutorials.html">Tutorials</a>
-<a href="about.html">Our Story</a>
+<a href="es.html#in-action">En acción</a>
+<a href="es.html#solutions">Soluciones</a>
+<a href="es.html#tutorials">Cómo funciona</a>
+<a href="es.html#agents">Agentes</a>
+<a href="es.html#blog">Blog</a>
+<a href="tutorials-es.html">Tutoriales</a>
+<a href="about-es.html">Nuestra historia</a>
 <a href="es.html#privacy">Política de Privacidad</a>
 </div>
 <span class="ft-contact"><a href="mailto:info@thorcast.ai">info@thorcast.ai</a></span>
 </div>
 <div class="footer-bottom">
-<span>© 2026 THORCAST.AI – All rights reserved.</span>
+<span>© 2026 THORCAST.AI – Todos los derechos reservados.</span>
 </div>
 </footer>
 </section>
