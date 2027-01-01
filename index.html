@@ -4191,6 +4191,12 @@ function closeContactModal() {
 });
 
 if (contactCloseBtn) contactCloseBtn.addEventListener('click', closeContactModal);
+// Article pages link here with #demo and #sales; the request keeps the article it came from
+const contactHashSource = { '#demo': 'request_demo_footer', '#sales': 'talk_to_sales_footer' }[window.location.hash];
+if (contactHashSource) {
+  openContactModal(contactHashSource);
+  if (contactPageUrl && document.referrer.startsWith(window.location.origin + '/')) contactPageUrl.value = document.referrer;
+}
 if (contactOverlay) {
   contactOverlay.addEventListener('click', (event) => {
     if (event.target === contactOverlay) closeContactModal();
@@ -4220,7 +4226,7 @@ if (contactForm) {
       role: String(data.get('role') || '').trim(),
       message: String(data.get('message') || '').trim(),
       language: thorcastCurrentLang,
-      page_url: window.location.href,
+      page_url: contactPageUrl?.value || window.location.href,
       submitted_at: new Date().toISOString(),
       website: String(data.get('website') || '').trim()
     };

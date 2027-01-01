@@ -41,11 +41,13 @@ _CSS_OLD = "<style>@media (max-width: 768px){.footer-top{flex-wrap:wrap}.ft-link
 # After the page's own styles, so it wins: menu labels stay on one line (compact on tablets) and, on small
 # screens, the footer grows so its links and email are not covered.
 _CSS = ("<style>.nav-links a,.nav-cta,.ft-links a{white-space:nowrap}"
+        ".cta-btn-primary,.cta-btn-outline{text-align:center;line-height:normal}"
         "@media (min-width:901px) and (max-width:1200px){.nav-links{gap:16px}}"
         "@media (min-width:701px) and (max-width:900px){.nav{padding:0 20px}.nav-links{gap:11px}.nav-links a{font-size:11px}"
         ".nav-links .nav-li{display:none!important}.nav-cta{padding:9px 12px;font-size:11px}}"
         "@media (max-width:900px){.footer,.footer-top{height:auto}.footer-top{flex-wrap:wrap;gap:16px 26px;padding:28px 32px}"
         ".ft-links{flex-wrap:wrap;gap:10px 18px}.footer-bottom{height:auto;min-height:40px;padding:10px 32px}}</style>")
+_CSS_ANY = re.compile(re.escape(_CSS[:60]) + r"[^<]*</style>")  # any earlier version of it
 
 
 def _links(t, labels):
@@ -67,8 +69,9 @@ def apply(s):
         (r'(<p class="cta-h1">)[^<]*', t["h1"]),
         (r'(<p class="cta-h2">)[^<]*', t["h2"]),
         (r'(<p class="cta-sub">)[^<]*', t["sub"]),
-        (r'(<button class="cta-btn-primary">)[^<]*', t["demo"]),
-        (r'(<button class="cta-btn-outline">)[^<]*', t["sales"]),
+        # the contact form lives on the home pages, which open it on #demo and #sales
+        (r'()<(?:button|a) class="cta-btn-primary"[^>]*>[^<]*</(?:button|a)>', f'<a class="cta-btn-primary" href="{t["home"]}#demo">{t["demo"]}</a>'),
+        (r'()<(?:button|a) class="cta-btn-outline"[^>]*>[^<]*</(?:button|a)>', f'<a class="cta-btn-outline" href="{t["home"]}#sales">{t["sales"]}</a>'),
         (r'(<div class="ft-links">\n)(?:<a [^>]*>[^<]*</a>\n)+', foot + "\n"),
         (r'(<div class="footer-bottom">\n<span>© \d{4} THORCAST\.AI – )[^<]*', t["rights"]),
     ]
@@ -77,7 +80,8 @@ def apply(s):
         assert n == 1, (pattern, n)
     s = re.sub(r'(<a class="article-back" href=")\w+\.html(#[\w-]+)?(">)', lambda k: k[1] + t["home"] + (k[2] or "") + k[3], s)
     s = re.sub(r'(<a class="article-back" href="\w+\.html#blog">)[^<]*', lambda k: k[1] + t["back_blog"], s)
-    s = s.replace(_CSS_OLD + "\n", "").replace(_CSS_OLD, "").replace(_CSS, "")
+    s = s.replace(_CSS_OLD + "\n", "").replace(_CSS_OLD, "")
+    s = _CSS_ANY.sub("", s)
     s = s.replace("</head>", _CSS + "</head>", 1)
     return _EMAIL.sub('<a href="mailto:info@thorcast.ai">info@thorcast.ai</a>', s)
 
